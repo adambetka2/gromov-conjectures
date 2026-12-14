@@ -1,0 +1,82 @@
+name = "gromov"
+version = "0.1.0"
+defaultTargets = ["Gromov"]
+
+[[require]]
+name = "Cli"
+path = ".lake/downstream/lean4-cli"
+
+[[require]]
+name = "batteries"
+path = ".lake/downstream/batteries"
+
+[[require]]
+name = "Qq"
+path = ".lake/downstream/quote4"
+
+[[require]]
+name = "aesop"
+path = ".lake/downstream/aesop"
+
+[[require]]
+name = "proofwidgets"
+path = ".lake/downstream/ProofWidgets4"
+
+[[require]]
+name = "importGraph"
+path = ".lake/downstream/import-graph"
+
+[[require]]
+name = "LeanSearchClient"
+path = ".lake/downstream/LeanSearchClient"
+
+[[require]]
+name = "plausible"
+path = ".lake/downstream/plausible"
+
+[[require]]
+name = "mathlib"
+path = ".lake/downstream/mathlib4"
+
+# Keep the original module names. Lake resolves the more specific libraries
+# below before this default source directory for Gromov and its base proof.
+[[lean_lib]]
+name = "Gromov"
+srcDir = "77-microflexibility"
+
+[[lean_lib]]
+name = "Curved"
+srcDir = "42-curved-targets"
+roots = ["Gromov.Curved"]
+
+[[lean_lib]]
+name = "Rigidity"
+srcDir = "76-rigidity"
+roots = ["Gromov.Rigidity"]
+
+[[lean_lib]]
+name = "Multiplicity"
+srcDir = "77-multiplicity"
+roots = ["Gromov.Freedom"]
+
+[[lean_lib]]
+name = "Openness"
+srcDir = "de-leo-openness"
+roots = [
+  "Gromov.Advance", "Gromov.Balance", "Gromov.Colors", "Gromov.Control",
+  "Gromov.Cut", "Gromov.Exact", "Gromov.Frequency", "Gromov.Gauge",
+  "Gromov.Gram", "Gromov.Joint", "Gromov.Limit", "Gromov.Localized",
+  "Gromov.Machine", "Gromov.Mollify", "Gromov.OrbitBounds", "Gromov.Place",
+  "Gromov.Products", "Gromov.Quadratic", "Gromov.Rapid", "Gromov.Residual",
+  "Gromov.Round", "Gromov.Rounds", "Gromov.Smoothing", "Gromov.Stage",
+  "Gromov.Ties", "Gromov.TopSets", "Gromov.Update",
+]
+
+[[lean_lib]]
+name = "Methods"
+srcDir = "tools"
+roots = [
+  "Gromov.Theory", "Gromov.Unification", "Gromov.Bendings", "Gromov.Avoid",
+  "Gromov.Conormal", "Gromov.Dimensions", "Gromov.Extension", "Gromov.Multiplier",
+  "Gromov.Pencil", "Gromov.Prime", "Gromov.Selection", "Gromov.Spencer",
+]

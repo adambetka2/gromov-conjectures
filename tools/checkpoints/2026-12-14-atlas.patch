@@ -1,0 +1,307 @@
+--- a/Gromov/Curved/UniformBounds.lean
++++ b/Gromov/Curved/UniformBounds.lean
+@@ -29,16 +29,18 @@
+ 
+ /-- The order and avoidance proofs use only these data. Correctness of
+ the recipe is checked separately for the metrics to which it is applied. -/
+-structure Blueprint (n q : ℕ) where
++structure Plan (n q : ℕ) where
+   den : Pol n q
+   Y : Program n q
+   G : Finset (Piece n q)
++
++structure Blueprint (n q : ℕ) extends Plan n q where
+   cover : ∀ p : Pol n q →+* ℝ, p den = 0 → ∃ z ∈ G, z.holds (RingHom.ker p)
+ 
+-def Certificate.blueprint (A : Certificate n q) : Blueprint n q := ⟨A.den,A.Y,A.G,A.cover⟩
++def Certificate.blueprint (A : Certificate n q) : Blueprint n q := ⟨⟨A.den,A.Y,A.G⟩,A.cover⟩
+ 
+-namespace Blueprint
+-variable (A : Blueprint n q)
++namespace Plan
++variable (A : Plan n q)
+ 
+ def bound := max (depth A.den) (max (Finset.univ.sup fun r => (A.Y r).cost)
+   (A.G.sup fun z => Finset.univ.sup fun i => depth (z.f i)))
+@@ -63,7 +65,7 @@
+     (point_smooth (z := Targets.gather A.bound) hm (fun t =>
+       (gather_smooth A.bound t).contDiffAt) A.den).continuousAt) continuous_const
+ 
+-end Blueprint
++end Plan
+ 
+ end Gromov.Curved.Conormal.Ambient
+ end
+--- a/Gromov/Curved/UniformDense.lean
++++ b/Gromov/Curved/UniformDense.lean
+@@ -34,8 +34,8 @@
+   have hh : (t.jac p).IsLowerTriangular := fun i j h => ht.2 i j h
+   exact hh.det_ne_zero_iff.mpr fun i => (ht.1 i).2
+ 
+-namespace Blueprint
+-variable (A : Blueprint n q)
++namespace Plan
++variable (A : Plan n q)
+ 
+ def test (hO : IsOpen O) (X : Fields o q) (Y : ι → Fields o q) (m : R q → Mat q)
+     (t : ↥A.G) (w : Params ι × R n) (i : Fin (n+1)) :=
+@@ -67,21 +67,38 @@
+     rw [map_smul,smul_eq_mul,mul_comm]
+     exact congrArg (· * c j) (run_d hm X u _ (A.test_le t i) _ (t.val.pos j) (hv j))
+ 
+-lemma dense (hm : Metric m) (hy : Free A.bound hO Y) (hp : 0 < Module.finrank ℝ (Params ι))
+-    (X : Fields o q) : Dense {u | ∀ x : O, point m (stream hO (X+vary Y u) x) A.den ≠ 0} := by
++lemma dense_if (hm : Metric m) (hy : Free A.bound hO Y) (hp : 0 < Module.finrank ℝ (Params ι))
++    (X : Fields o q) (H : Stream n q → Prop)
++    (hc : ∀ z, H z → point m z A.den = 0 →
++      ∃ t ∈ A.G, t.holds (RingHom.ker (point m z))) :
++    Dense {u | ∀ x : O, H (stream hO (X+vary Y u) x) → point m (stream hO (X+vary Y u) x) A.den ≠ 0} := by
+   let S : Set (Params ι × R n) :=
+-    {w | ∃ x : O, w.2 = x.val ∧ point m (stream hO (X+vary Y w.1) x) A.den = 0}
++    {w | ∃ x : O, w.2 = x.val ∧ H (stream hO (X+vary Y w.1) x) ∧ point m (stream hO (X+vary Y w.1) x) A.den = 0}
+   have he : ∀ w ∈ S, ∃ t, w ∈ Avoid.regular (A.test hO X Y m t) := by
+-    rintro ⟨u,y⟩ ⟨x,hy',hx⟩
++    rintro ⟨u,y⟩ ⟨x,hy',hh',hx⟩
+     change y = x.val at hy'
+     subst y
+-    obtain ⟨t,ht,hh⟩ := A.cover _ hx
++    obtain ⟨t,ht,hh⟩ := hc _ hh' hx
+     exact ⟨⟨t,ht⟩,A.regular hm hy ⟨t,ht⟩ hh⟩
+   apply (Avoid.simultaneous hp S _ he).mono
+-  intro u hu x hx
+-  exact hu x.val ⟨x,rfl,hx⟩
++  intro u hu x hh hx
++  exact hu x.val ⟨x,rfl,hh,hx⟩
+ 
+-theorem dense_patch (hq : 0 < q) (hm : Metric m) : Atlas.DenseOnPatches (A.valid m) := by
++def validOver (m : R q → Mat q) (L : Set (R q)) : Set (Tower n A.bound (R q)) :=
++  {z | value n A.bound (R q) z ∈ L → z ∈ A.valid m}
++
++def origin (z : Stream n q) : R q := fun i => z (i,0)
++
++lemma starts (ho : IsOpen O) (o x : O) (hf : OnPatch O F) :
++    origin (stream ho (fields ho o hf) x) = F x.val := by
++  funext r
++  rw [origin,stream,sample_apply,lift_zero (fields ho o hf r).property ho]
++  rfl
++
++theorem dense_over (hq : 0 < q) (hm : Metric m) (L : Set (R q))
++    (hc : ∀ z, origin z ∈ L → point m z A.den = 0 →
++      ∃ t ∈ A.G, t.holds (RingHom.ker (point m z))) :
++    Atlas.DenseOnPatches (A.validOver m L) := by
+   intro O ho o F hF
+   let I := Poly.indices n q A.bound
+   obtain ⟨B,hB⟩ := Poly.prescribe_family ho o I
+@@ -97,7 +114,7 @@
+     fun i x => contDiffAt_pi.mpr fun r => (show RealChart.Smooth o _ from (B i r).property) x
+   let X := fields ho o hF
+   refine ⟨↥I,inferInstance,V,hv,?_⟩
+-  apply (dense A hm hr hp X).mono
++  apply (dense_if A hm hr hp X (fun z => origin z ∈ L) hc).mono
+   intro u hu y hy
+   have ha := addFamily_onPatch hF hv u
+   have eq : fields ho o ha = X + vary B u := by
+@@ -108,8 +125,21 @@
+       F x.val r + (smoothRing o).val (vary B u r) x
+     simp [V,vary,Fintype.linearCombination_apply,Finset.sum_apply,map_sum]
+   have hs := same_jet ho o ⟨y,hy⟩ ha A.bound
+-  rw [eq] at hs
+-  exact (hs.agree m A.den A.den_le).trans_ne (hu ⟨y,hy⟩)
++  intro hy'
++  rw [value_jet] at hy'
++  have hy'' := starts ho o ⟨y,hy⟩ ha
++  rw [eq] at hs hy''
++  exact (hs.agree m A.den A.den_le).trans_ne (hu ⟨y,hy⟩ (hy''.symm ▸ hy'))
++
++end Plan
++
++namespace Blueprint
++
++theorem dense_patch (A : Blueprint n q) (hq : 0 < q) (hm : Metric m) :
++    Atlas.DenseOnPatches (A.valid m) := by
++  have he : A.validOver m univ = A.valid m := by ext; simp [Plan.validOver]
++  rw [← he]
++  exact A.dense_over hq hm univ fun _ _ => A.cover _
+ 
+ end Blueprint
+ 
+--- a/Gromov/Curved/UniformFormula.lean
++++ b/Gromov/Curved/UniformFormula.lean
+@@ -75,8 +75,8 @@
+ 
+ end Recipe
+ 
+-namespace Blueprint
+-variable (A : Blueprint n q)
++namespace Plan
++variable (A : Plan n q)
+ 
+ def lower (m : R q → Mat q) (z : Tower n A.bound (R q)) :
+     Tower n A.bound (Mat n) →L[ℝ] R q :=
+@@ -101,7 +101,7 @@
+   fun x => ((A.smooth_lower hm (ht _ x.property)).comp (f := jet A.bound F) x.val
+     (jet_smooth (hf x) A.bound)).clm_apply (jet_smooth (hg x) A.bound)
+ 
+-end Blueprint
++end Plan
+ 
+ end Gromov.Curved.Conormal.Ambient
+ end
+--- a/Gromov/Curved/UniformSolver.lean
++++ b/Gromov/Curved/UniformSolver.lean
+@@ -20,16 +20,16 @@
+ variable {O : Set (R n)} {F W : R n → R q} {m : R q → Mat q} {g : R n → Mat n} {o : O}
+ 
+ 
+-namespace Blueprint
+-variable (A : Blueprint n q)
++namespace Plan
++variable (A : Plan n q)
+ 
+-def Works (hm : Metric m) : Prop :=
+-  ∀ {U : Set (R n)} {X : R n → R q} (ho : IsOpen U) (x : U) (hx : OnPatch U X)
++def WorksOn (hm : Metric m) (W : Set (R q)) : Prop :=
++  ∀ {U : Set (R n)} {X : R n → R q} (ho : IsOpen U) (x : U) (hx : OnPatch U X) (_ : MapsTo X U W)
+       (g : SymSlot n → Fn x) (c : Fn x),
+     let P := instanceModel hm ho x hx
+     P.read A.den * c = 1 → ∀ i j, P.op i j (execute P g c A.Y) = g (Sym2.mk i j)
+ 
+-theorem realize (hm : Metric m) (hw : A.Works hm) (hO : IsOpen O) (o : O) (hf : OnPatch O F)
++theorem realize (hm : Metric m) {L : Set (R q)} (hw : A.WorksOn hm L) (hl : MapsTo F O L) (hO : IsOpen O) (o : O) (hf : OnPatch O F)
+     (ht : Whitney.Meets (A.valid m) F O) (hg : OnPatch O g) :
+     ∃ V : Fields o q, (∀ i j, (instanceModel hm hO o hf).op i j V =
+       inputs hO o hg (Sym2.mk i j)) ∧ ∀ x : O, ∀ r, A.solution m F g x.val r = (V r).val x := by
+@@ -44,7 +44,7 @@
+   let c : Fn o := ⟨fun x => (v.val x)⁻¹,hs⟩
+   have hc : P.read A.den * c = 1 :=
+     Subtype.ext (funext fun x => mul_inv_cancel₀ (hn x))
+-  refine ⟨execute P (inputs hO o hg) c A.Y,hw hO o hf _ c hc,fun x r => ?_⟩
++  refine ⟨execute P (inputs hO o hg) c A.Y,hw hO o hf hl _ c hc,fun x r => ?_⟩
+   exact Recipe.interpret hm hO o x hf hg (b := A.den) (k := A.bound) c
+     (by rw [he]) _ (A.cost_le r)
+ 
+@@ -56,10 +56,10 @@
+     ContDiffAt ℝ ∞ (A.formula m) y :=
+   (hm.raise.comp (value n A.bound (R q)).contDiff).contDiffAt.clm_comp (A.smooth_lower hm hy)
+ 
+-theorem correct (hm : Metric m) (hw : A.Works hm) (hO : IsOpen O) (hf : OnPatch O F)
++theorem correct (hm : Metric m) {L : Set (R q)} (hw : A.WorksOn hm L) (hl : MapsTo F O L) (hO : IsOpen O) (hf : OnPatch O F)
+     (ht : Whitney.Meets (A.valid m) F O) (hg : OnPatch O g) (hs : SymmetricOn O g) (x : O) :
+     change m F (fun y => A.formula m (jet A.bound F y) (jet A.bound g y)) x.val = g x.val := by
+-  obtain ⟨V,hv,he⟩ := A.realize hm hw hO x hf ht hg
++  obtain ⟨V,hv,he⟩ := A.realize hm hw hl hO x hf ht hg
+   have hl (y) : A.formula m (jet A.bound F y) (jet A.bound g y) = raised m F (A.solution m F g) y := by
+     simp only [formula,ContinuousLinearMap.comp_apply,value_jet]
+     rfl
+@@ -67,6 +67,28 @@
+   funext i j
+   rw [← op_eq hm hO hf he (A.smooth_solution hm hf ht hg) x i j,hv]
+   exact correct_output hO x hg hs i j
++
++end Plan
++
++namespace Blueprint
++variable (A : Blueprint n q)
++
++def Works (hm : Metric m) : Prop :=
++  ∀ {U : Set (R n)} {X : R n → R q} (ho : IsOpen U) (x : U) (hx : OnPatch U X)
++      (g : SymSlot n → Fn x) (c : Fn x),
++    let P := instanceModel hm ho x hx
++    P.read A.den * c = 1 → ∀ i j, P.op i j (execute P g c A.Y) = g (Sym2.mk i j)
++
++theorem realize (hm : Metric m) (hw : A.Works hm) (hO : IsOpen O) (o : O) (hf : OnPatch O F)
++    (ht : Whitney.Meets (A.valid m) F O) (hg : OnPatch O g) :
++    ∃ V : Fields o q, (∀ i j, (instanceModel hm hO o hf).op i j V =
++      inputs hO o hg (Sym2.mk i j)) ∧ ∀ x : O, ∀ r, A.solution m F g x.val r = (V r).val x :=
++  A.toPlan.realize hm (L := univ) (fun ho x hx _ => hw ho x hx) (mapsTo_univ _ _) hO o hf ht hg
++
++theorem correct (hm : Metric m) (hw : A.Works hm) (hO : IsOpen O) (hf : OnPatch O F)
++    (ht : Whitney.Meets (A.valid m) F O) (hg : OnPatch O g) (hs : SymmetricOn O g) (x : O) :
++    change m F (fun y => A.formula m (jet A.bound F y) (jet A.bound g y)) x.val = g x.val :=
++  A.toPlan.correct hm (L := univ) (fun ho x hx _ => hw ho x hx) (mapsTo_univ _ _) hO hf ht hg hs x
+ 
+ def solver (hq : 0 < q) (hm : Metric m) (hw : A.Works hm) : Atlas.Solver n A.bound m :=
+   ⟨A.valid m,A.formula m,A.opened hm,A.dense_patch hq hm,A.smooth_formula hm,
+--- a/Gromov/Curved/AtlasLocal.lean
++++ b/Gromov/Curved/AtlasLocal.lean
+@@ -36,10 +36,27 @@
+     OnPatch U X → Whitney.Meets test X U → OnPatch U g → SymmetricOn U g →
+     ∀ x ∈ U, change m X (fun w => op (jet k X w) (jet k g w)) x = g x
+ 
++/-- A target chart only uses the rule at points in the image of its compact piece.
++The auxiliary open test may therefore be larger away from this image. -/
++structure ChartSolver (n k : ℕ) (m : R q → Mat q) (L : Set (R q)) where
++  test : Set (Tower n k (R q))
++  op : Tower n k (R q) → Tower n k (Mat n) →L[ℝ] R q
++  opened : IsOpen test
++  dense : ∃ T : Set (Tower n k (R q)), IsOpen T ∧ DenseOnPatches T ∧
++    ∀ z ∈ T, value n k (R q) z ∈ L → z ∈ test
++  smooth : ∀ z ∈ test, ContDiffAt ℝ ∞ op z
++  solves : ∀ {U : Set (R n)} {X : R n → R q} {g : R n → Mat n}, IsOpen U →
++    OnPatch U X → Whitney.Meets test X U → OnPatch U g → SymmetricOn U g →
++    ∀ x ∈ U, change m X (fun w => op (jet k X w) (jet k g w)) x = g x
++
++def Solver.restrictTo {m : R q → Mat q} (A : Solver n k m) (L : Set (R q)) :
++    ChartSolver n k m L :=
++  ⟨A.test,A.op,A.opened,⟨A.test,A.opened,A.dense,fun _ hz _ => hz⟩,A.smooth,A.solves⟩
++
+ structure Book (n k : ℕ) (D : Cover q N) (h : Tensors q N) where
+   metric : ℕ → R q → Mat q
+   agrees : ∀ j, ∀ y ∈ D.K j, metric j =ᶠ[𝓝 ((D.chart j).val y)] h (D.chart j)
+-  solver : ∀ j, Solver n k (metric j)
++  solver : ∀ j, ChartSolver n k (metric j) ((D.chart j).val '' D.K j)
+ 
+ def Book.good (B : Book n k D h) (C : Cover n M) :=
+   classOf C D (fun j => (B.solver j).test)
+--- a/Gromov/Curved/AtlasInverse.lean
++++ b/Gromov/Curved/AtlasInverse.lean
+@@ -86,8 +86,15 @@
+   obtain ⟨C⟩ := Cover.exists_cover n M
+   obtain ⟨ρ,hρ⟩ := C.split
+   obtain ⟨σ,hσ⟩ := D.split
+-  exact ⟨B.good C,generic C D (fun j => (B.solver j).opened) (fun j => (B.solver j).dense),
++  choose T ho hd he using fun j => (B.solver j).dense
++  refine ⟨B.good C,⟨fun _ h => h.1,fun _ => strong_open (fun j => (B.solver j).opened),?_⟩,
+     inverts hρ hσ hh B⟩
++  intro f hf w
++  obtain ⟨g,hg,hc⟩ := (generic C D ho hd).2.2 f hf w
++  refine ⟨g,⟨hg.1,fun i j x hx hy => he j _ (hg.2 i j x hx hy) ?_⟩,hc⟩
++  rw [atPoint,value_jet,inCharts,Function.comp_apply,Function.comp_apply,
++    (C.chart i).val.left_inv (C.small_inside i hx)]
++  exact ⟨g x,hy,rfl⟩
+ 
+ end Gromov.Curved.Atlas
+ end
+--- a/Gromov/Curved/AtlasReduction.lean
++++ b/Gromov/Curved/AtlasReduction.lean
+@@ -76,7 +76,7 @@
+     rw [hd j]
+     exact he _ _ (hs _ (interior_subset (D.nested j hy)))
+   exact of_book M hh.1 (D := D) (n := n) (k := k)
+-    ⟨fun j => m (s j),ha,fun j => (H _ (hm (s j))).some⟩
++    ⟨fun j => m (s j),ha,fun j => (H _ (hm (s j))).some.restrictTo _⟩
+ 
+ theorem sufficient (H : ∀ n q, 0 < n → slots n < q → ∃ k, Coordinate n q k) :
+     Conjecture42 := by
+--- a/Gromov/Curved/Background/Manifold.lean
++++ b/Gromov/Curved/Background/Manifold.lean
+@@ -38,7 +38,7 @@
+   obtain ⟨D,g,hc,hm,ha⟩ := hc
+   obtain ⟨k,hk⟩ := uniform hq ht
+   exact Atlas.of_book M hh.1 (D := D) (n := n) (k := k)
+-    ⟨g,ha,fun j => (hk _ (hc j) (hm j)).some⟩
++    ⟨g,ha,fun j => (hk _ (hc j) (hm j)).some.restrictTo _⟩
+ 
+ theorem manifold (hn : 0 < n) (hq : slots n < q) (hh : PseudoMetric h)
+     (hc : Covered C₀ h) (ha : FiniteAlgebra C₀) :
+--- a/Gromov/Curved/Background/Solver.lean
++++ b/Gromov/Curved/Background/Solver.lean
+@@ -25,7 +25,7 @@
+   let b := ∑ x ∈ B, (x.val : Pol n q)^2
+   have hb : b ∈ ideal J := (ideal J).sum_mem fun x _ => by rw [sq]; exact (ideal J).mul_mem_left _ x.property
+   obtain ⟨Y,hy⟩ := inverses hb
+-  refine ⟨⟨b,Y,G,fun p he => H (RingHom.ker p) (RingHom.ker_isPrime p) ?_⟩,hy⟩
++  refine ⟨⟨⟨b,Y,G⟩,fun p he => H (RingHom.ker p) (RingHom.ker_isPrime p) ?_⟩,hy⟩
+   simp only [b,map_sum,map_pow,Finset.sum_eq_zero_iff_of_nonneg
+       (fun _ _ => sq_nonneg _),sq_eq_zero_iff] at he
+   exact he

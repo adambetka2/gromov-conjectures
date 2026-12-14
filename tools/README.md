@@ -1,0 +1,26 @@
+# Shared tools and proof methods
+
+We use the same local operator throughout. For $\Phi_h(f)=f^*h$ we write $L_f=d\Phi_h(f)$. An inverse $L_fR_f=1$ lets us correct metric errors. The complementary operator $1-R_fL_f$ creates infinitesimal motions that keep the metric fixed.
+
+[Research checkpoint and next attack](CHECKPOINT.md) · [Verification](VERIFICATION.md) · [Extension audits](EXTENSIONS.md#checking-the-results) · [Open problems and prior work](FRONTIERS.md) · [Other nonlinear PDEs](PDE.md)
+
+| Problem | Method | Where we use it |
+| --- | --- | --- |
+| Count independent derivatives | [Dimension bounds](Gromov/Dimensions.lean), [Spencer calculation](Gromov/Spencer.lean), [filtered symbol comparison](Gromov/Theory/README.md) | [Rigidity](../76-rigidity/README.md) and [the sharp lower bound](../77-microflexibility/Gromov/Lower.lean) |
+| Convert formal identities into a local inverse | [Rank variation](Gromov/Pencil.lean), [selection of minors](Gromov/Selection.lean), [multipliers](Gromov/Multiplier.lean) | [Euclidean construction](../77-microflexibility/PROOF.md) and [curved adjoint](../42-curved-targets/Gromov/Curved/CONORMAL.md) |
+| Exclude exceptional derivatives | [Prime separation](Gromov/Prime.lean), [field extensions](Gromov/Extension.lean), [conormal estimates](Gromov/Conormal.lean), [avoidance](Gromov/Avoid.lean) | [Density on a manifold](../77-microflexibility/Gromov/Density.lean) |
+| Pass from infinitesimal motions to actual families | [Bending and repair](Gromov/Bendings/README.md), [short lifting](../77-microflexibility/Gromov/Lifting/README.md) | [Families of inequivalent realizations](../77-multiplicity/Gromov/Freedom/Multiplicity.lean) |
+| Relate 76, 77 and 42 | [Fix one patch and move another](Gromov/Unification/README.md), [count local bending derivatives](../77-multiplicity/Gromov/Freedom/Density.lean) | [Comparison through the dimension threshold](../77-multiplicity/Gromov/Freedom/Threshold.lean) |
+
+## Working with Lean
+
+From `math` we run `./bootstrap.sh` on a fresh checkout. We use `lake build` for the base theorem and the command below for all eight entry points. [Lake](../lakefile.toml) maps the folders to the original `Gromov.*` module names.
+
+```sh
+lake build Gromov Gromov.Curved Gromov.Rigidity Gromov.Lifting \
+  Gromov.Freedom Gromov.Theory Gromov.Bendings Gromov.Unification
+```
+
+We keep the regional draft separate from the curved entry point. We check it with `lake build Gromov.Curved.Region.Program`.
+
+For exported proof checks we use [`./verify.sh`](../verify.sh) for the base and [`./verify-module.sh`](../verify-module.sh) with one of `Curved`, `Rigidity`, `Lifting`, `Freedom`, `Theory`, `Bendings` or `Unification`.
