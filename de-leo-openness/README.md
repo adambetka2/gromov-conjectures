@@ -13,4 +13,4 @@ We use the strong Whitney smooth topology. Given a small enough change of the me
 
 We begin with $\Phi(X+Y)=\Phi(X)+L_XY+\Phi(Y)$. We [smooth the corrections](Gromov/Smoothing.lean) to control the derivative loss, [prove convergence](Gromov/Exact.lean), then [combine the local changes](Gromov/Rounds.lean) over the manifold. [`Gromov.Targets.joint`](Gromov/Joint.lean#L40) gives inversion and openness together. [The statement audit](../77-microflexibility/StatementAudit.lean#L316-L367) relates the neighborhood formulation to openness of the map.
 
-At $q=s$ the [differential inverse fails](../77-microflexibility/Gromov/Lower.lean#L59). Openness by itself remains undecided here. This local result also leaves the question of [global realization of a prescribed metric](../global-embedding/README.md) open.
+At $q=s$ the [differential inverse fails](../77-microflexibility/Gromov/Lower.lean#L59). Openness by itself remains undecided here. This local result also leaves the question of global realization of a prescribed metric open.

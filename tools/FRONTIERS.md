@@ -2,7 +2,7 @@
 
 [Results and verification](EXTENSIONS.md) · [A common dimension law](../77-multiplicity/README.md) · [Original questions, pp. 69–70](https://www.ihes.fr/~gromov/wp-content/uploads/2018/08/nash-copy-Oct9.pdf#page=69)
 
-**Research screen, 14 December 2026.** We found no named open conjecture that simultaneously lacks a public proof claim, lacks a public Lean solution and follows immediately from our results. Our proposed targets, [equal-metric tuples](../78-equal-metrics/README.md) and [global embedding](../global-embedding/README.md), require further arguments. The direct implications below have Lean proofs here. No priority claim is attached to them.
+**Research screen, 14 December 2026.** We found no named open conjecture that simultaneously lacks a public proof claim, lacks a public Lean solution and follows immediately from our results. Our proposed targets, equal-metric tuples and global embedding, require further arguments. The direct implications below have Lean proofs here. No priority claim is attached to them.
 
 ## What follows
 
