@@ -95,3 +95,8 @@ roots = ["Gromov.Lorentz"]
 name = "EqualMetrics"
 srcDir = "78-equal-metrics"
 roots = ["Gromov.EqualMetrics"]
+
+[[lean_lib]]
+name = "PhysicsConstraints"
+srcDir = "physics-constraints"
+roots = ["Gromov.Physics"]

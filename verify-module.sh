@@ -11,8 +11,9 @@ case "$module" in
   CurvedNonlinear) dir=42-curved-nonlinear ;;
   Lorentz) dir=lorentzian-lifting ;;
   EqualMetrics) dir=78-equal-metrics ;;
+  Physics) dir=physics-constraints ;;
   Theory|Unification|Bendings) dir=tools ;;
-  *) echo "Choose Lifting, Curved, Theory, Rigidity, Unification, Bendings, Freedom, CurvedNonlinear, Lorentz, EqualMetrics" >&2; exit 2 ;;
+  *) echo "Choose Lifting, Curved, Theory, Rigidity, Unification, Bendings, Freedom, CurvedNonlinear, Lorentz, EqualMetrics, Physics" >&2; exit 2 ;;
 esac
 mkdir -p .scratch
 audit="$dir/Gromov/$module/Audit.lean"
