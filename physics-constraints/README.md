@@ -1,0 +1,33 @@
+# Physics Constraints (`Gromov.Physics`)
+
+Lean 4 formalization of compactly supported local right-invertibility, exact nonlinear localized constraint perturbations, and quantitative symmetry blow-up bounds for underdetermined geometric PDEs, extending the repository's formal-adjoint inversion and Fourier-free Nash–Moser engine.
+
+## Module Structure
+
+- **`Gromov/Physics/Core/`**:
+  - `Calculus.lean`, `Geometry.lean`, `Divergence.lean`, `Green.lean`, `Variation.lean`, `JetGeometry.lean`: Coordinate-patch Riemannian calculus, Christoffel symbols, curvature tensors, covariant divergence, Green's identities, exact first-variation identities, and jet-bundle smoothness.
+  - `DiffOp.lean`: General 2nd-order matrix differential operators (`DiffOp2`) and exact formal $L^2$-adjoints with respect to $dx$ and $d\mu_g$.
+  - `NashMoser.lean`: Generalized compactly supported Fourier-free Nash–Moser engine (`GenOp`, `GenMachine`, `GenBatch`) supporting arbitrary state/target spaces, arbitrary finite-order differential operators (`DiffOp2Jet`), and uniform estimates across compact parameter families.
+- **`Gromov/Physics/YangMills/`** (cf. Oh–Tataru, `arXiv:1709.08604`):
+  - `Defs.lean`: Metric Lie algebras, Gauss constraint $D_A^* E$, formal adjoint $D_A$, curvature $F_A$, irreducibility and infinitesimal irreducibility.
+  - `Inverse.lean`: Necessary condition (`ym_compact_right_inverse_implies_irreducible`), algebraic left inverse via curvature/covariant-derivative Gram matrix (`ymLeftInv_apply`), compactly supported right inverse (`ymRightInv_solves`), openness, and density witness for $\mathfrak{su}(2)$.
+  - `Nonlinear.lean`: Exact one-shot nonlinear localized Gauss-law correction (`ym_nonlinear_localized_correction`), vacuum restoration (`ym_nonlinear_gauss_restoration`), $C^2$-open stability, and uniform compact-family control (`ym_nonlinear_localized_family`).
+- **`Gromov/Physics/ScalarCurvature/`** (cf. Corvino–Eichmair–Miao, `arXiv:1211.6168`):
+  - `Defs.lean`: Scalar curvature $R(g)$, linearized operator $L_g$, formal adjoint $L_g^*$ (static potentials), non-staticity.
+  - `Inverse.lean`: Necessary condition (`scalar_compact_right_inverse_implies_nonStatic`), prolongation connection and curvature Gram matrix (`scalar_prolongation_identity`, `scalarLeftInv_apply`), compactly supported right inverse (`scalarRightInv_solves`), openness, and explicit 3D non-static witness (`nonStaticWitness3_nonStaticJet`).
+  - `Nonlinear.lean`: Exact nonlinear localized scalar-curvature perturbations (`scalar_localized`) and uniform control on compact families of non-static metrics (`scalar_localized_family`) via `GenMachine`.
+- **`Gromov/Physics/Einstein/`** (cf. Beig–Chruściel–Schoen, `arXiv:gr-qc/0403042`):
+  - `Defs.lean`: Einstein constraint map $\Phi(g, K) = (\mathcal{H}(g, K), \mathcal{J}(g, K))$, linearization $D\Phi_{(g,K)}$, formal adjoint $D\Phi_{(g,K)}^*$ (KIDs / Killing Initial Data).
+  - `Inverse.lean`: Necessary condition (`einstein_compact_right_inverse_implies_noKID`), full Beig–Chruściel KID prolongation connection and curvature Gram matrix (`kid_prolongation_identity`, `einsteinLeftInv_apply`), compactly supported right inverse (`einsteinRightInv_solves`), openness, and explicit 3D no-KID witness (`kidWitnessK3_noKIDJet`).
+  - `Nonlinear.lean`: Exact nonlinear localized Einstein constraint perturbations (`einstein_localized`), vacuum restoration (`einstein_localized_vacuum_restoration`), and uniform compact-family control (`einstein_localized_family`) via `GenMachine`.
+  - `Blowup.lean`: Quantitative symmetry blow-up bounds: Gram determinant vanishing and Lipschitz decay at KIDs (`kidGram_det_eq_zero_of_isKID`, `kidGram_det_lipschitz_at_symmetry`), universal $L^2$-orthogonality (`kidPairing_linEinstein_eq_zero`), universal $\Omega(d^{-1})$ linear lower bound and divergence (`einstein_linear_blowup_inv_d`, `einstein_linear_cost_tendsto_top`), universal nonlinear lower bound $\min(\Omega(d^{-1}), \Omega(\sqrt{c}))$ and exact-symmetry barrier (`einstein_nonlinear_blowup_min_bound`, `einstein_nonlinear_symmetric_barrier`), and matching $O((\det G_{\text{KID}})^{-3})$ constructive upper bound (`einsteinRightInv_cost_upper_bound`, `einsteinRightInv_cost_upper_bound_delta`).
+- **`StatementAudit.lean`** & **`Gromov/Physics/Audit.lean`**: Independent Mathlib-level definition audit and full `#print axioms` verification.
+
+## Verification
+
+```sh
+LEAN_NUM_THREADS=1 lake build Gromov.Physics
+lake env lean --root=physics-constraints physics-constraints/StatementAudit.lean
+lake env lean --root=physics-constraints physics-constraints/Gromov/Physics/Audit.lean
+./verify-module.sh Physics
+```

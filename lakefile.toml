@@ -80,3 +80,9 @@ roots = [
   "Gromov.Conormal", "Gromov.Dimensions", "Gromov.Extension", "Gromov.Multiplier",
   "Gromov.Pencil", "Gromov.Prime", "Gromov.Selection", "Gromov.Spencer",
 ]
+
+[[lean_lib]]
+name = "PhysicsConstraints"
+srcDir = "physics-constraints"
+roots = ["Gromov.Physics"]
+
