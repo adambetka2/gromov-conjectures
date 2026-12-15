@@ -27,8 +27,8 @@ Umbrella entry point for `42-curved-nonlinear`:
    `sharpLoss`, `poleOrder`, `systemPole`, and `DenomMargin`.
 2. `Taylor`: smooth second-order curved Taylor remainder bound
    `‖Φ_h(X + Y) - Φ_h(X) - L_X Y‖_k ≤ C ‖Y‖_{k+1}²` for arbitrary-signature smooth metrics.
-3. `SharpClock` & `CurvedMachine`: sharpened Nash-Moser smoothing clock (`sharpLoss k m = 9m + 4k + 15`
-   replacing `29m + 89`) and curved compact-support localized nonlinear Nash-Moser solver.
+3. `SharpClock` & `CurvedMachine`: sharpened Nash-Moser smoothing clock (`sharpLoss k m < Nash.loss m`
+   when `k + 1 ≤ m`) and curved compact-support localized nonlinear Nash-Moser solver.
 4. `Quantitative`: explicit polynomial-in-`1/|b(j^L X)|` operator-norm, correction-cost,
    safe-jet-radius, and attainable metric-neighborhood radius estimates.
 5. `CurvedOpen`, `CurvedLifting`, & `Cases`: global smooth local openness (`CurvedLocallyOpen`) and

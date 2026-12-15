@@ -166,7 +166,7 @@ The metric changes by exactly a linear term plus the metric of the displacement.
 
 ### Scope of the review
 
-Read [Targets](Gromov/Targets.lean) first. It fixes the manifold class, the overlap law, the jet topology and the quantifiers. [Threshold](Gromov/Threshold.lean) packages the same joint assertion at fixed dimensions. [PROOF.md](PROOF.md) explains the analytic and geometric argument. The [earlier handwritten draft](../../output/projected-gravity/priority/Argument.md) is historical. In particular its tentative order counts differ from the rectangular truncations proved here.
+Read [Targets](Gromov/Targets.lean) first. It fixes the manifold class, the overlap law, the jet topology and the quantifiers. [Threshold](Gromov/Threshold.lean) packages the same joint assertion at fixed dimensions. [PROOF.md](PROOF.md) explains the analytic and geometric argument. The earlier handwritten draft is historical. In particular its tentative order counts differ from the rectangular truncations proved here.
 
 ## Reproduce
 

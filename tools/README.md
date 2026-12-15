@@ -2,7 +2,7 @@
 
 We use the same local operator throughout. For $\Phi_h(f)=f^*h$ we write $L_f=d\Phi_h(f)$. An inverse $L_fR_f=1$ lets us correct metric errors. The complementary operator $1-R_fL_f$ creates infinitesimal motions that keep the metric fixed.
 
-[Research checkpoint and next attack](CHECKPOINT.md) · [Verification](VERIFICATION.md) · [Extension audits](EXTENSIONS.md#checking-the-results) · [Open problems and prior work](FRONTIERS.md) · [Other nonlinear PDEs](PDE.md)
+[Research checkpoint](CHECKPOINT.md) · [Verification](VERIFICATION.md) · [Extension audits](EXTENSIONS.md#checking-the-results) · [Open problems and prior work](FRONTIERS.md) · [Other nonlinear PDEs](PDE.md)
 
 | Problem | Method | Where we use it |
 | --- | --- | --- |
@@ -14,13 +14,15 @@ We use the same local operator throughout. For $\Phi_h(f)=f^*h$ we write $L_f=d\
 
 ## Working with Lean
 
-From `math` we run `./bootstrap.sh` on a fresh checkout. We use `lake build` for the base theorem and the command below for all eight entry points. [Lake](../lakefile.toml) maps the folders to the original `Gromov.*` module names.
+From the repository root we run `./bootstrap.sh` on a fresh checkout. We use `lake build` for the base theorem and the command below for all fourteen [entry points](../lakefile.toml).
 
 ```sh
 lake build Gromov Gromov.Curved Gromov.Rigidity Gromov.Lifting \
-  Gromov.Freedom Gromov.Theory Gromov.Bendings Gromov.Unification
+  Gromov.Freedom Gromov.Theory Gromov.Bendings Gromov.Unification \
+  Gromov.CurvedNonlinear Gromov.Lorentz Gromov.EqualMetrics \
+  Gromov.Physics Gromov.LocalDecomp HigherOrderPDE
 ```
 
 We keep the regional draft separate from the curved entry point. We check it with `lake build Gromov.Curved.Region.Program`.
 
-For exported proof checks we use [`./verify.sh`](../verify.sh) for the base and [`./verify-module.sh`](../verify-module.sh) with one of `Curved`, `Rigidity`, `Lifting`, `Freedom`, `Theory`, `Bendings` or `Unification`.
+For exported proof checks we use [`./verify.sh`](../verify.sh) for the base and [`./verify-module.sh`](../verify-module.sh) with one of `Curved`, `Rigidity`, `Lifting`, `Freedom`, `Theory`, `Bendings`, `Unification`, `CurvedNonlinear`, `Lorentz`, `EqualMetrics`, `Physics`, `LocalDecomp` or `HigherOrderPDE`.

@@ -1,6 +1,8 @@
 # Lean research checkpoint · 14 December 2026
 
-**We paused at Gromov 42.** We proved the local rigidity statement in 76, the infinitesimal assertion in the first 77 and smooth Euclidean openness. We also proved short lifting for regular families. The first unresolved case of 42 in our work is a ten-dimensional source and a 56-dimensional target with an unrestricted smooth nondegenerate metric.
+**Update, 15 December 2026.** The [proof at $10\to56$](../42-curved-nonlinear/Gromov/CurvedNonlinear/TenFiftySixFull.lean#L33) supersedes the plan below. The [first remaining pair](../42-curved-targets/README.md#what-remains) is $11\to67$.
+
+**By 14 December** we had proved the local rigidity statement in 76, the infinitesimal assertion in the first 77 and smooth Euclidean openness. We also proved short lifting for regular families. The first unresolved case of 42 in our work was a ten-dimensional source and a 56-dimensional target with an unrestricted smooth nondegenerate metric.
 
 [Results table](../README.md) · [Definitions](../77-microflexibility/STATEMENT.md) · [Prior work](FRONTIERS.md)
 
