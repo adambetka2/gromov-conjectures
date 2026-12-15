@@ -85,3 +85,13 @@ roots = [
 name = "CurvedNonlinear"
 srcDir = "42-curved-nonlinear"
 roots = ["Gromov.CurvedNonlinear"]
+
+[[lean_lib]]
+name = "LorentzianLifting"
+srcDir = "lorentzian-lifting"
+roots = ["Gromov.Lorentz"]
+
+[[lean_lib]]
+name = "EqualMetrics"
+srcDir = "78-equal-metrics"
+roots = ["Gromov.EqualMetrics"]
