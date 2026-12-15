@@ -26,4 +26,4 @@ else
 fi
 lean --version
 export LEAN_NUM_THREADS="${LEAN_NUM_THREADS:-6}"
-lake build
+lake build "$@"

@@ -110,3 +110,8 @@ roots = ["Gromov.LocalDecomp"]
 name = "HigherOrderPDE"
 srcDir = "higher-order-pde"
 roots = ["HigherOrderPDE"]
+
+[[lean_lib]]
+name = "NonlinearPDE"
+srcDir = "tools"
+roots = ["Gromov.Nonlinear.Cubic", "Gromov.Nonlinear.ExactTwoForm"]

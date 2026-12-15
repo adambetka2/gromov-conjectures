@@ -46,6 +46,8 @@ Test whether successive brackets recover missing directions when the algebraic t
 
 ## 6. Pullback of a symmetric cubic tensor
 
+[Exact realization and relative lifting on Cartesian sources](Nonlinear-PDEs.md) treat this equation in a fixed, explicit ambient dimension. The threshold and the behavior at arbitrary base maps remain separate questions.
+
 A simple system is $\sum_a(dX^a)^{\otimes 3}=T$. Its linearization is $3\sum_a\operatorname{Sym}((dX^a)^{\otimes2}\otimes dV^a)$, using averaged symmetrization. Its adjoint involves $\partial_k(E^{ijk}\partial_iX^a\partial_jX^a)$. The first test is whether any nonzero symmetric cubic density still gives sufficiently many independent high-order map variations after the two contractions. Counting $\binom{n+2}{3}$ slots alone proves no sufficiency result.
 
 The common feature is a local differential constraint with room to vary the map. The arguments give no fluid evolution estimates or field equations for the gravity hypothesis.
