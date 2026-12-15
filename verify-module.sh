@@ -8,8 +8,10 @@ case "$module" in
   Rigidity) dir=76-rigidity ;;
   Lifting) dir=77-microflexibility ;;
   Freedom) dir=77-multiplicity ;;
+  Lorentz) dir=lorentzian-lifting ;;
+  EqualMetrics) dir=78-equal-metrics ;;
   Theory|Unification|Bendings) dir=tools ;;
-  *) echo "Choose Lifting, Curved, Theory, Rigidity, Unification, Bendings or Freedom" >&2; exit 2 ;;
+  *) echo "Choose Lifting, Curved, Theory, Rigidity, Unification, Bendings, Freedom, Lorentz or EqualMetrics" >&2; exit 2 ;;
 esac
 mkdir -p .scratch
 audit="$dir/Gromov/$module/Audit.lean"
