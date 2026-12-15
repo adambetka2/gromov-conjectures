@@ -100,3 +100,8 @@ roots = ["Gromov.EqualMetrics"]
 name = "PhysicsConstraints"
 srcDir = "physics-constraints"
 roots = ["Gromov.Physics"]
+
+[[lean_lib]]
+name = "LocalDecomp"
+srcDir = "local-and-decomp"
+roots = ["Gromov.LocalDecomp"]
