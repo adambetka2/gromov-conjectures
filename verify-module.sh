@@ -5,11 +5,12 @@ cd "$(dirname "$0")"
 module="${1:-}"
 case "$module" in
   Curved) dir=42-curved-targets ;;
+  CurvedNonlinear) dir=42-curved-nonlinear ;;
   Rigidity) dir=76-rigidity ;;
   Lifting) dir=77-microflexibility ;;
   Freedom) dir=77-multiplicity ;;
   Theory|Unification|Bendings) dir=tools ;;
-  *) echo "Choose Lifting, Curved, Theory, Rigidity, Unification, Bendings or Freedom" >&2; exit 2 ;;
+  *) echo "Choose Lifting, Curved, CurvedNonlinear, Theory, Rigidity, Unification, Bendings or Freedom" >&2; exit 2 ;;
 esac
 mkdir -p .scratch
 audit="$dir/Gromov/$module/Audit.lean"
