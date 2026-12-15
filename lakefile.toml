@@ -105,3 +105,8 @@ roots = ["Gromov.Physics"]
 name = "LocalDecomp"
 srcDir = "local-and-decomp"
 roots = ["Gromov.LocalDecomp"]
+
+[[lean_lib]]
+name = "HigherOrderPDE"
+srcDir = "higher-order-pde"
+roots = ["HigherOrderPDE"]

@@ -13,8 +13,9 @@ case "$module" in
   EqualMetrics) dir=78-equal-metrics ;;
   Physics) dir=physics-constraints ;;
   LocalDecomp) dir=local-and-decomp ;;
+  HigherOrderPDE) dir=higher-order-pde ;;
   Theory|Unification|Bendings) dir=tools ;;
-  *) echo "Choose Lifting, Curved, Theory, Rigidity, Unification, Bendings, Freedom, CurvedNonlinear, Lorentz, EqualMetrics, Physics, LocalDecomp" >&2; exit 2 ;;
+  *) echo "Choose Lifting, Curved, Theory, Rigidity, Unification, Bendings, Freedom, CurvedNonlinear, Lorentz, EqualMetrics, Physics, LocalDecomp, HigherOrderPDE" >&2; exit 2 ;;
 esac
 mkdir -p .scratch
 lib="Gromov.$module"
