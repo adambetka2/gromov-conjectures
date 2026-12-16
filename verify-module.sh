@@ -14,15 +14,16 @@ case "$module" in
   Physics) dir=physics-constraints ;;
   LocalDecomp) dir=local-and-decomp ;;
   HigherOrderPDE) dir=higher-order-pde ;;
+  YMMassGap) dir=ym-mass-gap ;;
   Theory|Unification|Bendings) dir=tools ;;
-  *) echo "Choose Lifting, Curved, Theory, Rigidity, Unification, Bendings, Freedom, CurvedNonlinear, Lorentz, EqualMetrics, Physics, LocalDecomp, HigherOrderPDE" >&2; exit 2 ;;
+  *) echo "Choose Lifting, Curved, Theory, Rigidity, Unification, Bendings, Freedom, CurvedNonlinear, Lorentz, EqualMetrics, Physics, LocalDecomp, HigherOrderPDE, YMMassGap" >&2; exit 2 ;;
 esac
 mkdir -p .scratch
 lib="Gromov.$module"
 audit="$dir/Gromov/$module/Audit.lean"
 case "$module" in
   LocalDecomp) audit="$dir/Audit.lean" ;;
-  HigherOrderPDE) lib="$module"; audit="$dir/Audit.lean" ;;
+  HigherOrderPDE|YMMassGap) lib="$module"; audit="$dir/Audit.lean" ;;
 esac
 lake build "$lib"
 lake env lean --root="$dir" "$audit"
