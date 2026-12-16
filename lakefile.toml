@@ -42,76 +42,82 @@ path = ".lake/downstream/mathlib4"
 # below before this default source directory for Gromov and its base proof.
 [[lean_lib]]
 name = "Gromov"
-srcDir = "77-microflexibility"
+roots = ["gromov"]
+srcDir = "77-micro/lean"
 
 [[lean_lib]]
 name = "Curved"
-srcDir = "42-curved-targets"
-roots = ["Gromov.Curved"]
+srcDir = "42-curved/lean"
+roots = ["gromov.curved"]
 
 [[lean_lib]]
 name = "Rigidity"
-srcDir = "76-rigidity"
-roots = ["Gromov.Rigidity"]
+srcDir = "76-rigidity/lean"
+roots = ["gromov.rigidity"]
 
 [[lean_lib]]
 name = "Multiplicity"
-srcDir = "77-multiplicity"
-roots = ["Gromov.Freedom"]
+srcDir = "77-multiplicity/lean"
+roots = ["gromov.freedom"]
 
 [[lean_lib]]
 name = "Openness"
-srcDir = "de-leo-openness"
+srcDir = "openness/lean"
 roots = [
-  "Gromov.Advance", "Gromov.Balance", "Gromov.Colors", "Gromov.Control",
-  "Gromov.Cut", "Gromov.Exact", "Gromov.Frequency", "Gromov.Gauge",
-  "Gromov.Gram", "Gromov.Joint", "Gromov.Limit", "Gromov.Localized",
-  "Gromov.Machine", "Gromov.Mollify", "Gromov.OrbitBounds", "Gromov.Place",
-  "Gromov.Products", "Gromov.Quadratic", "Gromov.Rapid", "Gromov.Residual",
-  "Gromov.Round", "Gromov.Rounds", "Gromov.Smoothing", "Gromov.Stage",
-  "Gromov.Ties", "Gromov.TopSets", "Gromov.Update",
+  "gromov.advance", "gromov.balance", "gromov.colors", "gromov.control",
+  "gromov.cut", "gromov.exact_result", "gromov.frequency", "gromov.gauge",
+  "gromov.gram", "gromov.joint", "gromov.limit", "gromov.localized",
+  "gromov.machine", "gromov.mollify", "gromov.orbit_bounds", "gromov.place",
+  "gromov.products", "gromov.quadratic", "gromov.rapid", "gromov.residual",
+  "gromov.round", "gromov.rounds", "gromov.smoothing", "gromov.stage",
+  "gromov.ties", "gromov.top_sets", "gromov.update",
 ]
 
 [[lean_lib]]
 name = "Methods"
-srcDir = "tools"
+srcDir = "methods/lean"
 roots = [
-  "Gromov.Theory", "Gromov.Unification", "Gromov.Bendings", "Gromov.Avoid",
-  "Gromov.Conormal", "Gromov.Dimensions", "Gromov.Extension", "Gromov.Multiplier",
-  "Gromov.Pencil", "Gromov.Prime", "Gromov.Selection", "Gromov.Spencer",
+  "gromov.theory_result", "gromov.unification", "gromov.bendings", "gromov.avoid",
+  "gromov.conormal", "gromov.dimensions", "gromov.extension", "gromov.multiplier",
+  "gromov.pencil", "gromov.prime", "gromov.selection", "gromov.spencer",
 ]
 
 [[lean_lib]]
 name = "CurvedNonlinear"
-srcDir = "42-curved-nonlinear"
-roots = ["Gromov.CurvedNonlinear"]
+srcDir = "42-nonlinear/lean"
+roots = ["gromov.curved_nonlinear"]
 
 [[lean_lib]]
 name = "LorentzianLifting"
-srcDir = "lorentzian-lifting"
-roots = ["Gromov.Lorentz"]
+srcDir = "lorentz/lean"
+roots = ["gromov.lorentz"]
 
 [[lean_lib]]
 name = "EqualMetrics"
-srcDir = "78-equal-metrics"
-roots = ["Gromov.EqualMetrics"]
+srcDir = "78-metrics/lean"
+roots = ["gromov.equal_metrics"]
 
 [[lean_lib]]
 name = "PhysicsConstraints"
-srcDir = "physics-constraints"
-roots = ["Gromov.Physics"]
+srcDir = "constraints/lean"
+roots = ["gromov.physics"]
 
 [[lean_lib]]
 name = "LocalDecomp"
-srcDir = "local-and-decomp"
-roots = ["Gromov.LocalDecomp"]
+srcDir = "local/lean"
+roots = ["gromov.local_decomp"]
 
 [[lean_lib]]
 name = "HigherOrderPDE"
-srcDir = "higher-order-pde"
-roots = ["HigherOrderPDE"]
+srcDir = "higher-pde/lean"
+roots = ["higher_order_pde"]
 
 [[lean_lib]]
 name = "YMMassGap"
-srcDir = "ym-mass-gap"
-roots = ["YMMassGap"]
+srcDir = "ym/lean"
+roots = ["ym_mass_gap"]
+
+[[lean_lib]]
+name = "Quantum"
+srcDir = "quantum/lean"
+roots = ["gromov.quantum"]

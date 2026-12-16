@@ -1,0 +1,22 @@
+Maximum penalty divided by b^2 0.003660061234567901 < 0.003968253968253968
+N= 6  first possible order 10  remaining log loss <= 1.0240001638e-17
+N= 8  first possible order 14  remaining log loss <= 1.6384002621e-24
+N=10  first possible order 18  remaining log loss <= 2.6214404194e-31
+N=12  first possible order 22  remaining log loss <= 4.1943046711e-38
+N = 6 connected insertion multisets and outputs at distance 0,1,2 {1: (13, (0, 0, 0)), 2: (183, (13, 12, 0)), 3: (2659, (0, 0, 0)), 4: (39274, (183, 256, 94))}
+N = 8 connected insertion multisets and outputs at distance 0,1,2 {1: (13, (0, 0, 0)), 2: (183, (13, 12, 0)), 3: (2659, (0, 0, 0)), 4: (39274, (183, 256, 94))}
+N= 6  minimum at zero momentum, second-order splitting times N^2 0.58993912
+N=12  minimum at zero momentum, second-order splitting times N^2 0.61719116
+N=24  minimum at zero momentum, second-order splitting times N^2 0.62426137
+N=48  minimum at zero momentum, second-order splitting times N^2 0.62604540
+cutoff   64  acoustic log loss 2.321408  oscillatory lower bound 0.404849
+cutoff  256  acoustic log loss 3.707325  oscillatory lower bound 0.514870
+cutoff 1024  acoustic log loss 5.093596  oscillatory lower bound 0.625114
+cutoff 4096  acoustic log loss 6.479889  oscillatory lower bound 0.735413
+Two directions: strength, log length, energy, trace ratio, cumulative log loss
+0.9     10  0.141359245 0.957535235 1.95645079
+0.9   1000  0.077162852 0.999990919 2.56183713
+0.9 100000  0.076468612 0.999999999 2.57087492
+1.0     10  0.069385402 0.907457294 2.66807878
+1.0   1000  0.000749391 0.999000812 7.19624949
+1.0 100000  0.000007500 0.999990000 11.80061566

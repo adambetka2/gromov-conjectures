@@ -1,0 +1,67 @@
+# Why could a flexible vacuum have rigid excitations?
+
+[Main theorem](../lean/ym_mass_gap/final.lean#L56) · [Lean modules](../lean/ym_mass_gap/vacuum/) · [Open continuum target](final.md) · [Independent thermal test](thermal.md)
+
+> Flexibility and rigidity can be two measurements of the same infinitesimal deformation.
+>
+> — Adam
+
+We want to know whether self-interaction prevents *arbitrarily good* cancellation of the energy cost. A nonzero cost for each individual deformation would still allow a sequence of cheaper and cheaper excitations. Our conjectured mechanism needs one positive floor in physical units.
+
+## Measure the same deformation twice
+
+Start with a theory $Q$ and center a probe $x$ by removing its vacuum component. If the result $y$ is nonzero, the [detector](../lean/ym_mass_gap/vacuum/detector.lean) projects its joint spectral law onto energy. The vacuum atom is gone. The lower edge $\Gamma_y$ can still be zero.
+
+For $t>0$ the return amplitude and filtered mean energy are
+
+$$
+D(t)=\langle y,e^{-tH}y\rangle,\qquad
+M(t)=-D'(t)/D(t).
+$$
+
+Filter the probe by $e^{-tH/2}$ and normalize it. Predict that state from the two Euclidean times a distance $h$ on either side. Let $q(t,h)$ be the minimum squared error of the symmetric linear predictor, divided by $h$. The [prediction proof](../lean/ym_mass_gap/vacuum/prediction.lean) constructs the optimizer and gives
+
+$$
+q(t,h)\le M(t),\qquad \lim_{h\downarrow0}q(t,h)=M(t).
+$$
+
+The same $M(t)$ measures half the energy curvature when we rotate away from the vacuum toward that normalized state. See the [derivation](feedback/infinitesimal.md) and [quantum definition](response/quantum.md). This identity works even with gapless spectra.
+
+## Where self-interaction enters
+
+At cutoff $n$ we need the [vacuum equation and integrated Bochner identity](response/vacuum.md) for that probe. In the $SU(2)$ convention, with all terms normalized by $D_n(t)$, the [balance](../lean/ym_mass_gap/vacuum/balance.lean) is
+
+$$
+R_n=B_n+\frac{\kappa_n}{2}M_n+V_n=\frac{D_n''}{D_n}.
+$$
+
+Here $B_n$ is squared bending, $\kappa_n/2$ is the link curvature coefficient, and $V_n$ is the signed vacuum contribution. The geometric realization is an input. Given convergence of the separated correlators and the split, Lean proves that if $\kappa_n\to\infty$ then $(B_n+V_n)/\kappa_n\to-M(t)/2$. The leading cancellation occurs even for a gapped spectrum.
+
+The energy left per unit of flexibility satisfies
+
+$$
+\lim_{t\to\infty}\lim_{n\to\infty}\frac{R_n(t)}{M_n(t)}
+=\lim_{t\to\infty}\frac{D''(t)}{-D'(t)}=\Gamma_y.
+$$
+
+[Refinement](../lean/ym_mass_gap/response/refinement.lean) controls the time derivatives. [Weighting the spectrum by energy](../lean/ym_mass_gap/crossing/dynamics.lean) preserves its lower edge because the centered state has no vacuum atom. [`vacuum_iff`](../lean/ym_mass_gap/final.lean#L42) spells out the consequence. Assuming a uniform lower bound on this exact remainder would restate the spectral question.
+
+## The estimate to attack
+
+Choose a single spacing schedule $h_n>0$ and a common $\delta>0$. For every nonzero centered probe in a family with dense linear span, seek arbitrarily late fixed $t$ and, at each such $t$, arbitrarily fine cutoffs with
+
+$$
+\boxed{B_n(t)+V_n(t)+
+  \left(\frac{\kappa_n}{2}-\delta\right)q_n(t,h_n)\ge0.}
+$$
+
+We require $\kappa_n/2\ge\delta$ eventually. Replacing $q_n$ by its upper bound $M_n$ then proves $R_n\ge\delta M_n$. [`from_flexibility`](../lean/ym_mass_gap/final.lean#L56) carries this estimate to $m\ge\delta$ in the given theory. **Deriving the boxed inequality from the vacuum dynamics remains open.** The prediction data must come from the same probe and cutoff. We cannot pass to $h=0$ separately at each cutoff and infer a uniform estimate for a prescribed schedule.
+
+### Two ways to investigate the missing bound
+
+- [Gauss's law](../lean/ym_mass_gap/vacuum/gauss.lean) gives a sufficient test with normalized diagonal Hessian energy $D_0$. Replace $R_n$ by $8\kappa_n M_n/9+22\kappa_n^2D_0/15+V_n$. [The gauge estimate](crossing/wilson.md) explains the constants. If the discarded positive energy diverges at fixed $t$, `Geometry.obstruction` rules out that shortcut at this time. Keep the full balance in that case.
+- [The field's magnetic force](self-rotor.md) supplies a rotating adjoint vector. A gauge-invariant excitation has to return to a singlet. [A control model](self-rotor/control.md) exhibits a slow singlet even when the charged legs are costly. The [force and shear tests](../lean/ym_mass_gap/vacuum/force.lean) keep the neutral correlations explicit.
+
+## Scope
+
+[`Family`](../lean/ym_mass_gap/vacuum/sector.lean) requires one sector, a total probe family and a common kinetic scale. It does not construct the regulated fields, identify their derivatives with Wilson observables or establish the group-dependent geometric inputs. The [all-groups theorem](../lean/ym_mass_gap/final.lean#L72) also needs the continuum construction and legitimate reference data for each group. Run `./verify.sh ym-vacuum` from the math directory to check the implications.

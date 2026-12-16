@@ -1,0 +1,23 @@
+SU(2) angular contraction for twice-spins 1..64 maximum 3/8 at [(1, 1)]
+Nuclear norm of one half-trace 2.000000000000
+Periodic side 6 flipped faces 648
+Periodic side 8 flipped faces 1536
+Periodic side 10 flipped faces 3000
+b           basic     optimized    transport      (energies divided by kappa)
+0.00    3.00000000    3.00000000             3
+0.01    2.91890390    2.99244871        2.8894
+0.05    2.56904652    2.81554190        2.3542
+0.10    2.04939015    2.32493212        1.4003
+0.15    1.34164079    1.53491020       0.20845
+0.18    0.60000000    0.68216307    3.3761e-07
+Angular bound for b<=0.1, tau*kappa=1, 9.68314558
+Band with 648 faces, neighbors 12, pair -1/84 lowest -71/420
+Majorant coefficients h2, h4 = 224/9 183808/81 and verified fourth-order constant 7220
+Single plaquette, independent checks of delta W = 2*gap*S = -gap'
+b          gap          S        delta W      transport err   derivative err
+0.01    3.0000117  -0.00038889  -0.00233332        1.73e-17       -1.54e-11
+0.10    3.0011664  -0.00388544  -0.02332168       -1.04e-17        9.66e-12
+0.50    3.0289863  -0.01902139  -0.11523109       -1.39e-17        2.87e-12
+2.00    3.4262886  -0.05707992  -0.39114455       -3.33e-16       -1.13e-11
+4.00    4.3929724  -0.06141953  -0.53962861        5.55e-16        1.84e-12
+8.00    6.5381984  -0.03840718  -0.50222749        8.88e-16       -1.84e-11

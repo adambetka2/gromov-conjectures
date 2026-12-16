@@ -1,0 +1,37 @@
+import ym_mass_gap.vacuum
+
+#print axioms YMMassGap.Vacuum.zero_mem
+#print axioms YMMassGap.Vacuum.bounded
+#print axioms YMMassGap.Vacuum.bottom
+#print axioms YMMassGap.Vacuum.detector
+#print axioms YMMassGap.Vacuum.excited
+#print axioms YMMassGap.Vacuum.correlation
+#print axioms YMMassGap.Vacuum.gap_iff
+#print axioms YMMassGap.Vacuum.flexibility_slope
+#print axioms YMMassGap.Vacuum.Experiment.net
+#print axioms YMMassGap.Vacuum.Experiment.Survives
+#print axioms YMMassGap.Vacuum.Experiment.net_limit
+#print axioms YMMassGap.Vacuum.Experiment.price_limit
+#print axioms YMMassGap.Vacuum.Experiment.survives_iff
+#print axioms YMMassGap.Vacuum.Geometry.reduced
+#print axioms YMMassGap.Vacuum.Geometry.lower
+#print axioms YMMassGap.Vacuum.Geometry.Test
+#print axioms YMMassGap.Vacuum.Geometry.survives
+#print axioms YMMassGap.Vacuum.Geometry.discarded
+#print axioms YMMassGap.Vacuum.Geometry.accounting
+#print axioms YMMassGap.Vacuum.Geometry.obstruction
+#print axioms YMMassGap.Vacuum.Family.Survives
+#print axioms YMMassGap.Vacuum.Family.gap_iff
+#print axioms YMMassGap.Vacuum.Family.GaussTest
+#print axioms YMMassGap.Vacuum.Family.gauss_gap
+#print axioms YMMassGap.Vacuum.Family.compensation
+#print axioms YMMassGap.Final.from_shear
+#print axioms YMMassGap.Final.from_returns
+#print axioms YMMassGap.Vacuum.Prediction.fit
+#print axioms YMMassGap.Vacuum.Prediction.rate
+#print axioms YMMassGap.Vacuum.Prediction.optimal
+#print axioms YMMassGap.Vacuum.Prediction.minimum
+#print axioms YMMassGap.Vacuum.Prediction.slope
+#print axioms YMMassGap.Vacuum.Prediction.rate_le
+#print axioms YMMassGap.Vacuum.Family.PredictionTest
+#print axioms YMMassGap.Vacuum.Family.of_prediction

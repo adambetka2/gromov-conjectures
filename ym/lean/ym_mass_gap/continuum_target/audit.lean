@@ -1,0 +1,37 @@
+import ym_mass_gap.continuum_target
+
+#print axioms YMMassGap.ContinuumTarget.locallyTotal_of_dense
+#print axioms YMMassGap.ContinuumTarget.Sector.sparse_closed
+#print axioms YMMassGap.ContinuumTarget.Sector.gap_of_nonmeagre
+#print axioms YMMassGap.ContinuumTarget.Sector.gap_iff_nonmeagre
+#print axioms YMMassGap.ContinuumTarget.Fields.finite_edge
+#print axioms YMMassGap.ContinuumTarget.Fields.positive_finite_mass
+#print axioms YMMassGap.ContinuumTarget.Fields.gap_iff_words
+#print axioms YMMassGap.ContinuumTarget.Gauge.poly_sum
+#print axioms YMMassGap.ContinuumTarget.Gauge.curvaturePair_eval
+#print axioms YMMassGap.ContinuumTarget.Sector.centered
+#print axioms YMMassGap.ContinuumTarget.Sector.nonneg
+#print axioms YMMassGap.ContinuumTarget.Sector.positive
+#print axioms YMMassGap.ContinuumTarget.Sector.bounded
+#print axioms YMMassGap.ContinuumTarget.Sector.sparse_add
+#print axioms YMMassGap.ContinuumTarget.Sector.sparse_smul
+#print axioms YMMassGap.ContinuumTarget.Sector.gap_iff_total
+#print axioms YMMassGap.ContinuumTarget.Sector.mass
+#print axioms YMMassGap.ContinuumTarget.Sector.no_extra_zero
+#print axioms YMMassGap.ContinuumTarget.Sector.integrable
+#print axioms YMMassGap.ContinuumTarget.Sector.decay_of_support
+#print axioms YMMassGap.ContinuumTarget.Sector.support_of_sparse
+#print axioms YMMassGap.ContinuumTarget.Sector.gap_iff_decay
+#print axioms YMMassGap.ContinuumTarget.Sector.mink_dual
+#print axioms YMMassGap.ContinuumTarget.Sector.characteristic
+#print axioms YMMassGap.ContinuumTarget.Sector.unique_law
+#print axioms YMMassGap.ContinuumTarget.Sector.split_coefficient
+#print axioms YMMassGap.ContinuumTarget.Sector.law_split
+#print axioms YMMassGap.ContinuumTarget.Sector.gap_iff_open
+#print axioms YMMassGap.ContinuumTarget.Theory.massive_iff
+#print axioms YMMassGap.ContinuumTarget.Theory.massive_iff_decay
+#print axioms YMMassGap.ContinuumTarget.Theory.massive_iff_words
+#print axioms YMMassGap.ContinuumTarget.Theory.massive_iff_nonmeagre
+#print axioms YMMassGap.ContinuumTarget.Theory.of_gap
+#print axioms YMMassGap.ContinuumTarget.shrink_apply
+#print axioms YMMassGap.ContinuumTarget.Stress.nonzero_trace

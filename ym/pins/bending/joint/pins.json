@@ -1,0 +1,61 @@
+{
+  "QuantitativeRFLean": {
+    "modules": {
+      "Visible": "7bfcd7f90547d6cd91233bdd16710590310e19185a6118ca0cf8bfa5617a90b6",
+      "HeatBath": "9b6d204fc37a3f52b869020010f874728e41ca12d0fdc2e075db22dc65ef8b38",
+      "Oscillation": "ce562502fb6750bf4bd8c6a62ea354d129b19f30cf62a97ecfae0acc0165137e",
+      "Patch": "dca73113e8f825b05498b9f25383a3140c5eefb3684fcbc517743bc35dda8e06",
+      "Sweep": "0aebbf06987e73a13cc30846bdfbdc1090fb5133290d0c1dd1bdb63f0773932f",
+      "Duality": "654ba0391b74ddfd6439ce2c1084d37e9f2cb39bbc0bc7fea6dfbf642e7e5370",
+      "Assembly": "81bb5a527a6ca6e6248a29b449955608f569a3bd8432d38a3e0d9b3eef42b12d",
+      "Mix": "d9e6f95d95ffee2e3c81d35da362351e0062abc9e92308a745ca6876f9c76196",
+      "Taper": "b72550c54229c1ab833f62cbec399c7b347bebbbfce8123e54cd7a57af0c723a",
+      "Stripes": "553ba250bd638231710133ea9d74eac005e9e8fc3e12ce1a0053387e4bbebf82",
+      "Bridge": "33c46a1ab41d6fdfd5e453c7edc39f65fde701b708b91e688ec15e47dbdd5443",
+      "Sphere": "5aa956823114b9f7049fed6da12f50e628c4f20db3e72a31832bc76b1d994420",
+      "Tilt": "ddfd22a5742a42f0f95b1665e3668dfbb0806fa21a61b9649995c993b4e09f2a",
+      "Clock": "9a2e063f4185a28518f6900d38d600c7a99b17ebd2445d8b6829c2ce8eddb55d",
+      "Path": "4f87ca9696dd04b08ab9867e591aa1a2934b5f6765d14b0ea21f35bacd2fc443",
+      "Hamiltonian": "90b128cdfb4ce30f50c42bcd52f4e01431a92322756ebae6ea32258b711be935",
+      "Local": "5d4b679b231ef4d78eb42055a376d880d86d791a1e97b9b9b6f365de132e6cda",
+      "Decay": "9a4d994f653afa353294004d23de5536115a24d31dfc78ef4356d81ff9cdce8b"
+    },
+    "adapters": [
+      "TimeBlocks"
+    ]
+  },
+  "YMSpin": {
+    "modules": {
+      "Casimir": "425cd85f99a6d3e65d591bb2be4077092371d5596513a9528e1c2eafa8d0c173",
+      "Newton": "457780365a7bba59c03797d32756a01774d178c2de4f3dcf0f8f816ff510bd4a",
+      "Fusion": "0701e1b0bbba3cfb7a86c16f10726f126e7677f00d76a18e86e0ccfd650bacad",
+      "Gap": "b0f697f308038b124805843f62d5d747c40507c27da5f8a8f97785f623d1263a",
+      "AssemblySpin": "8a2da295cd07f5fcc2ae8ed43df289f203d6fd9c396b232b1204b650bea25878",
+      "Improved": "d3cf03cb72a42b5e5bd080d30e4c502115fd67b90abb2ad09b80bedf19b959a6",
+      "Band": "f4d9093aa852aad8ac7b5b47f78cdce448f33cb8232ca1dff435b40756de364a",
+      "Remainder": "25bede0e000da1378ba4bd9bc0b649aa46ca6b5a8a17be34b2e4f8d27bb17f5b",
+      "Fourth": "5a05d3147db499caea7a72ce731542cd26500df5c80517e1a225b1faec781cb1",
+      "Path": "6b10b123fe0aa153758333d2846d3488b606ee89792b2186f5a18f3db17f3238",
+      "Sixth": "31064fa1aa39a42b324a31188f1809b5087025a72d4a086ddf3f343f22159ec8",
+      "Stencil": "4c17dbf255e0f5ae96b345695c85fabd1501a27800dbb4994962ef68d759af4c",
+      "Range": "270b20a3f4799907e932f8cfd6e36671d303160c0a448c9e221c3f1a12dc6be0",
+      "Local": "529ced75a7cfeefa0b080e4e8e01319482317d025c7cc4ca6f63453f909ad143",
+      "Stress": "3342e68b0da09cbf42597a98bfec4bbdb35e05e2e0383371d60a4dfd05298105",
+      "Polar": "dc4f62a13678cdea99303a02451cd34dbc673db902303709cd800f4e2c06ecb2",
+      "Packet": "6e5f982e5a919fc3b1850dd7f5cf446427387ccc4b1906bdac3993a33a59deb4",
+      "Bending": "e9b50c9d1449fb6acb003f4ae4d1e5fcdde255273fdca865220e3eda649309c6",
+      "Price": "2b9aec92d2b7d3e929951e0f9eb5428752ed2ea8d907e31552f9133075f03d93",
+      "Response": "c00df62797d83f086abf8a72c11fb1700d189457c2e30d3a938e268208411daf",
+      "Exterior": "0499c960cabed95099caabbfd617cb1ee205f2016c88d09aa20bec788f44aabc",
+      "Colors": "eeef6bed4d9f60f37e27945433747e66f19d843104a8d4640af82449e3a4c0fd",
+      "Plaquette": "d63cff37cce2bb7ce13a079b24b91b93ba65da7385705bf65cd37848fa85dc26"
+    },
+    "adapters": [
+      "StressShape",
+      "ShortScale",
+      "ResponsePrice",
+      "Three",
+      "Orders3"
+    ]
+  }
+}

@@ -1,17 +1,23 @@
 #!/bin/sh
-# Export the specified roots and their transitive dependencies for replay.
+# Registry columns are key, Lean module, audit directory and statement location.
 set -eu
 cd "$(dirname "$0")"
-./bootstrap.sh
-mkdir -p .scratch
-lake env lean --root=77-microflexibility 77-microflexibility/Audit.lean
-roots=$(awk '/^#print axioms / { print $3 }' 77-microflexibility/Audit.lean)
-test -n "$roots"
-exporter="$(lean --print-prefix)/bin/leanexport"
-out=$(mktemp .scratch/export.XXXXXX)
-trap 'rm "$out"' EXIT
-# Lean's export format treats the space-separated names after -- as roots.
-# shellcheck disable=SC2086
-lake env "$exporter" Gromov -- $roots > "$out"
-test -s "$out"
-lake check --from-export "$out" --paranoid
+case "${1:-}" in
+  "") ./bootstrap.sh; set -- base ;;
+  build)
+    # Include the regional project, which has no separate audit file.
+    set -- +gromov.curved.region.program
+    while read -r name lib dir statements; do
+      set -- "$@" "+$lib"
+    done < checks/targets.tsv
+    exec lake build "$@" ;;
+  list) cut -f1 checks/targets.tsv; printf '%s\n' build integration crossover wightman; exit ;;
+  integration|crossover|wightman) name=$1; shift; exec "./checks/$name.sh" "$@" ;;
+esac
+while read -r name lib dir statements; do
+  if [ "$name" = "$1" ]; then
+    exec ./checks/run.sh "$lib" "$dir" "$statements" </dev/null
+  fi
+done < checks/targets.tsv
+echo "Unknown check. Run ./verify.sh list" >&2
+exit 2

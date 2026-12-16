@@ -1,0 +1,33 @@
+Exact interval orders and integral operator agree through 6 faces.
+d  energy magnitude C[d+1]     free response       pinned response    retained
+ 1  1.187084520418e-04       4.748338082e-04    4.748338082e-04    1.00000000
+ 2  6.485262988260e-07       2.594105195e-06    1.241302323e-06    0.47850886
+ 3  3.995673990818e-09       1.598269596e-08    5.055609016e-09    0.31631766
+ 4  2.504093138034e-11       1.001637255e-10    2.090512187e-11    0.20870951
+ 5  1.573568882356e-13       6.294275529e-13    8.677722636e-14    0.13786690
+ 6  9.892688850239e-16       3.957075540e-15    3.604112100e-16    0.09108019
+ 7  6.219781158596e-18       2.487912463e-17    1.497024714e-18    0.06017192
+ 8  3.910580491255e-20       1.564232197e-19    6.218213940e-21    0.03975250
+ 9  2.458715346231e-22       9.834861385e-22    2.582874476e-23    0.02626244
+10  1.545878740073e-24       6.183514960e-24    1.072855153e-25    0.01735025
+11  9.719470864142e-27       3.887788346e-26    4.456346034e-28    0.01146242
+12  6.110965390935e-29       2.444386156e-28    1.851043926e-30    0.00757263
+d=1 exact C=1/8424  free=1/2106  pinned=1/2106  ratio=1
+d=2 exact C=4909/7569469440  free=4909/1892367360  pinned=29/23362560  ratio=2349/4909
+d=3 exact C=41237423/10320517413273600  free=41237423/2580129353318400  pinned=117397127/23221164179865600  ratio=117397127/371136807
+Remainder in the absolute row sum at 1/64 is below 1/12.
+
+Two adjacent faces. Floating point variational estimates, not error bounds.
+ s     t       energy saved       residual bound    degree 6 to 8 change
+0.05  0.05    7.4166810638e-10   7.2315363158e-10   7.24e-16
+0.25  0.40    1.1709043243e-06   1.1415073112e-06   3.87e-15
+1.00  1.00    1.0535088420e-04   1.0263046462e-04   7.94e-15
+1.00 -1.00    1.0535088419e-04   1.0263046462e-04   7.27e-15
+2.00  3.00    2.2592727579e-03   2.1966882488e-03   1.19e-11
+
+Exchange chain at zero bulk field. Integer identities in the one-flip space.
+N= 3  gap <= 3/14  free end response 2  fixed interior 0
+N= 8  gap <= 2/51  free end response 2  fixed interior 0
+N=24  gap <= 6/1225  free end response 2  fixed interior 0
+N=96  gap <= 6/18721  free end response 2  fixed interior 0
+Static bound saturates on two levels. A missing third level leaves the curve unchanged.

@@ -1,0 +1,11 @@
+Exact leading savings  unrestricted 1/8424  fixed joint traces 1/8640  fraction 39/40
+Exact leading means    z 1/234  excess xy 1/2808
+
+Floating point estimates. The finite trial is not optimized.
+    s     t   fixed trial      free Ritz        fraction   <z>/(st)    Ritz change
+ 0.05  0.05  7.231402252e-10  7.416969452e-10  0.9749807  0.00427254  7.24e-16
+ 0.10  0.10  1.155876133e-08  1.185614094e-08  0.9749177  0.00426967  8.42e-15
+ 0.25  0.40  1.140522729e-06  1.170904251e-06  0.9740529  0.00423121  3.87e-15
+ 1.00  1.00  1.015439366e-04  1.053508841e-04  0.9638641  0.00391945  7.94e-15
+ 1.00 -1.00  1.015439366e-04  1.053508841e-04  0.9638641  0.00391945  7.27e-15
+ 2.00  3.00  1.835798460e-03  2.259272758e-03  0.8125617  0.00269771  1.19e-11
