@@ -16,6 +16,7 @@ This directory adds the `LocalDecomp` Lean 4 library (`Gromov.LocalDecomp`, regi
 - **Pseudo-Riemannian embeddings & immersions** ([`GenLocalized.lean`](Gromov/LocalDecomp/GenLocalized.lean), [`PseudoEmbed.lean`](Gromov/LocalDecomp/PseudoEmbed.lean)):
   - [`no_euclidean_indefinite`](Gromov/LocalDecomp/PseudoEmbed.lean): exact obstruction against Euclidean embeddings when signature $(p, m)$ has $m > 0$.
   - [`local_pseudo_embedding_of_flat_germ`](Gromov/LocalDecomp/PseudoEmbed.lean): signature-sharp local $C^\infty$ embedding from any `RegularPseudoFlatGerm p m q_+ q_-` via the abstract Nash–Moser engine [`GenLocalized.lean`](Gromov/LocalDecomp/GenLocalized.lean).
+  - [`spacetimeLocalEmbed`](Gromov/LocalDecomp/SpacetimeGerm/Machine.lean) applies the preceding theorem to the regular flat germ constructed by seven null bends. Every smooth Lorentzian four-metric germ of that signature admits a local smooth isometric embedding into $\mathbb R^{10,1}$. Run `sh tools/verify-spacetime-germ.sh` from the repository root.
   - [`local_pseudo_embedding_doubling`](Gromov/LocalDecomp/PseudoEmbed.lean) & [`global_pseudo_immersion_doubling`](Gromov/LocalDecomp/PseudoEmbed.lean): unconditional local embeddings and compact-manifold global immersions of arbitrary smooth symmetric 2-tensors (indefinite or degenerate) into $\mathbb{R}^{s_n+1, s_n+1}$ for all $n \ge 1$.
 
 ### 2. Gromov's $T^3 \subset \mathbb{R}^6 \subset \mathbb{R}^7$ Flat Torus Perturbation Problem (Gromov Item 4, p. 5)

@@ -7,6 +7,8 @@ Lean 4 formalization of compactly supported local right-invertibility, exact non
 - [Augmented recovery](../tools/VACUUM.md) gives a vacuum example where the original rank test fails. [Flat correction](Gromov/Physics/Einstein/FlatCorrection/Statement.lean) handles the ten flat obstruction moments.
 - We combine them to prove the [sharp cost on a shrinking ball](../tools/SHRINKING.md), classify [source-dependent costs](../tools/THREE.md), and solve the [nonlinear weak constraints](../tools/NONLINEAR.md) for small data.
 - [Prescribing a curvature projection](../tools/FREEDOM.md) gives an infinite-dimensional family of solutions and an exact limitation on finite continuous observations.
+- [Second covariant derivatives of curvature](Gromov/Physics/YangMills/Prolonged.lean) extend the Gauss-law rank criterion. The enlarged Gram matrix has determinant $10656$ at the origin of the cubic example where the earlier determinant vanishes. Nonzero curvature by itself still permits a reducible counterexample.
+- [Weak Gauss law on the unit three-ball](Gromov/Physics/YangMills/WeakGauss/Statement.lean) has exactly three constant color obstructions at the flat $SU(2)$ connection. For $A=(0,\varepsilon x_0 e_1,\varepsilon x_0 e_2)$ with independent axes, the infimum of the $H^1_0$ norm for a fixed source with nonzero total charge is of order $1/\lvert\varepsilon\rvert$ as $\varepsilon\to0$. Zero-charge sources have a uniformly bounded solver.
 - The [Yang–Mills library](../ym-mass-gap/README.md) separates classical Gauss-law results from quantum transfer estimates.
 
 ## Module Structure

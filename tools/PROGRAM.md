@@ -26,7 +26,7 @@ Indeed $B(Az)=Ez$ is then well defined on the image and extends linearly. This p
 
 ### Why eleven dimensions entered the question
 
-A spacetime metric in four dimensions has ten components. Eleven is the first target dimension strictly above that count. In signature $(10,1)$ we have [short lifting on the regular class](../lorentzian-lifting/Gromov/Lorentz/LorentzianLifting.lean#L273). The specific test for our seven normal directions is stronger. Can we certify a [regular intrinsically flat germ](../local-and-decomp/Gromov/LocalDecomp/Statement.lean#L127) on a ball? The [local embedding argument](../local-and-decomp/Gromov/LocalDecomp/PseudoEmbed.lean#L322) explains what that would give. The outstanding smooth case $11\to67$ of item 42 has **source** dimension eleven and is a different question.
+A spacetime metric in four dimensions has ten components. Eleven is the first target dimension strictly above that count. In signature $(10,1)$ we have [short lifting on the regular class](../lorentzian-lifting/Gromov/Lorentz/LorentzianLifting.lean#L273). The [seven null bends](../local-and-decomp/Gromov/LocalDecomp/SpacetimeGerm/Statement.lean) give a regular intrinsically flat germ. A [finite-order inverse on a ball](../local-and-decomp/Gromov/LocalDecomp/SpacetimeGerm/Machine.lean) lets us apply the [local embedding argument](../local-and-decomp/Gromov/LocalDecomp/PseudoEmbed.lean#L322) to every smooth metric germ of signature $(3,1)$. The outstanding smooth case $11\to67$ of item 42 has **source** dimension eleven and is a different question.
 
 There is a useful check on the physics. Suppose an action depends on the immersion only through its metric. Write $e$ for its metric Euler–Lagrange expression. On a regular patch the immersion equation $L^*e=0$ forces $e=R^*L^*e=0$ by testing with compactly supported variations. So the freedom to bend by itself supplies neither a new force law nor an energy scale. A proposed physical effect needs additional structure and an observable that can distinguish it.
 
@@ -52,14 +52,14 @@ $$
 
 Our Wilson estimate $m_k=-\log(72\beta_k)$ therefore rules out a surviving limit along any sequence staying uniformly below $1/72$. This tests one range of one estimate. It gives no critical coupling and leaves the weak-coupling problem open.
 
-## Next experiments
+## What the tests showed
 
-| Starting point | First test | What would count as progress |
+| Starting point | Result | Remaining question |
 | --- | --- | --- |
-| [Wilson observables](../ym-mass-gap/YMMassGap/Lattice/Wilson4D.lean) | Center one spatial plaquette on the reflection plane. | Prove its positive OS norm uniformly in volume at fixed coupling, then a strictly positive one-step correlation. |
-| [Block estimates](../ym-mass-gap/YMMassGap/Lattice/Survival.lean) | Take integer blocks with $b_k a_k\to\tau>0$. | Bound the centered block transfer by a contraction independent of the mesh, preserve a nonzero correlation, and account for the remainder in physical time. |
-| [Augmented recovery](../physics-constraints/Gromov/Physics/Einstein/Augmented.lean) | Extend the existing gauge curvature test through second covariant derivatives. | Exhibit loss and recovery of rank on one connection. Check covariance and the derivative cost for Gauss law. |
-| [Flat correction](../physics-constraints/Gromov/Physics/Einstein/FlatCorrection.lean) | Start with adjoint-valued divergence on a ball. | Isolate the constant charges at the flat connection and quantify the changing defect near a reducible connection. |
-| [Smooth item 42](../42-curved-nonlinear/Gromov/CurvedNonlinear/Next42.lean) | Separate persistence from the moving obstruction at $11\to67$. | Prove one exclusion with the original quantifiers or produce an explicit counterexample to the proposed rank test. |
+| [Wilson observables](../ym-mass-gap/YMMassGap/Lattice/Excitation.lean) | The centered spatial plaquette has positive OS norm throughout the proved interval. Its one-step correlation is positive on a smaller interval. | Can a renormalized observable keep a nonzero correlation at a fixed physical time as the spacing shrinks? |
+| [Block estimates](../ym-mass-gap/YMMassGap/Lattice/Survival.lean) | A fixed coupling in the proved interval rules out survival under the stated convergence assumptions. | For integer blocks with $b_k a_k\to\tau>0$, can we bound the centered block transfer by a contraction independent of the mesh while retaining a nonzero signal? |
+| [Higher curvature derivatives](../physics-constraints/Gromov/Physics/YangMills/Prolonged.lean) | A cubic connection loses rank in the first test and recovers it with $D_A^2F_A$. The resulting right inverse is gauge-covariant. | Which higher derivatives suffice at other singular connections? |
+| [Weak Gauss law](../physics-constraints/Gromov/Physics/YangMills/WeakGauss.lean) | Three charges obstruct flat recovery. Along a specific family, each fixed charged source costs order $1/\lvert\varepsilon\rvert$ in the solution norm. | Which costs persist for nonlinear corrections in weak norms? |
+| [Smooth item 42](../42-curved-nonlinear/Gromov/CurvedNonlinear/Eleven.lean) | The moving obstruction is excluded at $11\to67$. A failure would have to be persistent. | Can we produce a universal multiplier that stays nonzero upon projection to the flat case? |
 
 For a continuum claim we still need independently specified lattice dynamics and observable maps, a nontrivial limit, continuity at zero, the required field theory axioms and a uniform positive physical gap. The [Jaffe–Witten statement](https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf#page=6) covers every compact simple gauge group.

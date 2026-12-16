@@ -33,9 +33,11 @@ Run `sh tools/check-integration.sh` to build and import the [extension modules t
 
 | Topic | Run with `sh tools/` followed by the script name |
 | --- | --- |
-| [Curved metrics](../42-curved-targets/README.md) | `verify-next42.sh`, `verify-analytic.sh`, `verify-convergence.sh`, `verify-extension.sh` |
+| [Curved metrics](../42-curved-targets/README.md) | `verify-next42.sh`, `verify-analytic.sh`, `verify-convergence.sh`, `verify-extension.sh`, `verify-eleven.sh` |
+| [Lorentzian embedding](../local-and-decomp/Gromov/LocalDecomp/SpacetimeGerm.lean) | `verify-spacetime-germ.sh` |
 | [Second-order metric data](../higher-order-pde/AXIS.md) | `verify-allpoints.sh`, `verify-alldimensions.sh`, `verify-axis.sh` |
 | [Differential Waring formulas](../higher-order-pde/BOUNDS.md) | `verify-exact-waring.sh`, `verify-cone-waring.sh`, `verify-bounds-waring.sh` |
 | [Einstein corrections](SHRINKING.md) | `verify-augmented.sh`, `verify-flat-correction.sh`, `verify-transition.sh`, `verify-weakconstraint.sh` |
 | [Costs and observations](FREEDOM.md) | `verify-projected.sh`, `verify-costlaw.sh`, `verify-nonlinearcost.sh`, `verify-prescribe.sh`, `verify-antipodal.sh`, `verify-observation.sh` |
-| [Transfer and survival](ym-crossover/README.md) | `verify-crossover.sh`, `verify-survival.sh` |
+| [Yang–Mills constraints](../physics-constraints/README.md) | `verify-weak-gauss.sh`, `verify-prolonged.sh` |
+| [Transfer and survival](ym-crossover/README.md) | `verify-crossover.sh`, `verify-survival.sh`, `verify-excitation.sh` |

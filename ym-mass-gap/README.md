@@ -12,7 +12,15 @@ $$
 \langle v,Tv\rangle\le 72\beta\,\lVert v\rVert^2.
 $$
 
-This gives a lower bound $-\log(72\beta)$ on a one-step decay rate. Sharpness and the existence of a nonzero excited vector require further evidence.
+This gives a lower bound $-\log(72\beta)$ on a one-step decay rate. Sharpness is undetermined.
+
+The [centered spatial plaquette](YMMassGap/Lattice/Excitation.lean) on the reflection plane gives an explicit state $\psi\perp\Omega$ with $\lVert\psi\rVert^2\ge e^{-12\beta}/4$ on that whole interval. For $0<\beta<\beta_*$, with [an explicit smaller threshold](YMMassGap/Lattice/Excitation/OneStep.lean#L2247), we also have
+
+$$
+\frac{\beta^4}{4096}\le\langle\psi,T\psi\rangle\le72\beta\lVert\psi\rVert^2.
+$$
+
+The distinction matters. In the $\beta=0$ system the state has squared norm $1/4$ and $T\psi=0$. Even a positive one-step correlation at a fixed coupling in the interval above is compatible with loss of all signal at a fixed positive physical time under the scaling assumptions below.
 
 - **Diagonal character model.** We choose $a_k=-\log u_1(\beta_k)/\Delta$ with $\beta_k=k+1$ and a prescribed $\Delta>0$. We prove convergence to a character semigroup at that scale. The recursion $u_m^{4^k}$ decays for fixed $\beta$ and $m>0$. A derivation of this recursion from blocking the four-dimensional Wilson measure is missing.
 
@@ -41,6 +49,8 @@ If one non-vacuum correlation survives at positive time, [our scaling test](YMMa
 | `YMMassGap/Quantum/YM2D.lean` | Track B | `ym2DCylinderOS`, `ym2DForm_eq_weylIntegral`, `ym2d_su2_exact_mass_gap`, `ym2d_su2_mass_gap_sharp`, `ym2d_su2_excited_spectrum`, `ym2d_su2_wilson_area_law`, `ym2d_su2_fundamental_string_tension` |
 | `YMMassGap/Lattice/Wilson4D.lean` | Track B | `su2Haar`, `plaquetteHol4_gaugeTransform`, `wilsonAction4_gauge_invariant`, `wilsonLoop4_gauge_invariant`, `wilsonExpect4_gauge_invariant`, `wilson4D_polyakov_zero`, `wilson4D_site_reflection_positive`, `wilson4D_link_reflection_positive`, `dobrushin_cov_exp_decay`, `dobrushin_boundary_comparison`, `wilson4D_strong_coupling_decay`, `wilson4D_polyakov_confinement`, `wilson4D_infinite_volume_exists`, `hasTransferGap_of_connected_exp_decay_const`, `wilson4DInfiniteOS`, `wilson4D_strong_coupling_mass_gap` |
 | `YMMassGap/Lattice/MassGapTransfer.lean` | Track B | `holley_stroock_poincare`, `poincare_tensor_prod`, `poincare_product_glauber`, `hasTransferGap_iff_dirichlet`, `hasTransferGap_of_exp_decay_const`, `su2BesselI_strictAnti`, `su2WilsonRatio_strictAnti`, `su2WilsonRatio_asymptotic`, `wilsonHierarchicalOS_mass_gap`, `mk_su2_rg_flows_to_confinement`, `hierarchical_su2_continuum_mass_gap`, `UniformRGCrossover4D`, `ym4d_continuum_mass_gap_of_rg_crossover`, `ym4d_su2_continuum_mass_gap_of_rg_crossover`, `ym4d_su3_continuum_mass_gap_of_rg_crossover`, `ym4d_mass_gap_rg_invariant` |
+| [`YMMassGap/Lattice/Excitation.lean`](YMMassGap/Lattice/Excitation.lean) | Extension | `wilson4D_genuine_excitation`, `wilson4D_plaq_multi_step_upper` |
+| [`YMMassGap/Lattice/Survival.lean`](YMMassGap/Lattice/Survival.lean) | Extension | `Survival.Scaling`, `Survival.Survives`, `Survival.no_survival_below` |
 | `YMMassGap.lean` | Entry | Public re-export of all 10 submodules |
 | `Audit.lean` | Audit | Type checks and `#print axioms` on all 83 flagship roots |
 
@@ -48,7 +58,7 @@ If one non-vacuum correlation survives at positive time, [our scaling test](YMMa
 
 ## Reproducing the checks
 
-Run these commands from the repository root.
+Run these commands from the repository root. The last two commands check the survival and excitation extensions separately.
 
 ```sh
 # 1. Build the entire YMMassGap library
@@ -64,4 +74,5 @@ lake env lean -DwarningAsError=true --root=ym-mass-gap ym-mass-gap/Audit.lean
 ./verify-module.sh YMMassGap
 sh tools/verify-crossover.sh
 sh tools/verify-survival.sh
+sh tools/verify-excitation.sh
 ```
