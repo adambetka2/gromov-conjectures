@@ -97,3 +97,71 @@ example (F : Family Q.sector) (p : F.Predictions) {u : ℕ → ℝ}
     (hd : 0 < δ) (ok : F.PredictionTest p u δ) (hu : Tendsto u atTop (𝓝 0)) :
     ∀ a : ℝ, 3 < 2*a*δ → ∃ᶠ n in atTop, F.κ n * u n ^ 2 < a :=
   Final.spacing_ceiling Q F p hd ok hu
+
+example (p : Prediction s t) (coh : ∀ a b : ℝ, 0 < a → 0 < b →
+    p.U a (p.U b p.x) = p.U (a+b) p.x) (c : ℝ) (ht : s.cut < t-2)
+    {h : ℝ} (hh : 0 < h) :
+    s.M t - p.rate h ≤ h^2 * ((((c-1)*Response.second s t +
+      Real.exp (-c)*Response.second s (t-1))/3 + h/2 * Response.second s (t-2)) / s.D t) :=
+  p.recovery coh c ht hh
+
+example (F : Family S) (p : F.Predictions) (ok : F.Coherent p)
+    {u : ℕ → ℝ} {a : ℝ} (hd : 0 < δ) (ha : 0 ≤ a)
+    (allowed : ∀ᶠ n in atTop, 0 < u n ∧ δ ≤ F.κ n / 2)
+    (small : Tendsto u atTop (𝓝 0))
+    (below : ∀ b : ℝ, b < a → ∀ᶠ n in atTop, b ≤ F.κ n * u n ^ 2)
+    (often : ∀ b : ℝ, a < b → ∃ᶠ n in atTop, F.κ n * u n ^ 2 < b) :
+    (∀ r : ℝ, 0 < r → r < δ → F.PredictionTest p u r) ↔
+      ∀ y ∈ F.probes, ∀ h : S.center y ≠ 0,
+        δ + a * (detector S h).edge^2/6 ≤ (detector S h).edge :=
+  F.tests_iff p ok hd ha allowed small below often
+
+example (F : Family S) (p : F.Predictions) (ok : F.Coherent p)
+    {u : ℕ → ℝ} (hd : 0 < δ) (ha : ∀ᶠ n in atTop, 0 < u n ∧ δ ≤ F.κ n / 2)
+    (small : Tendsto u atTop (𝓝 0))
+    (cheap : ∀ ε : ℝ, 0 < ε → ∃ᶠ n in atTop, F.κ n * u n ^ 2 < ε) :
+    S.OpenGap δ ↔ ∀ r : ℝ, 0 < r → r < δ → F.PredictionTest p u r :=
+  F.subcritical_iff p ok hd ha small cheap
+
+example (F : Family Q.sector) (p : F.Predictions) (ok : F.Coherent p)
+    {u : ℕ → ℝ} (pos : ∀ᶠ n in atTop, 0 < u n)
+    (grow : Tendsto F.κ atTop atTop)
+    (small : Tendsto u atTop (𝓝 0))
+    (cheap : ∀ ε : ℝ, 0 < ε → ∃ᶠ n in atTop, F.κ n * u n ^ 2 < ε) :
+    (∃! m : ℝ, Final.AtMass Q m) ↔ ∃ r > 0, F.PredictionTest p u r :=
+  (Final.unique_mass Q).symm.trans (Final.massive_iff_flexibility Q F p ok pos grow small cheap)
+
+section
+open YMMassGap.Vacuum.Magnetic
+variable {ι A : Type} [Fintype ι] [CommRing A] [Algebra ℝ A]
+  (C : Magnetic.Core ι A) (f : A) (i : ι)
+
+example : C.H (C.X i C.ℓ) = -C.X i C.V := C.source i
+
+example : C.avg (grad C.X (C.X i C.ℓ) (C.X i C.ℓ)) =
+    -C.avg (C.X i (C.force i))/2 := C.contact i
+
+example : C.avg (C.H f * C.H f) = ∑ i, (C.raw f i -
+    2*C.avg (C.X i f * grad C.X (C.X i C.ℓ) f)) := C.bochner f
+
+example (a : ι → ℝ) (ha : ∀ i, 0 < a i) (u : ι → A) :
+    ∑ i, (C.raw f i + 2*C.avg (C.force i * u i) - a i*C.contactCost i -
+      C.square f i (u i)/a i) ≤ C.avg (C.H f * C.H f) := C.measured f a ha u
+
+example (hd : ∀ i, 0 < C.stiffness i) :
+    ∑ i, (C.raw f i - 2*((C.power i * C.coupling f i +
+        Real.sqrt (C.defect i * C.spread f i)) / C.stiffness i)) ≤
+      C.avg (C.H f * C.H f) := C.certified f hd
+
+example {B : Magnetic.Box} (y : Probe B) (ht : y.law.cut < t) :
+    Response.second y.law t / y.law.D t =
+      y.bend t + B.κ/2*y.law.M t + y.vacuum t := y.split ht
+
+example {P : Set Q.H} (total : Dense (Submodule.span ℂ P : Set Q.H))
+    {B : ℕ → Magnetic.Box}
+    (read : ∀ y ∈ P, ∀ h : Q.sector.center y ≠ 0, Magnetic.Match B (detector Q.sector h))
+    (hd : 0 < δ)
+    (test : ∀ y hy h, ∀ r : ℝ, r < δ → ∃ᶠ u : ℝ in atTop, ∃ᶠ n in atTop,
+      ((read y hy h).probe n).Pass u r) :
+    ∃ m : ℝ, Final.AtMass Q m ∧ δ ≤ m := Final.from_magnetic Q total read hd test
+end

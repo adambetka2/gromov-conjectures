@@ -82,10 +82,35 @@ $$
 
 Set $c=\Gamma_y$ in the proof, keeping the experimental spacing fixed. The boxed test requires $R_n-\delta M_n\ge(\kappa_n/2-\delta)(M_n-q_n)$. Refine at fixed positive time, then take late times. Both the mean and the cost per unit mean tend to $\Gamma_y$. This argument needs no third moment convergence. Choosing $\kappa_n h_n^2\to0$ removes this obstruction while leaving the dynamical estimate open.
 
-### Two ways to investigate the missing bound
+### Is this obstruction exact?
+
+Yes, with a time consistency assumption. Suppose $U(a)U(b)x=U(a+b)x$ on each measured vector for positive $a,b$. Suppose $h_n\to0$, $\alpha=\liminf_n\kappa_n h_n^2$ is finite and $\kappa_n/2\ge\delta>0$ eventually. The [converse](../lean/ym_mass_gap/vacuum/recovery.lean) gives
+
+$$
+\begin{aligned}
+&\text{PredictionTest at every }0<r<\delta\\
+&\quad\Longleftrightarrow\quad
+\forall y,\quad \Gamma_y-\frac{\alpha}{6}\Gamma_y^2\ge\delta .
+\end{aligned}
+$$
+
+Here $y$ runs over nonzero centered probes. The slack in $r$ matters. No direction of approach to the boundary is assumed. When $\alpha=0$, this recovers exactly the sector gap at least $\delta$. For $\alpha>0$, the largest detector edges can matter as well as the smallest.
+
+The proof uses the trial $x/2$ in both directions. The amount by which the optimal predictor can improve on this trial is at most $\|(I-U(h))^2x\|^2/2$. Composition makes this an observable fourth difference. Write $J(t)=D''(t)$ at a cutoff. For $t$ more than two units beyond the smearing cut, Lean proves
+
+$$
+M-q \le \frac{h^2}{D(t)}
+\left(\frac{(c-1)J(t)+e^{-c}J(t-1)}{3}
+ +\frac h2 J(t-2)\right).
+$$
+
+The earlier readings control the high energies. At $c=\Gamma_y$, the coefficient of $h^2$ approaches $\Gamma_y^3/3$ after refinement and then late time, matching the lower bound. This uses convergence of separated correlators. It requires no uniform Taylor expansion. The exact characterization tells us which measurement to try. It still takes a dynamical argument to establish a positive value.
+
+### Three ways to investigate the missing bound
 
 - [Gauss's law](../lean/ym_mass_gap/vacuum/gauss.lean) gives a sufficient test with normalized diagonal Hessian energy $D_0$. Replace $R_n$ by $8\kappa_n M_n/9+22\kappa_n^2D_0/15+V_n$. [The gauge estimate](crossing/wilson.md) explains the constants. If the discarded positive energy diverges at fixed $t$, `Geometry.obstruction` rules out that shortcut at this time. Keep the full balance in that case.
 - [The field's magnetic force](self-rotor.md) supplies a rotating adjoint vector. A gauge-invariant excitation has to return to a singlet. [A control model](self-rotor/control.md) exhibits a slow singlet even when the charged legs are costly. The [force and shear tests](../lean/ym_mass_gap/vacuum/force.lean) keep the neutral correlations explicit.
+- [An equal-time magnetic bound](magnetic.md) uses the differentiated vacuum equation to replace the unknown signed Hessian by measured force correlations. It gives a separate sufficient test for the same spectral edge.
 
 ## Scope
 
