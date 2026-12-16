@@ -110,3 +110,8 @@ roots = ["Gromov.LocalDecomp"]
 name = "HigherOrderPDE"
 srcDir = "higher-order-pde"
 roots = ["HigherOrderPDE"]
+
+[[lean_lib]]
+name = "YMMassGap"
+srcDir = "ym-mass-gap"
+roots = ["YMMassGap"]
