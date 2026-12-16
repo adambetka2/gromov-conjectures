@@ -32,7 +32,7 @@ This module develops three tightly integrated components for the Yang–Mills ma
      product-measure Glauber spectral gap `poincare_product_glauber` (constant `= 1` on `Fin N`).
    - **Hilbert-Space Dirichlet / Spectral-Gap Bridge**: `hasTransferGap_iff_dirichlet` and
      `hasTransferGap_of_exp_decay_const` (iterated Cauchy–Schwarz upgrade from observable-dependent
-     exponential decay constants to the exact Hilbert-space spectral gap `HasTransferGap`).
+     exponential decay constants to the Hilbert-space transfer bound `HasTransferGap`).
 
 2. **Unconditional Exact $SU(2)$ Bessel Identities & Scaling of a Diagonal Character Model**:
    - Modified Bessel functions `su2BesselI` and normalized Wilson character ratios `su2WilsonRatio`.
@@ -751,10 +751,10 @@ private lemma osForm_shift_two_pow_bound (S : DiscreteOSSystem) (F : S.Obs) :
       _ = (S.osForm F F) ^ (2 ^ (n + 1) - 1) * S.osForm F (S.shift^[2 ^ (n + 1)] F) := by
             rw [← mul_assoc, ← pow_succ, hexp]
 
-/-- **Iterated Cauchy–Schwarz Upgrade to Exact Hilbert-Space Spectral Gap**:
+/-- **Iterated Cauchy–Schwarz Upgrade to a Hilbert-Space Decay Bound**:
 If every vacuum-orthogonal observable `F` (`⟨F, Ω⟩_OS = 0`) exhibits exponential two-point decay
 `⟨F, τ^k F⟩_OS ≤ C_F exp(-Δ k)` with an arbitrary observable-dependent prefactor `C_F ≥ 0`, then
-the reconstructed Hilbert-space transfer operator `osTransfer S` has exact spectral gap `Δ`. -/
+the reconstructed Hilbert-space transfer operator `osTransfer S` obeys the decay bound at rate `Δ`. -/
 theorem hasTransferGap_of_exp_decay_const (S : DiscreteOSSystem) {Δ : ℝ} (hΔ : 0 < Δ)
     (hdec : ∀ F : S.Obs, S.osForm F S.vac = 0 →
       ∃ C : ℝ, 0 ≤ C ∧ ∀ k : ℕ, S.osForm F (S.shift^[k] F) ≤ C * Real.exp (-Δ * (k : ℝ))) :

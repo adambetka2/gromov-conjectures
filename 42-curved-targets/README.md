@@ -1,12 +1,14 @@
 # The metric-inducing operator with a curved target
 
-[Proof at $10\to56$](../42-curved-nonlinear/README.md) · [Exact target](Gromov/Curved/Statement.lean) · [Audited roots](Gromov/Curved/Audit.lean) · [Necessary conditions for a failure](Gromov/Curved/Coisotropic/README.md) · [Gromov, item 42, pp. 41–42](https://www.ihes.fr/~gromov/wp-content/uploads/2018/08/nash-copy-Oct9.pdf#page=42)
+[Nonlinear lifting](../42-curved-nonlinear/README.md) · [Exact target](Gromov/Curved/Statement.lean) · [Audited roots](Gromov/Curved/Audit.lean) · [Necessary conditions for a failure](Gromov/Curved/Coisotropic/README.md) · [Gromov, item 42, pp. 41–42](https://www.ihes.fr/~gromov/wp-content/uploads/2018/08/nash-copy-Oct9.pdf#page=42)
 
 **We proved 42 for a substantial class of curved metrics in every dimension covered by the conjecture.** Write $s_n=n(n+1)/2$. For every $n\ge1$ and $q>s_n$, our [theorem](../tools/Gromov/Unification/Background.lean#L38) gives a single finite-order differential right inverse of the linearized metric operator on a Whitney-open dense family of maps, for targets satisfying our [chart criterion](Gromov/Curved/Background/README.md). We allow any metric signature.
 
-On $\mathbb R^q$, [one sufficient condition](Gromov/Curved/Background/Metric.lean#L48) is that the metric coefficients belong to a finitely generated real algebra of smooth functions closed under coordinate differentiation. For instance, $\sin y_1$ and $\cos y_1$ generate such an algebra. We therefore cover $h=(2+\sin y_1)I$ [even at $10\to56$](Gromov/Curved/Background/Periodic.lean#L105).
+On $\mathbb R^q$, [one sufficient condition](Gromov/Curved/Background/Metric.lean#L48) is that the metric coefficients belong to a finitely generated real algebra of smooth functions closed under coordinate differentiation. For instance, $\sin y_1$ and $\cos y_1$ generate such an algebra. We therefore cover $h=(2+\sin y_1)I$ [by the periodic example](Gromov/Curved/Background/Periodic.lean#L105).
 
 **For arbitrary smooth nondegenerate metrics**, we proved every case with $q>s_n$ through $n=10$. The [previous ranges](Gromov/Curved/Reorder/Range.lean#L17) cover $q\ge57$ at $n=10$. The [curved nonlinear module](../42-curved-nonlinear/Gromov/CurvedNonlinear/TenFiftySixFull.lean#L33) covers $10\to56$ and gives [smooth local openness and lifting](../42-curved-nonlinear/Gromov/CurvedNonlinear/Cases.lean#L45) in each proved case.
+
+We also have a [compact target theorem](Gromov/Curved/Analytic/README.md) for all $n\ge1$ and $q>s_n$ if every target point admits a chart of the given atlas in which the metric is analytic at that point. The maps and input variations can be smooth. Compactness gives a common finite bound on the local orders.
 
 ## Proofs by case
 
@@ -221,7 +223,7 @@ n\ge10,\qquad 1\le r\le\left\lfloor\frac{n-6}{3}\right\rfloor,\qquad
 (n\ge4r+4\ \text{or}\ n\ge3r+9).
 $$
 
-The [proof of $10\to56$](../42-curved-nonlinear/Gromov/CurvedNonlinear/TenFiftySixFull.lean#L33) removes the only pair with $n=10$. The first remaining pairs are $11\to67$, $12\to79$ and $12\to80$. The range is infinite. At $12\to80$, [the moving-prime exclusion](../42-curved-nonlinear/Gromov/CurvedNonlinear/MovingTenFiftySix.lean#L116) already reduces any failure to a persistent component.
+The [new reduction](../42-curved-nonlinear/Gromov/CurvedNonlinear/Next42.lean) further removes $10\to56$, $12\to80$, $16\to139$ and [whole ranges](../42-curved-nonlinear/Gromov/CurvedNonlinear/Next42/README.md). For $n\ge10$ and $r\ge1$ this includes $n\le2r+8$. For $r\ge2$ we also have the region satisfying $n\le4r+4$, $n<3(r+3)$ and $n\le2r+10$ together. The first remaining pairs for arbitrary smooth metrics are $11\to67$, $12\to79$ and $13\to92$. At $20\to214$ we can exclude persistence alone. See [the precise predicate](../42-curved-nonlinear/Gromov/CurvedNonlinear/Next42/Statement.lean).
 
 The difficulty is uniform control of exceptional jets after **fixing** an arbitrary smooth metric. Even a prime equation $bX-a=0$ can lose its constraint on $X$ at $a=b=0$. A bound on the number of independent map variables at a generic component need not bound it on a special fiber. One needs enough independent conditions there for simultaneous avoidance on an entire $n$-manifold with a uniform order for the chart argument. The polynomial argument avoids this specialization because it works in a ring of map variables with the connection coefficients fixed from the outset.
 

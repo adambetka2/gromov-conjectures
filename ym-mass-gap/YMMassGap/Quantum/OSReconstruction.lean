@@ -12,7 +12,7 @@ public import Mathlib.Analysis.Normed.Module.Completion
 Constructs the physical Hilbert space and self-adjoint contraction transfer operator / semigroup
 from any discrete-time (`DiscreteOSSystem`) or continuous-time (`ContinuousOSSystem`)
 reflection-positive Osterwalder–Schrader system, and establishes exact equivalences between
-Euclidean exponential decay of connected correlations and the Hilbert-space spectral mass gap:
+exponential decay of connected correlations and bounds on the transfer form.
 
 1. **OS Pre-Hilbert Quotient & Hausdorff Completion**:
    - Cauchy–Schwarz for positive semidefinite symmetric bilinear forms (`psdBilin_cauchy_schwarz`).
@@ -772,7 +772,7 @@ theorem hasTransferGap_iter_bound {H : Type*} [NormedAddCommGroup H] [InnerProdu
 /-- **Exact Discrete OS Mass-Gap Equivalence**:
 A discrete-time reflection-positive OS system `S` has uniform exponential decay of connected
 correlations at rate `Δ > 0` if and only if its reconstructed physical Hilbert-space transfer
-operator `osTransfer S` has exact spectral mass gap `Δ` above the unique vacuum `osVac S`. -/
+operator `osTransfer S` obeys the decay bound at rate `Δ` above the unique vacuum `osVac S`. -/
 theorem os_discrete_mass_gap_iff_exp_decay (S : DiscreteOSSystem) (Δ : ℝ) :
     HasTransferGap (osTransfer S) (osVac S) Δ ↔ OSHasExpDecay S Δ := by
   constructor
@@ -1074,8 +1074,8 @@ def osContPreShift (S : ContinuousOSSystem) (t : ℝ) (ht : 0 ≤ t) :
 lemma osContPreShift_quot (S : ContinuousOSSystem) (t : ℝ) (ht : 0 ≤ t) (F : S.Obs) :
     osContPreShift S t ht (osContQuot S F) = osContQuot S (S.shift t F) := rfl
 
-/-- The physical contraction semigroup `T(t) = e^{-tH}` on `OSContHilbert S`
-(extended by `id` for `t < 0`). -/
+/-- The contraction semigroup on `OSContHilbert S`, extended by `id` for `t < 0`.
+Strong continuity at zero and a Hamiltonian require further arguments. -/
 def osContSemigroup (S : ContinuousOSSystem) (t : ℝ) :
     OSContHilbert S →L[ℝ] OSContHilbert S :=
   if ht : 0 ≤ t then
@@ -1192,7 +1192,7 @@ theorem hasContinuousGap_bound {H : Type*} [NormedAddCommGroup H] [InnerProductS
 /-- **Exact Continuous-Time OS Mass-Gap Equivalence**:
 A continuous-time reflection-positive OS system `S` has uniform exponential decay of connected
 correlations at rate `Δ > 0` if and only if its reconstructed physical Hilbert-space contraction
-semigroup `osContSemigroup S` has exact spectral mass gap `Δ` above `osContVac S`. -/
+semigroup `osContSemigroup S` obeys the decay bound at rate `Δ` above `osContVac S`. -/
 theorem os_continuous_mass_gap_iff_exp_decay (S : ContinuousOSSystem) (Δ : ℝ) :
     HasContinuousGap (osContSemigroup S) (osContVac S) Δ ↔ OSContHasExpDecay S Δ := by
   constructor
@@ -1357,7 +1357,7 @@ def DiscreteOSForm.limit {Obs : Type} [AddCommGroup Obs] [Module ℝ Obs]
 /-- **Thermodynamic-Limit Mass-Gap Preservation (Discrete Time)**:
 If a sequence of reflection-positive discrete OS systems `(B k)` on `(Obs, vac, shift)` has
 uniform mass gap `Δ > 0` (`OSHasExpDecay`) and converges pointwise to `B_lim`, then the
-reconstructed Hilbert-space transfer operator of the limiting system has exact mass gap `Δ`. -/
+reconstructed Hilbert-space transfer operator of the limiting system obeys the decay bound at rate `Δ`. -/
 theorem os_discrete_limit_preserves_mass_gap
     {Obs : Type} [AddCommGroup Obs] [Module ℝ Obs]
     (vac : Obs) (shift : Obs →ₗ[ℝ] Obs)
@@ -1492,7 +1492,7 @@ def ContinuousOSForm.limit {Obs : Type} [AddCommGroup Obs] [Module ℝ Obs]
 /-- **Continuum-Limit / Thermodynamic-Limit Mass-Gap Preservation (Continuous Time)**:
 If a sequence of continuous-time reflection-positive OS systems `(B k)` on `(Obs, vac, shift)` has
 uniform mass gap `Δ > 0` (`OSContHasExpDecay`) and converges pointwise to `B_lim`, then the
-reconstructed Hilbert-space contraction semigroup of the limiting system has exact mass gap `Δ`. -/
+reconstructed Hilbert-space contraction semigroup of the limiting system obeys the decay bound at rate `Δ`. -/
 theorem os_continuous_limit_preserves_mass_gap
     {Obs : Type} [AddCommGroup Obs] [Module ℝ Obs]
     (vac : Obs) (shift : ℝ → (Obs →ₗ[ℝ] Obs))
@@ -1548,7 +1548,7 @@ Given a sequence of discrete lattice OS systems `(S k)` with lattice spacings `a
 and dimensionless lattice mass gaps `m k ≥ Δ * a k` (`Δ > 0`), if the rescaled Euclidean
 two-point functions `⟨ι_k F, τ_k^{⌊t / a_k⌋} (ι_k G)⟩_{S_k}` converge to a continuous-time OS
 system `S_cont` for all `F, G` and `t ≥ 0` (with `ι_k Ω_cont = Ω_k`), then the reconstructed
-continuum QFT semigroup `osContSemigroup S_cont` has exact physical mass gap `Δ`. -/
+semigroup `osContSemigroup S_cont` satisfies the given exponential bound at rate `Δ`. -/
 theorem os_scaling_limit_preserves_mass_gap
     (S_cont : ContinuousOSSystem)
     (S : ℕ → DiscreteOSSystem)

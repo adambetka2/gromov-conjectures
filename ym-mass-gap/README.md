@@ -22,6 +22,10 @@ In [`UniformRGCrossover4D`](YMMassGap/Lattice/MassGapTransfer.lean), we can choo
 
 [`HasContinuousGap`](YMMassGap/Defs.lean) permits a semigroup that annihilates every excited vector immediately after time zero. We need an independent Wilson construction, nonzero limiting fluctuations, continuity at zero, uniform estimates in physical units and the remaining field theory axioms. Our [research plan](../tools/PROGRAM.md) separates these tests.
 
+## A necessary scaling condition
+
+If one non-vacuum correlation survives at positive time, [our scaling test](YMMassGap/Lattice/Survival.lean) bounds every certified one-step rate by $C a_k$ eventually, assuming convergence of the specified two-point forms. Within the Wilson interval above, this forces $\beta_k\to1/72$. A fixed coupling inside that interval is excluded. See the [derivation and limits of this test](../tools/ym-crossover/README.md#a-test-on-actual-wilson-approximations).
+
 ## Module index
 
 | File | Track | Key Definitions & Flagship Theorems |
@@ -59,4 +63,5 @@ lake env lean -DwarningAsError=true --root=ym-mass-gap ym-mass-gap/Audit.lean
 # 4. Export all roots and replay with independent paranoid kernels
 ./verify-module.sh YMMassGap
 sh tools/verify-crossover.sh
+sh tools/verify-survival.sh
 ```

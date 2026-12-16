@@ -38,7 +38,7 @@ Unconditional formalization of 4-dimensional $SU(2)$ Wilson lattice gauge theory
    (`wilson4D_strong_coupling_decay`), Polyakov-loop confinement (`wilson4D_polyakov_confinement`),
    infinite-volume thermodynamic limit (`wilson4DInfExpect`, `wilson4D_infinite_volume_exists`),
    infinite-volume OS system (`wilson4DInfiniteOS`), iterated Cauchy–Schwarz spectral gap upgrade
-   (`hasTransferGap_of_exp_decay_const`), and flagship mass-gap theorem
+   (`hasTransferGap_of_connected_exp_decay_const`), and the one-step estimate
    (`wilson4D_strong_coupling_mass_gap`) for all $0 < \beta < 1/72$.
 -/
 
@@ -6280,7 +6280,7 @@ lemma psd_one_le_exp_of_exp_decay {a : ℕ → ℝ} {C Δ : ℝ}
 For ANY discrete reflection-positive OS system `S` and `Δ > 0`, if every observable `F : S.Obs`
 has diagonal connected decay `|OSConnectedTwoPoint S F F k| ≤ C(F) · exp(-Δ k)` (for ANY
 observable-dependent constant `C(F)`), then the reconstructed Hilbert-space transfer operator
-`osTransfer S` has exact spectral mass gap `Δ` above `osVac S`:
+`osTransfer S` obeys the decay bound at rate `Δ` above `osVac S`:
 `HasTransferGap (osTransfer S) (osVac S) Δ`. -/
 theorem hasTransferGap_of_connected_exp_decay_const (S : DiscreteOSSystem) {Δ : ℝ} (hΔ : 0 < Δ)
     (hdec : ∀ F : S.Obs, ∃ C : ℝ, ∀ k : ℕ,
@@ -6630,11 +6630,11 @@ def wilson4DInfiniteOS (β : ℝ) (hβ : 0 < β ∧ β < 1 / 72) : DiscreteOSSys
     simpa only [a, Function.iterate_one, Function.iterate_zero_apply, neg_zero, Real.exp_zero,
       one_mul] using hle
 
-/-- **Flagship Theorem — Unconditional 4D $SU(2)$ Strong-Coupling Mass Gap**:
-For EVERY coupling `0 < β < 1 / 72`, the physical Hilbert-space transfer operator
-`osTransfer (wilson4DInfiniteOS β hβ)` of infinite-volume 4-dimensional $SU(2)$ Wilson lattice
-gauge theory has an exact, strictly positive spectral mass gap
-`Δ(β) = -Real.log (72 * β) > 0` above the unique physical vacuum `osVac (wilson4DInfiniteOS β hβ)`! -/
+/-- Infinite-volume Wilson transfer estimate in lattice units.
+For `0 < β < 1 / 72`, the transfer quadratic form on the vacuum complement
+is bounded above by `72 * β` times the squared norm. This supplies a lower
+bound on the decay rate. Sharpness and the existence of a nonzero excited
+vector are separate questions. -/
 theorem wilson4D_strong_coupling_mass_gap {β : ℝ} (hβ : 0 < β ∧ β < 1 / 72) :
     HasTransferGap (osTransfer (wilson4DInfiniteOS β hβ))
       (osVac (wilson4DInfiniteOS β hβ)) (-Real.log (72 * β)) ∧

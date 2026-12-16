@@ -2,6 +2,13 @@
 
 Lean 4 formalization of compactly supported local right-invertibility, exact nonlinear localized constraint perturbations, and quantitative symmetry blow-up bounds for underdetermined geometric PDEs, extending the repository's formal-adjoint inversion and Fourier-free Nash–Moser engine.
 
+## Extensions
+
+- [Augmented recovery](../tools/VACUUM.md) gives a vacuum example where the original rank test fails. [Flat correction](Gromov/Physics/Einstein/FlatCorrection/Statement.lean) handles the ten flat obstruction moments.
+- We combine them to prove the [sharp cost on a shrinking ball](../tools/SHRINKING.md), classify [source-dependent costs](../tools/THREE.md), and solve the [nonlinear weak constraints](../tools/NONLINEAR.md) for small data.
+- [Prescribing a curvature projection](../tools/FREEDOM.md) gives an infinite-dimensional family of solutions and an exact limitation on finite continuous observations.
+- The [Yang–Mills library](../ym-mass-gap/README.md) separates classical Gauss-law results from quantum transfer estimates.
+
 ## Module Structure
 
 - **`Gromov/Physics/Core/`**:
@@ -23,7 +30,7 @@ Lean 4 formalization of compactly supported local right-invertibility, exact non
   - `Blowup.lean`: Quantitative symmetry blow-up bounds: Gram determinant vanishing and Lipschitz decay at KIDs (`kidGram_det_eq_zero_of_isKID`, `kidGram_det_lipschitz_at_symmetry`), universal $L^2$-orthogonality (`kidPairing_linEinstein_eq_zero`), $\Omega(d^{-1})$ linear lower bound and divergence for a fixed source with nonzero KID pairing (`einstein_linear_blowup_inv_d`, `einstein_linear_cost_tendsto_top`), universal nonlinear lower bound $\min(\Omega(d^{-1}), \Omega(\sqrt{c}))$ and exact-symmetry barrier (`einstein_nonlinear_blowup_min_bound`, `einstein_nonlinear_symmetric_barrier`), and a separate $O((\det G_{\text{KID}})^{-3})$ pointwise constructive upper bound on compact jet sets (`einsteinRightInv_cost_upper_bound`, `einsteinRightInv_cost_upper_bound_delta`).
 - **`StatementAudit.lean`** & **`Gromov/Physics/Audit.lean`**: Independent Mathlib-level definition audit and full `#print axioms` verification.
 
-## Scope of the Einstein result
+## Scope of the original Einstein result
 
 The [local correction theorem](Gromov/Physics/Einstein/Nonlinear.lean#L1556) assumes a [positive Gram determinant](Gromov/Physics/Einstein/Defs.lean#L176) throughout the correction region. The [implication proved here](Gromov/Physics/Einstein/Inverse.lean#L1572) runs from that condition to the absence of nonzero Killing initial data on an open region. The [3D witness](Gromov/Physics/Einstein/Inverse.lean#L2349) tests the determinant on unconstrained data. At the origin its Hamiltonian constraint is $(1+2+4)^2-(1^2+2^2+4^2)=28$. [Vacuum restoration](Gromov/Physics/Einstein/Nonlinear.lean#L1648) requires a sufficiently small, supported residual.
 

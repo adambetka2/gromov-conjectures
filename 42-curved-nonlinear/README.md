@@ -1,6 +1,8 @@
-# Curved Nonlinear Local Openness, Quantitative Inversion, and `10 → 56`
+# Local openness and short lifting for curved targets
 
 Lean 4 formalization (`Gromov.CurvedNonlinear`) extending `42-curved-targets` and `de-leo-openness` (`Machine.lean`, `Rounds.lean`, `Localized.lean`).
+
+The [smooth extensions](Gromov/CurvedNonlinear/Next42/README.md) include $12\to80$ and $16\to139$. Our [compact analytic result](Gromov/CurvedNonlinear/Analytic.lean) covers every $n\ge1$ and $q>n(n+1)/2$ under the [atlas hypothesis](../42-curved-targets/Gromov/Curved/Analytic/README.md). For general smooth targets $11\to67$ remains open. Run `sh tools/verify-next42.sh` and `sh tools/verify-analytic.sh` from the repository root for these extensions.
 
 ## Modules
 
