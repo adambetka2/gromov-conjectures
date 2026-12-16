@@ -72,3 +72,28 @@ example (p : Prediction s t) {h : ℝ} (hh : 0 < h) (y : p.H) :
 example (F : Family S) (p : F.Predictions) {spacing : ℕ → ℝ}
     (test : F.PredictionTest p spacing δ) :
     F.Survives δ := F.of_prediction p test
+
+example (p : Prediction s t) (ht : s.cut < t) {h c : ℝ} (hh : 0 < h) (hc : 0 ≤ c) :
+    h^2 * (c^2*s.M t - 2/3*c^3*(1+h*s.M t)) ≤ s.M t - p.rate h :=
+  p.penalty ht hh hc
+
+example (F : Family S) (p : F.Predictions) {u : ℕ → ℝ} {a : ℝ}
+    (hd : 0 < δ) (ok : F.PredictionTest p u δ) (hu : Tendsto u atTop (𝓝 0))
+    (ha : ∀ b : ℝ, b < a → ∀ᶠ n in atTop, b ≤ F.κ n * u n ^ 2)
+    (hx : x ∈ F.probes) (h : S.center x ≠ 0) :
+    δ + a * (detector S h).edge ^ 2 / 6 ≤ (detector S h).edge :=
+  F.edge_penalty p hd ok hu ha hx h
+
+variable {g : Gauge} {R : Reference g} (Q : Theory R)
+
+example (F : Family Q.sector) (p : F.Predictions) {u : ℕ → ℝ} {a : ℝ}
+    (hd : 0 < δ) (ha : 0 ≤ a) (ok : F.PredictionTest p u δ)
+    (hu : Tendsto u atTop (𝓝 0))
+    (hs : ∀ b : ℝ, b < a → ∀ᶠ n in atTop, b ≤ F.κ n * u n ^ 2) :
+    ∃ m : ℝ, Final.AtMass Q m ∧ δ + a*m^2/6 ≤ m ∧ 2*a*δ ≤ 3 :=
+  Final.from_spacing Q F p hd ha ok hu hs
+
+example (F : Family Q.sector) (p : F.Predictions) {u : ℕ → ℝ}
+    (hd : 0 < δ) (ok : F.PredictionTest p u δ) (hu : Tendsto u atTop (𝓝 0)) :
+    ∀ a : ℝ, 3 < 2*a*δ → ∃ᶠ n in atTop, F.κ n * u n ^ 2 < a :=
+  Final.spacing_ceiling Q F p hd ok hu

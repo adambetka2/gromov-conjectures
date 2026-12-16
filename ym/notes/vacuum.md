@@ -57,6 +57,31 @@ $$
 
 We require $\kappa_n/2\ge\delta$ eventually. Replacing $q_n$ by its upper bound $M_n$ then proves $R_n\ge\delta M_n$. [`from_flexibility`](../lean/ym_mass_gap/final.lean#L56) carries this estimate to $m\ge\delta$ in the given theory. **Deriving the boxed inequality from the vacuum dynamics remains open.** The prediction data must come from the same probe and cutoff. We cannot pass to $h=0$ separately at each cutoff and infer a uniform estimate for a prescribed schedule.
 
+### Which time spacings can work?
+
+The [spacing theorem](../lean/ym_mass_gap/vacuum/spacing.lean) gives a way to reject a test before estimating the vacuum term. Suppose the boxed test succeeds, $h_n\to0$, and $0\le\alpha\le\liminf_n\kappa_n h_n^2$. Then every nonzero centered probe in the tested family satisfies
+
+$$
+\delta+\frac{\alpha}{6}\Gamma_y^2\le\Gamma_y.
+$$
+
+The [same inequality holds for the sharp mass](../lean/ym_mass_gap/vacuum/spacing.lean#L178), even when no probe attains it. Completing the square gives $2\alpha\delta\le3$. Thus a schedule with $\kappa_n h_n^2\to\infty$ fails even in a massive theory. If the tested probes have unbounded lower edges, every positive $\alpha$ fails, since each edge would have to be below $6/\alpha$. Density of their span alone does not imply unbounded edges.
+
+The key is the error in using a finite spacing. For $z=hE\ge0$, the midpoint predictor misses the infinitesimal cost by at least
+
+$$
+z-\frac32+2e^{-z}-\frac12e^{-2z}
+\ge \frac{z^3}{3(1+z)^2}.
+$$
+
+The optimal predictor has even smaller loss. Taking an affine lower bound before averaging gives, for any $c\ge0$,
+
+$$
+M_n-q_n\ge h_n^2\left[c^2M_n-\frac23c^3(1+h_nM_n)\right].
+$$
+
+Set $c=\Gamma_y$ in the proof, keeping the experimental spacing fixed. The boxed test requires $R_n-\delta M_n\ge(\kappa_n/2-\delta)(M_n-q_n)$. Refine at fixed positive time, then take late times. Both the mean and the cost per unit mean tend to $\Gamma_y$. This argument needs no third moment convergence. Choosing $\kappa_n h_n^2\to0$ removes this obstruction while leaving the dynamical estimate open.
+
 ### Two ways to investigate the missing bound
 
 - [Gauss's law](../lean/ym_mass_gap/vacuum/gauss.lean) gives a sufficient test with normalized diagonal Hessian energy $D_0$. Replace $R_n$ by $8\kappa_n M_n/9+22\kappa_n^2D_0/15+V_n$. [The gauge estimate](crossing/wilson.md) explains the constants. If the discarded positive energy diverges at fixed $t$, `Geometry.obstruction` rules out that shortcut at this time. Keep the full balance in that case.

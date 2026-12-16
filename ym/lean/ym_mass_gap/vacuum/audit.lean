@@ -35,3 +35,7 @@ import ym_mass_gap.vacuum
 #print axioms YMMassGap.Vacuum.Prediction.rate_le
 #print axioms YMMassGap.Vacuum.Family.PredictionTest
 #print axioms YMMassGap.Vacuum.Family.of_prediction
+#print axioms YMMassGap.Vacuum.Prediction.penalty
+#print axioms YMMassGap.Vacuum.Family.edge_penalty
+#print axioms YMMassGap.Final.from_spacing
+#print axioms YMMassGap.Final.spacing_ceiling
