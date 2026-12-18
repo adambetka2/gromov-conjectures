@@ -3,6 +3,7 @@ allpoints	higher_order_pde.higher_isometric.all_points	higher-pde/lean/higher_or
 analytic	gromov.curved_nonlinear.analytic	42-curved/lean/gromov/curved/analytic	here
 anomaly	gromov.quantum.anomaly	quantum/lean/gromov/quantum/anomaly	here
 antipodal	gromov.physics.antipodal	constraints/lean/gromov/physics/antipodal	here
+assembly	ym_mass_gap.assembly	ym/lean/ym_mass_gap/assembly	here
 augmented	gromov.physics.einstein.augmented	constraints/lean/gromov/physics/einstein/augmented	here
 axis	higher_order_pde.higher_isometric.axis	higher-pde/lean/higher_order_pde/higher_isometric/axis	here
 axis-continuum	ym_mass_gap.axis_continuum	ym/lean/ym_mass_gap/axis_continuum	here
@@ -37,6 +38,7 @@ gauss-cost	ym_mass_gap.bending.gauss_cost	ym/lean/ym_mass_gap/bending/gauss_cost
 gaussian-bridge	gromov.quantum.gaussian_bridge	quantum/lean/gromov/quantum/gaussian_bridge	here
 higher-pde	higher_order_pde	higher-pde/lean	here
 identifiability	ym_mass_gap.identifiability	ym/lean/ym_mass_gap/identifiability	here
+infrared	ym_mass_gap.infrared	ym/lean/ym_mass_gap/infrared	here
 interactions	gromov.quantum.interactions	quantum/lean/gromov/quantum/interactions	here
 lattice-cone	gromov.quantum.lattice_cone	quantum/lean/gromov/quantum/lattice_cone	here
 lifting	gromov.lifting	77-micro/lean/gromov/lifting	none
@@ -53,6 +55,7 @@ nonlinear	gromov.curved_nonlinear	42-nonlinear/lean/gromov/curved_nonlinear	here
 nonlinearcost	gromov.physics.nonlinear_cost	constraints/lean/gromov/physics/nonlinear_cost	here
 observation	gromov.physics.observation	constraints/lean/gromov/physics/observation	here
 obstruction	gromov.physics.obstruction	constraints/lean/gromov/physics/obstruction	here
+plaquette-decay	ym_mass_gap.plaquette_decay	ym/lean/ym_mass_gap/plaquette_decay	here
 prescribe	gromov.physics.prescribe	constraints/lean/gromov/physics/prescribe	here
 projected	gromov.physics.projected	constraints/lean/gromov/physics/projected	here
 prolonged	gromov.physics.yang_mills.prolonged	constraints/lean/gromov/physics/yang_mills/prolonged	here
@@ -73,6 +76,7 @@ sobolev	gromov.physics.sobolev	constraints/lean/gromov/physics/sobolev	here
 softening	gromov.quantum.softening	quantum/lean/gromov/quantum/softening	here
 spacetime-germ	gromov.local_decomp.spacetime_germ	local/lean/gromov/local_decomp/spacetime_germ	here
 spatial-average	gromov.quantum.spatial_average	quantum/lean/gromov/quantum/spatial_average	here
+strings	ym_mass_gap.strings	ym/lean/ym_mass_gap/strings	here
 survival	ym_mass_gap.lattice.survival	ym/lean/ym_mass_gap/lattice/survival	here
 theory	gromov.theory_result	methods/lean/gromov/theory_result	none
 thermal-response	gromov.quantum.thermal_response	quantum/lean/gromov/quantum/thermal_response	here
@@ -81,6 +85,7 @@ transition	gromov.physics.transition	constraints/lean/gromov/physics/transition	
 turning	ym_mass_gap.turning	ym/lean/ym_mass_gap/turning	here
 unification	gromov.unification	methods/lean/gromov/unification	none
 vacuum-balance	gromov.quantum.vacuum_balance	quantum/lean/gromov/quantum/vacuum_balance	here
+volume-gap	ym_mass_gap.volume_gap	ym/lean/ym_mass_gap/volume_gap	here
 weak-gauss	gromov.physics.yang_mills.weak_gauss	constraints/lean/gromov/physics/yang_mills/weak_gauss	here
 weakconstraint	gromov.physics.weak_constraint	constraints/lean/gromov/physics/weak_constraint	here
 ym	ym_mass_gap	ym/lean	here
