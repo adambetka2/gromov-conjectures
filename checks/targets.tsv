@@ -14,6 +14,7 @@ bounds-waring	higher_order_pde.waring.bounds	higher-pde/lean/higher_order_pde/wa
 color-cost	ym_mass_gap.bending.color_cost	ym/lean/ym_mass_gap/bending/color_cost	here
 cone-waring	higher_order_pde.waring.cone	higher-pde/lean/higher_order_pde/waring/cone	here
 constraints	gromov.physics	constraints/lean/gromov/physics	root
+continuum-bridge	ym_mass_gap.continuum_bridge	ym/lean/ym_mass_gap/continuum_bridge	here
 continuum-target	ym_mass_gap.continuum_target	ym/lean/ym_mass_gap/continuum_target	here
 convergence	gromov.curved.convergence	42-curved/lean/gromov/curved/convergence	here
 costlaw	gromov.physics.cost_law	constraints/lean/gromov/physics/cost_law	here
@@ -46,6 +47,7 @@ local	gromov.local_decomp	local/lean	here
 local-flux	ym_mass_gap.bending.local_flux	ym/lean/ym_mass_gap/bending/local_flux	here
 local-sweep	gromov.quantum.local_sweep	quantum/lean/gromov/quantum/local_sweep	here
 lorentz	gromov.lorentz	lorentz/lean/gromov/lorentz	root
+master-assembly	ym_mass_gap.master_assembly	ym/lean/ym_mass_gap/master_assembly	here
 metrics	gromov.equal_metrics	78-metrics/lean/gromov/equal_metrics	root
 modes	gromov.physics.modes	constraints/lean/gromov/physics/modes	here
 moments	gromov.physics.moments	constraints/lean/gromov/physics/moments	here
@@ -65,6 +67,7 @@ refinement	gromov.quantum.refinement	quantum/lean/gromov/quantum/refinement	here
 response	ym_mass_gap.response	ym/lean/ym_mass_gap/response	here
 response-comparison	gromov.quantum.response_comparison	quantum/lean/gromov/quantum/response_comparison	here
 rigidity	gromov.rigidity	76-rigidity/lean/gromov/rigidity	none
+rigidity-feedback	gromov.quantum.rigidity_feedback	quantum/lean/gromov/quantum/rigidity_feedback	here
 rigidity-step	ym_mass_gap.rigidity_step	ym/lean/ym_mass_gap/rigidity_step	here
 scaling	gromov.physics.scaling	constraints/lean/gromov/physics/scaling	here
 selfrotor	ym_mass_gap.self_rotor	ym/lean/ym_mass_gap/self_rotor	here
@@ -77,6 +80,7 @@ softening	gromov.quantum.softening	quantum/lean/gromov/quantum/softening	here
 spacetime-germ	gromov.local_decomp.spacetime_germ	local/lean/gromov/local_decomp/spacetime_germ	here
 spatial-average	gromov.quantum.spatial_average	quantum/lean/gromov/quantum/spatial_average	here
 strings	ym_mass_gap.strings	ym/lean/ym_mass_gap/strings	here
+strip-response	ym_mass_gap.strip_response	ym/lean/ym_mass_gap/strip_response	here
 survival	ym_mass_gap.lattice.survival	ym/lean/ym_mass_gap/lattice/survival	here
 theory	gromov.theory_result	methods/lean/gromov/theory_result	none
 thermal-response	gromov.quantum.thermal_response	quantum/lean/gromov/quantum/thermal_response	here
