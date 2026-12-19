@@ -11,6 +11,7 @@ base	gromov	77-micro/lean	here
 bending	ym_mass_gap.bending	ym/lean/ym_mass_gap/bending	here
 bendings	gromov.bendings	methods/lean/gromov/bendings	none
 bounds-waring	higher_order_pde.waring.bounds	higher-pde/lean/higher_order_pde/waring/bounds	here
+clay-track	ym_mass_gap.clay_track	ym/lean/ym_mass_gap/clay_track	here
 color-cost	ym_mass_gap.bending.color_cost	ym/lean/ym_mass_gap/bending/color_cost	here
 cone-waring	higher_order_pde.waring.cone	higher-pde/lean/higher_order_pde/waring/cone	here
 constraints	gromov.physics	constraints/lean/gromov/physics	root
