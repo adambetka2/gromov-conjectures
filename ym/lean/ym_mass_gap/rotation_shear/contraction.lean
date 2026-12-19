@@ -1,6 +1,7 @@
 module
 
 public import ym_mass_gap.rotation_shear.geometry
+public import ym_mass_gap.rotation_shear.shear_engine
 public import ym_mass_gap.vacuum.force
 
 /-!
@@ -338,4 +339,142 @@ theorem rotation_shear_lower_bounds_of_gapless
     exact (contraction_lt_one_of_rotation_pair (A := S.A) S.hO S.hD hlt).not_ge hb_ge
   exact ⟨hb_ge, hA_ge, hpair_ge⟩
 
+/-! ## 5. First-principles end-to-end rotation-shear theorem & gapped converse -/
+
+/-- **First-Principles Rotation-Shear Contraction Theorem (`rotation.md` §§2–5 + `shear.md` §§3–5)**:
+chains ALL six derived mechanisms directly into `Final.from_shear` WITHOUT assuming
+`pad_mono`, `base_bound`, `split_step`, or `u(L) ≤ q^α(L)`:
+1. `tree_min_bound` (combining Option 1 and Option 2 depth-`j` tree expansions),
+2. `character_pointwise_of_full_support` (full-support character extraction),
+3. `opNorm_le_of_even_powers_dense` (transverse-reflection spectral-radius bound),
+4. `sector_paddedOp_opNorm_mono` (heat-padding monotonicity derived from `Q.sector.T`),
+5. `tendsto_zero_of_tree_bounds` + `smallMean_of_tendsto_zero`,
+6. `seen_of_opNorm_le` + `Final.from_shear`. -/
+theorem mass_gap_of_semigroup_character_tree
+    {g : Gauge} {R : Reference g} (Q : Theory R)
+    (F : AxisContinuum.Family Q)
+    (S₀ : Q.H →L[ℂ] Q.H)
+    {ℓ L₀ A O D : ℝ} (hℓ : 0 < ℓ) (hL₀ : 0 < L₀)
+    (hA : 0 ≤ A) (hO : 0 ≤ O) (hD : 0 ≤ D)
+    {α : Type*} [TopologicalSpace α] [MeasurableSpace α] [OpensMeasurableSpace α]
+    {μ : MeasureTheory.Measure α} [μ.IsOpenPosMeasure] (a₀ : α)
+    (Z : ℕ → ℕ → α → ℝ)
+    (hZ_cont : ∀ j ≥ 1, ∀ n ≥ 1, Continuous (Z j n))
+    (hZ_nn : ∀ j ≥ 1, ∀ n ≥ 1, ∀ a, 0 ≤ Z j n a)
+    (hZ_mono : ∀ j ≥ 1, ∀ m n, 1 ≤ m → m ≤ n → ∀ a,
+      (Z j m a) ^ (1 / (4 * (m : ℝ))) ≤ (Z j n a) ^ (1 / (4 * (n : ℝ))))
+    (hZ1 : ∀ j ≥ 1, ∀ n ≥ 1,
+      ∫⁻ a, ENNReal.ofReal (Z j n a) ∂μ ≤
+        ENNReal.ofReal ((K_rot ^ (2 ^ j - 1) * (16 * A) ^ (2 ^ j)) ^ (4 * n)))
+    (hZ2 : ∀ j ≥ 1, ∀ n ≥ 1,
+      ∫⁻ a, ENNReal.ofReal (Z j n a) ∂μ ≤
+        ENNReal.ofReal ((K_rot ^ (2 ^ (j - 1) - 1) *
+          ((8 : ℝ) ^ 4 * Real.sqrt (13 / 2) * 16 ^ 2 * O *
+            (2 * Real.pi * (3 * O + D))) ^ (2 ^ (j - 1))) ^ (4 * n)))
+    (U_real : ℕ → Q.H →L[ℝ] Q.H)
+    (hU_sym : ∀ j ≥ 1, ∀ x y : Q.H, ⟪U_real j x, y⟫ = ⟪x, U_real j y⟫)
+    {Dom : Set Q.H} (hDom : Dense Dom)
+    (heven : ∀ j ≥ 1, ∀ x ∈ Dom, ∃ C ≥ 0, ∀ n ≥ 1,
+      ⟪x, (U_real j ^ (2 * n)) x⟫ ^ 2 ≤ Z j n a₀ * C)
+    (hdom_tree : ∀ j ≥ 1, ‖paddedOpComplex Q.sector.T S₀ (dyadicScale ℓ j)‖ ≤ ‖U_real j‖)
+    (hdom_K : ∀ j : ℕ, ‖F.K j‖ ≤ ‖paddedOpComplex Q.sector.T S₀ (L₀ * (2 : ℝ) ^ j)‖)
+    (hb : contractionConst A O D < 1) :
+    (∃ᶠ j : ℕ in atTop, ∃ m : ℝ, Final.AtMass Q m ∧ F.s₀ / 2 ^ j / 2 ≤ m) ∧
+    (∃! m : ℝ, Final.AtMass Q m) := by
+  have hb0 : 0 ≤ contractionConst A O D := contractionConst_nonneg hA
+  have htree_norm : ∀ j ≥ 1,
+      ‖paddedOpComplex Q.sector.T S₀ (dyadicScale ℓ j)‖ ≤
+        K_rot⁻¹ * (contractionConst A O D) ^ (2 ^ j) := by
+    intro j hj
+    let Cj : ℝ := K_rot⁻¹ * (contractionConst A O D) ^ (2 ^ j)
+    have hCj_nn : 0 ≤ Cj := by
+      dsimp only [Cj]
+      have hK : 0 ≤ K_rot⁻¹ := inv_nonneg.mpr K_rot_pos.le
+      positivity
+    have hZ_bound : ∀ n ≥ 1, ∫⁻ a, ENNReal.ofReal (Z j n a) ∂μ ≤ ENNReal.ofReal (Cj ^ (4 * n)) := by
+      intro n hn
+      have hmin_eq : Cj = min (K_rot ^ (2 ^ j - 1) * (16 * A) ^ (2 ^ j))
+          (K_rot ^ (2 ^ (j - 1) - 1) *
+            ((8 : ℝ) ^ 4 * Real.sqrt (13 / 2) * 16 ^ 2 * O *
+              (2 * Real.pi * (3 * O + D))) ^ (2 ^ (j - 1))) := by
+        rw [tree_option1_exact, tree_option2_exact hj hO hD]
+        dsimp only [Cj, contractionConst]
+        rcases le_total A (Real.sqrt (lam_rot * O * (3 * O + D))) with hle | hle
+        · rw [min_eq_left hle]
+          have h1 : 16 * K_rot * A ≤ 16 * K_rot * Real.sqrt (lam_rot * O * (3 * O + D)) :=
+            mul_le_mul_of_nonneg_left hle (by have := K_rot_pos; positivity)
+          have h2 : (16 * K_rot * A) ^ (2 ^ j) ≤
+              (16 * K_rot * Real.sqrt (lam_rot * O * (3 * O + D))) ^ (2 ^ j) :=
+            pow_le_pow_left₀ (by have := K_rot_pos; positivity) h1 _
+          rw [min_eq_left (mul_le_mul_of_nonneg_left h2 (inv_nonneg.mpr K_rot_pos.le))]
+        · rw [min_eq_right hle]
+          have h1 : 16 * K_rot * Real.sqrt (lam_rot * O * (3 * O + D)) ≤ 16 * K_rot * A :=
+            mul_le_mul_of_nonneg_left hle (by have := K_rot_pos; positivity)
+          have h2 : (16 * K_rot * Real.sqrt (lam_rot * O * (3 * O + D))) ^ (2 ^ j) ≤
+              (16 * K_rot * A) ^ (2 ^ j) :=
+            pow_le_pow_left₀ (by have := K_rot_pos; positivity) h1 _
+          rw [min_eq_right (mul_le_mul_of_nonneg_left h2 (inv_nonneg.mpr K_rot_pos.le))]
+      rcases min_cases (K_rot ^ (2 ^ j - 1) * (16 * A) ^ (2 ^ j))
+          (K_rot ^ (2 ^ (j - 1) - 1) *
+            ((8 : ℝ) ^ 4 * Real.sqrt (13 / 2) * 16 ^ 2 * O *
+              (2 * Real.pi * (3 * O + D))) ^ (2 ^ (j - 1))) with ⟨hm, _⟩ | ⟨hm, _⟩
+      · rw [hmin_eq, hm]; exact hZ1 j hj n hn
+      · rw [hmin_eq, hm]; exact hZ2 j hj n hn
+    have hchar := character_pointwise_of_full_support (μ := μ) hCj_nn
+      (hZ_cont j hj) (hZ_nn j hj) (hZ_mono j hj) hZ_bound
+    have hU_le : ‖U_real j‖ ≤ Cj := by
+      refine opNorm_le_of_even_powers_dense (hU_sym j hj) hDom hCj_nn ?_
+      intro x hx
+      obtain ⟨C, hCnn, hCx⟩ := heven j hj x hx
+      refine ⟨C, hCnn, fun n hn => ?_⟩
+      have hroot := hchar n hn a₀
+      have hZle : Z j n a₀ ≤ Cj ^ (4 * n) := by
+        have hpow := Real.rpow_le_rpow (Real.rpow_nonneg (hZ_nn j hj n hn a₀) _) hroot
+          (by positivity : (0 : ℝ) ≤ 4 * (n : ℝ))
+        rw [← Real.rpow_mul (hZ_nn j hj n hn a₀)] at hpow
+        have h4n_ne : (4 * (n : ℝ)) ≠ 0 := by positivity
+        rw [one_div_mul_cancel h4n_ne, Real.rpow_one] at hpow
+        have hnat : Cj ^ (4 * (n : ℝ)) = Cj ^ (4 * n) := by
+          rw [show (4 * (n : ℝ)) = ((4 * n : ℕ) : ℝ) by push_cast; rfl, Real.rpow_natCast]
+        rwa [hnat] at hpow
+      exact (hCx n hn).trans (mul_le_mul_of_nonneg_right hZle hCnn)
+    exact (hdom_tree j hj).trans hU_le
+  have htend : Tendsto (fun k : ℕ => ‖paddedOpComplex Q.sector.T S₀ (L₀ * (2 : ℝ) ^ k)‖) atTop (𝓝 0) :=
+    tendsto_zero_of_tree_bounds hℓ hL₀ hb0 hb (fun _ _ => norm_nonneg _) htree_norm
+      (fun hL₁ hle => sector_paddedOp_opNorm_mono Q.sector S₀ hL₁ hle)
+  have hu_nn : ∀ j : ℕ, 0 ≤ ‖paddedOpComplex Q.sector.T S₀ (L₀ * (2 : ℝ) ^ j)‖ :=
+    fun _ => norm_nonneg _
+  have hmean : Axis.SmallMean (fun j : ℕ => ‖paddedOpComplex Q.sector.T S₀ (L₀ * (2 : ℝ) ^ j)‖) :=
+    smallMean_of_tendsto_zero hu_nn htend
+  have hseen : ∀ j, ∀ x y : Q.H, ‖x‖ = 1 → ‖y‖ = 1 →
+      ∃ a : ℕ → ℝ, SelfRotor.Seen a ⟪y, F.K j x⟫ ∧
+        ∃ᶠ n in atTop, |a n| ≤ ‖paddedOpComplex Q.sector.T S₀ (L₀ * (2 : ℝ) ^ j)‖ :=
+    fun j => seen_of_opNorm_le (hdom_K j)
+  have hfreq := Final.from_shear Q F hu_nn hseen hmean
+  refine ⟨hfreq, ?_⟩
+  obtain ⟨_, m, hm, _⟩ := hfreq.exists
+  exact (Final.unique_mass Q).mp (Q.massive_iff.mpr
+    ⟨m, Q.sector.gap_iff_open.mpr ⟨hm.1, hm.2.1⟩⟩)
+
+/-- **Exact Converse Dichotomy (`shear.md` §5 eq. (18))**:
+in EVERY massive continuum `Theory R`, any centered slab operator `S₀` has
+dyadic padded shear norms `‖paddedOpComplex Q.sector.T S₀ (L₀ · 2^j)‖ → 0`
+and automatically satisfies `Axis.SmallMean`. -/
+theorem gapped_theory_padded_shear_smallMean
+    {g : Gauge} {R : Reference g} (Q : Theory R)
+    (hmass : Q.Massive) (S₀ : Q.H →L[ℂ] Q.H)
+    (hvac_r : S₀ Q.sector.Ω = 0) (hvac_l : ∀ x : Q.H, inner ℂ Q.sector.Ω (S₀ x) = 0)
+    {L₀ : ℝ} (hL₀ : 0 < L₀) :
+    Tendsto (fun j : ℕ => ‖paddedOpComplex Q.sector.T S₀ (L₀ * (2 : ℝ) ^ j)‖) atTop (𝓝 0) ∧
+    Axis.SmallMean (fun j : ℕ => ‖paddedOpComplex Q.sector.T S₀ (L₀ * (2 : ℝ) ^ j)‖) := by
+  obtain ⟨m, hdec⟩ := Q.massive_iff_decay.mp hmass
+  have hL : Tendsto (fun L : ℝ => ‖paddedOpComplex Q.sector.T S₀ L‖) atTop (𝓝 0) :=
+    gapped_paddedOp_tendsto_zero Q.sector hdec S₀ hvac_r hvac_l
+  have hscale : Tendsto (fun j : ℕ => L₀ * (2 : ℝ) ^ j) atTop atTop :=
+    Tendsto.const_mul_atTop hL₀ (tendsto_pow_atTop_atTop_of_one_lt (by norm_num : (1 : ℝ) < 2))
+  have htend : Tendsto (fun j : ℕ => ‖paddedOpComplex Q.sector.T S₀ (L₀ * (2 : ℝ) ^ j)‖) atTop (𝓝 0) :=
+    hL.comp hscale
+  exact ⟨htend, smallMean_of_tendsto_zero (fun _ => norm_nonneg _) htend⟩
+
 end YMMassGap.RotationShear
+
