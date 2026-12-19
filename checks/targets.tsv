@@ -71,6 +71,7 @@ response-comparison	gromov.quantum.response_comparison	quantum/lean/gromov/quant
 rigidity	gromov.rigidity	76-rigidity/lean/gromov/rigidity	none
 rigidity-feedback	gromov.quantum.rigidity_feedback	quantum/lean/gromov/quantum/rigidity_feedback	here
 rigidity-step	ym_mass_gap.rigidity_step	ym/lean/ym_mass_gap/rigidity_step	here
+rotation-shear	ym_mass_gap.rotation_shear	ym/lean/ym_mass_gap/rotation_shear	here
 scaling	gromov.physics.scaling	constraints/lean/gromov/physics/scaling	here
 selfrotor	ym_mass_gap.self_rotor	ym/lean/ym_mass_gap/self_rotor	here
 sensors	gromov.physics.sensors	constraints/lean/gromov/physics/sensors	here
