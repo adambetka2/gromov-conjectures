@@ -10,6 +10,7 @@ public import gromov.lorentz.rigidity_sig
 public import gromov.lorentz.signature
 public import gromov.lorentz.lorentzian_lifting
 public import gromov.lorentz.splitting
+public import gromov.lorentz.whitney
 
 @[expose] public section
 

@@ -35,3 +35,17 @@ import ym_mass_gap.continuum_target
 #print axioms YMMassGap.ContinuumTarget.Theory.of_gap
 #print axioms YMMassGap.ContinuumTarget.shrink_apply
 #print axioms YMMassGap.ContinuumTarget.Stress.nonzero_trace
+#print axioms YMMassGap.ContinuumTarget.su2_simple
+#print axioms YMMassGap.ContinuumTarget.su2Gauge
+#print axioms YMMassGap.ContinuumTarget.nonempty_gauge
+#print axioms YMMassGap.ContinuumTarget.standardCutoff
+#print axioms YMMassGap.ContinuumTarget.nonempty_cutoff
+#print axioms YMMassGap.ContinuumTarget.exists_spacelike_leading_ne_zero
+#print axioms YMMassGap.ContinuumTarget.Stress.traceLaw_of_asymptotic
+#print axioms YMMassGap.ContinuumTarget.Stress.nonzero_trace_of_asymptotic
+#print axioms YMMassGap.ContinuumTarget.Sector.law_parallelogram
+#print axioms YMMassGap.ContinuumTarget.Fields.law_lorentz
+#print axioms YMMassGap.ContinuumTarget.Fields.no_momentum_atom
+#print axioms YMMassGap.ContinuumTarget.Fields.no_spatial_momentum_atom
+#print axioms YMMassGap.ContinuumTarget.Fields.spatial_cesaro_tendsto_zero
+#print axioms YMMassGap.ContinuumTarget.Fields.no_translation_invariant_excited

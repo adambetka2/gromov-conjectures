@@ -1,6 +1,8 @@
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Basic
+public import ym_mass_gap.bending.gauss_cost.airy
+public import ym_mass_gap.bending.gauss_cost.matrix_valley
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.FieldSimp
@@ -156,5 +158,33 @@ theorem clipped {core tail t p q : ℝ} (hc : |core| ≤ t) (ht : tail^2 ≤ p)
   have hc' := pow_le_pow_left₀ (abs_nonneg core) hc 2
   rw [sq_abs] at hc'
   linarith only [hc', ht, mass, vac, sq_nonneg (core-tail)]
+
+/-- **Unconditional SU(2) Matrix-Model Spectral Gap Assembly (`matrix-valley.md` §§2–6)**:
+Discharges all three numerical inputs to `matrix_gap` from scratch:
+1. The exact physical `L²(ℝ⁹, leb9)` Rayleigh quotient `81855873 / 19827520` of the gauge-invariant
+   singlet trial function `MatrixValley.psiPhys` (`MatrixValley.variational_rayleigh_L2_exact`),
+2. Certified first two zeros `a₁, a₂` of the decaying Airy function `Airy.airyNorm (-x)` with
+   `2338/1000 < a₁ < 40879/10000 < a₂` (`Airy.airyNorm_first_two_zeros`),
+3. Complemented by the 9D sum-of-squares decomposition (`MatrixValley.matrix_sos_integral_and_lower_bound`)
+   and the `10/3` angular Riccati supersolution lower bound (`MatrixValley.angular_L_lower_bound`). -/
+theorem matrix_gap_unconditional :
+    ∃ a₁ a₂ : ℝ,
+      Airy.airyNorm (-a₁) = 0 ∧
+      Airy.airyNorm (-a₂) = 0 ∧
+      (∀ x ∈ Set.Ico (0 : ℝ) a₁, 0 < Airy.airyNorm (-x)) ∧
+      (∀ x ∈ Set.Ioo a₁ a₂, Airy.airyNorm (-x) < 0) ∧
+      (0 < ∫ X, (MatrixValley.psiPhys X) ^ 2 ∂MatrixValley.leb9) ∧
+      ∀ {vacuum excited : ℝ},
+        vacuum ≤
+          (∫ X, ((1 / 2 : ℝ) * (∑ k : Fin 9, (MatrixValley.pderiv9 k MatrixValley.psiPhys X) ^ 2) +
+              (1 / 2 : ℝ) * MatrixValley.WVal X * (MatrixValley.psiPhys X) ^ 2) ∂MatrixValley.leb9) /
+            (∫ X, (MatrixValley.psiPhys X) ^ 2 ∂MatrixValley.leb9) →
+        min (2 * a₁ + a₂) (a₁ + 20 / 3) / 2 ≤ excited →
+        2535 / 10000 < excited - vacuum := by
+  obtain ⟨a₁, a₂, ha₁, _, ha₂, hz1, hz2, hpos, hneg⟩ := Airy.airyNorm_first_two_zeros
+  obtain ⟨hden_pos, hray⟩ := MatrixValley.variational_rayleigh_L2_exact
+  refine ⟨a₁, a₂, hz1, hz2, hpos, hneg, hden_pos, fun hvac hexc => ?_⟩
+  rw [hray] at hvac
+  exact matrix_gap hvac ha₁ ha₂ hexc
 
 end YMMassGap.Bending.GaussCost

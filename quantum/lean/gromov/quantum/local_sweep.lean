@@ -1,6 +1,7 @@
 module
 
 public import gromov.quantum.gaussian_bridge
+public import gromov.quantum.local_sweep.poincare
 
 /-!
 Two-sided slab comparison for local resampling. The Wilson inputs are

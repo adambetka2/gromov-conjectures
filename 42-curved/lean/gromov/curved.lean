@@ -30,4 +30,6 @@ public import gromov.curved.degeneration.consequence
 public import gromov.curved.dilation.criterion
 public import gromov.curved.reorder.range
 public import gromov.curved.background.periodic
+public import gromov.curved.background.compact
+public import gromov.curved.region.manifold
 public import gromov.curved.syzygy.witness

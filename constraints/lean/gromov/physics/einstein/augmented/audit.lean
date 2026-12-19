@@ -148,3 +148,28 @@ Every root must depend only on subsets of `[propext, Classical.choice, Quot.soun
 
 #check @Gromov.Physics.Einstein.Augmented.vacK3_nonlinear_family_global
 #print axioms Gromov.Physics.Einstein.Augmented.vacK3_nonlinear_family_global
+
+-- 6. Vacuum Identities: SharpCost transcription bridge, constant factorization, exact Gram det & incomplete pullback
+#check @Gromov.Physics.Einstein.Augmented.vacK3_sample_rows_eq
+#print axioms Gromov.Physics.Einstein.Augmented.vacK3_sample_rows_eq
+
+#check @Gromov.Physics.Einstein.Augmented.vacK3_augmented_rows_eq
+#print axioms Gromov.Physics.Einstein.Augmented.vacK3_augmented_rows_eq
+
+#check @Gromov.Physics.Einstein.Augmented.vacK3_origStack_factorization
+#print axioms Gromov.Physics.Einstein.Augmented.vacK3_origStack_factorization
+
+#check @Gromov.Physics.Einstein.Augmented.vacK3_sample_minor_det
+#print axioms Gromov.Physics.Einstein.Augmented.vacK3_sample_minor_det
+
+#check @Gromov.Physics.Einstein.Augmented.vacConstFactor_gram_det
+#print axioms Gromov.Physics.Einstein.Augmented.vacConstFactor_gram_det
+
+#check @Gromov.Physics.Einstein.Augmented.vacK3_kidGram_det_exact
+#print axioms Gromov.Physics.Einstein.Augmented.vacK3_kidGram_det_exact
+
+#check @Gromov.Physics.Einstein.Augmented.vacK3_noKIDJet_iff_ne_zero
+#print axioms Gromov.Physics.Einstein.Augmented.vacK3_noKIDJet_iff_ne_zero
+
+#check @Gromov.Physics.Einstein.Augmented.incompletePullback_properties
+#print axioms Gromov.Physics.Einstein.Augmented.incompletePullback_properties

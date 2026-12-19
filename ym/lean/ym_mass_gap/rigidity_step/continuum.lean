@@ -1,6 +1,7 @@
 module
 
 public import ym_mass_gap.rigidity_step.wilson
+public import ym_mass_gap.rigidity_step.wilson_data
 public import ym_mass_gap.continuum_target
 
 /-! A direct interface to the team's continuum goal. Only strictly
@@ -44,6 +45,23 @@ def response (u : R.State) := signal (outside (2*R.n)) (wilson (2*R.n) R.r R.b) 
 theorem growth (u : R.State) (hu : R.measures u) : Growth (R.response u) gain :=
   (Classical.choose_spec (Classical.choose_spec
     (R.data.all_volumes R.hr R.hn R.test))).2 u hu.1 hu.2
+
+/-- Construct a `Cutoff` purely from the lattice parameters and the single-scale
+thermal defect bound, discharging `table` and `WilsonData` unconditionally via
+the 4D SU(2) rectangular Wilson construction `wilsonData`. -/
+def ofDefect (r n : ℕ) [NeZero n] (b a : ℝ) (ha : 0 < a) (hb : 0 < b)
+    (hr : 2 ≤ r) (hn : 3 * (r + 1) ≤ n) (test : defect r b ≤ 1 / 1000) : Cutoff where
+  r := r
+  n := n
+  b := b
+  a := a
+  ha := ha
+  hb := hb
+  hr := hr
+  hn := hn
+  table := wilsonTable b
+  data := wilsonData b
+  test := test
 end Cutoff
 
 variable {g : ContinuumTarget.Gauge} {R : Reference g} (Q : Theory R)

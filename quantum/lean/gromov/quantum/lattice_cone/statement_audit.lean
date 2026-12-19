@@ -42,3 +42,26 @@ example {p q : ℝ} (hq : 0 ≤ q) (hu : q ≤ 1) (hp : |p| ≤ Real.pi)
     Real.sqrt (2-2*Real.cos p) * (∑ j ∈ Finset.range n, q^j) ≤ 36*Real.pi ∧
     Real.sqrt (2-2*Real.cos p) * q^n ≤ 36*Real.pi / ((n:ℝ)+1) :=
   Cone.Symbols.correction h hq hu hp n
+
+-- Exact sharp operator norm `s^s / (s+1)^(s+1)` + exact witness + 2.44× dispersion boost.
+example (B : Block T Ω) (s : ℕ) (x : H) :
+    ‖Cone.step T s x‖ ≤ ((s : ℝ)^s / ((s : ℝ) + 1)^(s + 1)) * ‖x‖ :=
+  Cone.step_norm_sharp B s x
+
+example (B : Block T Ω) (E : Block D ω) (h : Function.Commute T S)
+    {x : H} (obs : Cone.Tilt T S D x 3) (hx : 2 * ‖x‖^2 ≤ ‖S x - x‖^2) :
+    ‖x - (x - T^[5] x)‖^2 ≤ (91 / 128 : ℝ) * ‖x‖^2 :=
+  obs.repair_s3 B E h hx
+
+example {p q : ℝ} (hq : 0 < q) (hu : q ≤ 1) (hp : |p| ≤ Real.pi)
+    (h : Cone.SymbolsAt 5 p q) :
+    Real.log (11664 / 3125) / (14 * Real.pi) * |p| ≤ -Real.log q :=
+  h.energy_opt hq hu hp
+
+-- Exact sharp `Susceptibility.same_support` piecewise bound + exact equality witness.
+example {b : ℕ} (hb : 0 < b) {S : ℝ} (hS : 0 ≤ S) :
+    ∃ (T : EuclideanSpace ℝ (Fin 3) →L[ℝ] EuclideanSpace ℝ (Fin 3))
+      (Ω f : EuclideanSpace ℝ (Fin 3)),
+      Block T Ω ∧ ⟪f, Ω⟫ = 0 ∧ ‖f‖ = 1 ∧
+      Susceptibility.Integrated T f (1 + S) ∧ ‖T^[b] f‖^2 = Susceptibility.sharpBound b S :=
+  Susceptibility.same_support_sharp_exact hb hS

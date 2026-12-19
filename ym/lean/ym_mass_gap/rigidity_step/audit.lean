@@ -14,3 +14,7 @@ import ym_mass_gap.rigidity_step
 #print axioms YMMassGap.RigidityStep.sparse
 #print axioms YMMassGap.RigidityStep.continuum
 #print axioms YMMassGap.RigidityStep.target
+#print axioms YMMassGap.RigidityStep.wilsonData
+#print axioms YMMassGap.RigidityStep.calibrated_boxes_unconditional
+#print axioms YMMassGap.RigidityStep.wilson_all_volumes
+#print axioms YMMassGap.RigidityStep.Cutoff.ofDefect

@@ -20,4 +20,5 @@ public import gromov.local_decomp.conf_seed
 public import gromov.local_decomp.conf_algebra
 public import gromov.local_decomp.conf_rule
 public import gromov.local_decomp.conf_open
+public import gromov.local_decomp.conf_goodset_sharp
 public import gromov.local_decomp.decomp75

@@ -13,6 +13,11 @@ import gromov.quantum.refinement
 #print axioms Gromov.Quantum.Polarization.palette
 #print axioms Gromov.Quantum.Polarization.comparison
 #print axioms Gromov.Quantum.Polarization.pressure
+#print axioms Gromov.Quantum.Polarization.pressure_star
+#print axioms Gromov.Quantum.Polarization.pressure_path
+#print axioms Gromov.Quantum.Polarization.comparison_of_connected
+#print axioms Gromov.Quantum.Polarization.not_connected_counterexample
+#print axioms Gromov.Quantum.Polarization.polarization_iff_connected
 
 #print axioms Gromov.Quantum.Thermal.Slice.grow
 #print axioms Gromov.Quantum.Thermal.Box.window

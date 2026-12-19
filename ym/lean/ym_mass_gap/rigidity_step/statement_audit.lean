@@ -14,3 +14,7 @@ import ym_mass_gap.rigidity_step
 #check YMMassGap.RigidityStep.sparse
 #check YMMassGap.RigidityStep.continuum
 #check YMMassGap.RigidityStep.target
+#check YMMassGap.RigidityStep.wilsonData
+#check YMMassGap.RigidityStep.calibrated_boxes_unconditional
+#check YMMassGap.RigidityStep.wilson_all_volumes
+#check YMMassGap.RigidityStep.Cutoff.ofDefect

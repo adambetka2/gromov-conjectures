@@ -5,6 +5,7 @@ public import gromov.physics.einstein.augmented.diff_op3
 public import gromov.physics.einstein.augmented.recovery
 public import gromov.physics.einstein.augmented.nonlinear
 public import gromov.physics.einstein.augmented.vacuum_example
+public import gromov.physics.einstein.augmented.vacuum_identities
 
 /-!
 # Augmented Einstein Constraint Recovery Beyond Vanishing Curvature Gram Determinant

@@ -180,3 +180,30 @@ example {I : Type*} [TopologicalSpace I] [MeasurableSpace I]
       Periods.Selected Q.sector μ a (Q.sector.center y) h) :
     ∃ b : ℝ, AtMass Q b ∧ Real.log (125/98) / (A:ℝ) ≤ b :=
   from_thermal Q hd bounds link
+
+/-! The routes through finite boxes. The gauge group of the cutoffs is g.G. -/
+
+section Boxes
+attribute [local instance] ContinuumTarget.Gauge.group ContinuumTarget.Gauge.top
+  ContinuumTarget.Gauge.hausdorff ContinuumTarget.Gauge.compact ContinuumTarget.Gauge.connected
+  ContinuumTarget.Gauge.charts ContinuumTarget.Gauge.lie Torus.gauge_second Torus.gauge_group
+  borelGauge borelSpace
+
+-- The matching asks for two limits of correlation differences per state.
+example {C : ℕ → Torus.Cutoff (Torus.haar g.G)} {s τ : ℝ} (hs : 0 ≤ s) (hτ : 0 < τ)
+    (clock : Tendsto (fun i => (C i).a * (2*(C i).t)) atTop (𝓝 τ))
+    (probe : Q.H → ∀ i, (C i).Probe)
+    (first : ∀ x ∈ tests Q, Tendsto (fun i => (probe x i).read 0 - (probe x i).read 1) atTop
+      (𝓝 (Periods.loss Q.sector x (2*τ) s)))
+    (second : ∀ x ∈ tests Q, Tendsto (fun i => (probe x i).read 1 - (probe x i).read 2) atTop
+      (𝓝 (Periods.loss Q.sector x (2*τ) (s+2*τ)))) :
+    ∃ m : ℝ, AtMass Q m ∧ Real.log (125/98) / τ ≤ m :=
+  from_boxes Q ⟨hs,hτ,clock,probe,first,second⟩
+
+example {s h : ℝ} (hs : 0 ≤ s) (hh : 0 < h)
+    (data : ∀ y ∈ (Submodule.span ℂ (AxisContinuum.compactStates Q.fields) : Set Q.H),
+      Nonempty (Torus.Cubes (Torus.haar g.G)
+        (Periods.loss Q.sector y h s) (Periods.loss Q.sector y h (s+h)))) :
+    ∃ m : ℝ, AtMass Q m ∧ Real.log (125/98) / h ≤ m := from_cubes Q hs hh data
+
+end Boxes

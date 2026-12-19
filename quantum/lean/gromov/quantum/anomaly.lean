@@ -1,6 +1,7 @@
 module
 
 public import gromov.quantum.vacuum_jet
+public import gromov.quantum.anomaly.contraction
 public import Mathlib.Analysis.Calculus.Deriv.MeanValue
 
 /-!
@@ -77,6 +78,80 @@ theorem tenth (h : Bands U (8*b/3) E A C P Q) (h0 : 0 ≤ b) (hb : b ≤ 1/10)
     rw [hu']; nlinarith
   have hcert := two_band (t := 656/1000) (x := 774/1000) h
     (by norm_num) (by norm_num) (by linarith) (by linarith)
+  linarith
+
+/-- **Optimized two-band bound** saturating both constraints of `Bands` (`anomaly-bound.md` §3):
+with `r = 1 - U` and `x_* = (r + a + 3/2 - √((r + a - 3/2)² + 6 a U)) / 2`, proves `3 * x_* ≤ E`. -/
+theorem two_band_opt (h : Bands U a E A C P Q)
+    (hU0 : 0 < U) (hU1 : U ≤ 1) (ha0 : 0 < a) (haU : a ≤ U) :
+    let r := 1 - U
+    let x := (r + a + 3 / 2 - Real.sqrt ((r + a - 3 / 2) ^ 2 + 6 * a * U)) / 2
+    3 * x ≤ E := by
+  dsimp only
+  let r := 1 - U
+  let D := (r + a - 3 / 2) ^ 2 + 6 * a * U
+  let x := (r + a + 3 / 2 - Real.sqrt D) / 2
+  have hDpos : 0 < D := by dsimp only [D]; positivity
+  have hsqD : Real.sqrt D ^ 2 = D := Real.sq_sqrt hDpos.le
+  have hquad : (r + a - x) * (1 - 2 * x / 3) = a * U := by
+    dsimp only [x]
+    have : 12 * ((r + a - (r + a + 3 / 2 - Real.sqrt D) / 2) *
+        (1 - 2 * ((r + a + 3 / 2 - Real.sqrt D) / 2) / 3) - a * U) =
+        2 * (Real.sqrt D ^ 2 - D) := by dsimp only [D]; ring
+    linarith
+  have hx_lt : 2 * x / 3 < 1 := by
+    have hgt : r + a - 3 / 2 < Real.sqrt D := by
+      rcases le_or_gt (r + a - 3 / 2) 0 with hle | hpos
+      · exact hle.trans_lt (Real.sqrt_pos.mpr hDpos)
+      · rw [← sq_lt_sq₀ hpos.le (Real.sqrt_nonneg D), hsqD]
+        dsimp only [D]; nlinarith
+    dsimp only [x]; linarith
+  have hx_ge_r : r ≤ x := by
+    have hle : Real.sqrt D ≤ 3 / 2 + a - r := by
+      have hpos : 0 ≤ 3 / 2 + a - r := by dsimp only [r]; linarith
+      rw [← sq_le_sq₀ (Real.sqrt_nonneg D) hpos, hsqD]
+      dsimp only [D, r]; nlinarith
+    dsimp only [x]; linarith
+  have h12x : 0 < 1 - 2 * x / 3 := sub_pos.mpr hx_lt
+  let t := U / (1 - 2 * x / 3)
+  have ht0 : 0 < t := div_pos hU0 h12x
+  have ht1 : t ≤ 1 := by
+    dsimp only [t]
+    rw [div_le_one h12x]
+    have hle : a * U ≤ a * (1 - 2 * x / 3) := by
+      rw [← hquad]
+      exact mul_le_mul_of_nonneg_right (by linarith) h12x.le
+    exact le_of_mul_le_mul_left hle ha0
+  have hx1 : x ≤ 1 - U + (1 - t) * a := by
+    dsimp only [t]
+    have hmul : (r + a - x - a * (U / (1 - 2 * x / 3))) * (1 - 2 * x / 3) = 0 := by
+      have hne : 1 - 2 * x / 3 ≠ 0 := h12x.ne'
+      rw [sub_mul, mul_assoc a, div_mul_cancel₀ _ hne, hquad, sub_self]
+    have hzero : r + a - x - a * (U / (1 - 2 * x / 3)) = 0 :=
+      (mul_eq_zero.mp hmul).resolve_right h12x.ne'
+    dsimp only [r] at hzero
+    linarith
+  have hx2 : U ≤ t * (1 - 2 * x / 3) := by
+    dsimp only [t]
+    rw [div_mul_cancel₀ _ h12x.ne']
+  exact two_band h ht0 ht1 hx1 hx2
+
+/-- **Sharpened rational bound at `b ≤ 1/10`** (`anomaly-bound.md` §3, line 130):
+improves `Anomaly.tenth`'s `2322/1000 ≤ E` to `232493/100000 ≤ E`. -/
+theorem tenth_sharp (h : Bands U (8 * b / 3) E A C P Q) (h0 : 0 ≤ b) (hb : b ≤ 1 / 10)
+    (hu : U = 1 - Real.sqrt (1 - 16 * b / 3)) : 232493 / 100000 ≤ E := by
+  have hp : 0 ≤ 1 - 16 * b / 3 := by linarith
+  have hh := Real.sq_sqrt hp
+  have hl := Real.sqrt_nonneg (1 - 16 * b / 3)
+  have hsqrt_lo : 68313005 / 100000000 ≤ Real.sqrt (1 - 16 * b / 3) := by
+    rw [← sq_le_sq₀ (by norm_num) hl, hh]; linarith
+  have hU_hi : U ≤ 31686995 / 100000000 := by rw [hu]; linarith
+  have hU_nn : 0 ≤ U := by rw [hu]; nlinarith
+  have hdiff : U - 8 * b / 3 = U ^ 2 / 2 := by rw [hu]; linarith only [hh]
+  have hcert := two_band (t := 655575 / 1000000) (x := 7749767 / 10000000) h
+    (by norm_num) (by norm_num)
+    (by nlinarith [hdiff, hU_hi, hU_nn])
+    (by linarith [hU_hi])
   linarith
 
 /-- The fourth order term and the positive-coefficient tail from order six.

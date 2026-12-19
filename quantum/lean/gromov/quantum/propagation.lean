@@ -168,4 +168,55 @@ theorem Tilt.repair {x : H} {s : ℕ} {d : ℝ} (a : Tilt T S D x s)
   rw [sub_sub_cancel]
   linarith only [hf,hx,hc]
 
+/-! ### Sharp `stepBound`-based propagation and repair bounds -/
+
+theorem stepBound_pos (s : ℕ) : 0 < stepBound s := by
+  unfold stepBound
+  cases s with
+  | zero => norm_num
+  | succ m => positivity
+
+/-- **Sharp filtered difference bound**: replaces `8 / (s + 1)` with `8 * s^s / (s + 1)^(s + 1)`
+(dropping below `1` already at `s = 3`, where `8 * 27/256 = 27/32 < 1`, instead of `s = 7`). -/
+theorem Tilt.filtered_le_sharp {x : H} {s : ℕ} (a : Tilt T S D x s)
+    (B : Block T Ω) (E : Block D ω) (h : Function.Commute T S) :
+    ‖S (T^[s + 2] x) - T^[s + 2] x‖ ^ 2 ≤ (8 * stepBound s) * ‖x‖ ^ 2 := by
+  obtain ⟨M, ha⟩ := a
+  refine remove_cost (a := fun k => ‖(filtered T S s)^[k] x‖ ^ 2) (M := max M (‖x‖ ^ 2))
+    (mul_pos (by norm_num) (stepBound_pos s)) (fun _ => sq_nonneg _) (cs B h x s) ?_
+  filter_upwards [ha] with k hk
+  rw [← norm_identity B h x s k]
+  apply grid_sharp E B s k _ _ 0 0
+  · intro j
+    obtain ⟨u, v, hh, hy⟩ := hk j
+    exact ⟨u, v, le_max_of_le_left hh, hy⟩
+  · intro i
+    obtain ⟨u, v, hh, hy⟩ := vertical B S x s k i
+    exact ⟨u, v, le_max_of_le_right hh, hy⟩
+
+/-- **Sharp self-repair estimate** using `8 * s^s / (s + 1)^(s + 1)`. -/
+theorem Tilt.repair_sharp {x : H} {s : ℕ} {d : ℝ} (a : Tilt T S D x s)
+    (B : Block T Ω) (E : Block D ω) (h : Function.Commute T S)
+    (hx : d * ‖x‖ ^ 2 ≤ ‖S x - x‖ ^ 2) :
+    ‖x - (x - T^[s + 2] x)‖ ^ 2 ≤ (1 - (d - 8 * stepBound s) / 4) * ‖x‖ ^ 2 := by
+  have hc := pow_le_pow_left₀ (norm_nonneg _) (B.iter_contract (S x + x) (s + 2)) 2
+  have he : T^[s + 2] (S x + x) = S (T^[s + 2] x) + T^[s + 2] x := by
+    rw [← h.iterate_left _ x]
+    simp only [← pow_apply_eq_iterate, map_add]
+  rw [he, norm_add_sq_real, norm_add_sq_real, S.norm_map, S.norm_map] at hc
+  have hf := a.filtered_le_sharp B E h
+  rw [norm_sub_sq_real, S.norm_map] at hf hx
+  rw [sub_sub_cancel]
+  linarith only [hf, hx, hc]
+
+/-- At `s = 3` (only **5** time steps instead of 9!), `d = 2` already contracts by `91/128 < 3/4`. -/
+theorem Tilt.repair_s3 {x : H} (a : Tilt T S D x 3)
+    (B : Block T Ω) (E : Block D ω) (h : Function.Commute T S)
+    (hx : 2 * ‖x‖ ^ 2 ≤ ‖S x - x‖ ^ 2) :
+    ‖x - (x - T^[5] x)‖ ^ 2 ≤ (91 / 128 : ℝ) * ‖x‖ ^ 2 := by
+  have hr := a.repair_sharp B E h hx
+  have hval : (1 - (2 - 8 * stepBound 3) / 4 : ℝ) = 91 / 128 := by
+    unfold stepBound; norm_num
+  simpa only [hval] using hr
+
 end Gromov.Quantum.Cone

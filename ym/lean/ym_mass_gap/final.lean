@@ -4,6 +4,7 @@ public import ym_mass_gap.shared.target
 public import ym_mass_gap.vacuum
 public import ym_mass_gap.thermal
 public import ym_mass_gap.final.windows
+public import ym_mass_gap.final.boxes
 
 /-!
 # Four-dimensional quantum Yang–Mills existence and mass gap
@@ -22,6 +23,10 @@ and the signed response of the vacuum in that very same deformation.
   as the test in vacuum/prediction.lean is the open part of this approach.
 * thermal/ gives a separate sufficient route through Wilson partition
   functions and positive transfer. It does not derive the vacuum mechanism.
+* torus/ proves the finite identities behind the thermal route for every
+  compact gauge group, and reduces a gap on the lattice to one passed box, to
+  a volume term in the partition function, to a bounded response or to a path
+  without zeros. final/boxes.lean carries these to the continuum mass.
 * final/windows.lean joins the routes only for matched force measurements.
 
 All implications refer to the same fields, clock, vacuum and sector of Q.

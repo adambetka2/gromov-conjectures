@@ -1,6 +1,7 @@
 module
 
 public import ym_mass_gap.lattice.wilson4_d
+public import ym_mass_gap.lattice.slab.decay
 public import ym_mass_gap.quantum.ym2_d
 public import Mathlib.Analysis.SpecificLimits.Normed
 
@@ -285,6 +286,16 @@ theorem wilson4D_inverse {β : ℝ} (hβ : 0 < β ∧ β < 1/72) :
   obtain ⟨hg,hm⟩ := wilson4D_strong_coupling_mass_gap hβ
   have hd := (gap_iff_coercive (blockOS _) hm).mp hg
   rw [neg_neg, Real.exp_log (by linarith : 0 < 72*β)] at hd
+  exact hd.inverse (blockOS _) (by linarith) (by linarith)
+
+/-- **4× sharper strong-coupling reduced inverse** for 4D SU(2) Wilson lattice gauge theory,
+replacing `72*β` by `18*β` via the improved tilt bound `YMMassGap.Slab.wilson_gap`. -/
+theorem wilson4D_inverse_sharp {β : ℝ} (hβ : 0 < β ∧ β < 1/72) :
+    ∃ R, ReducedInverse (osTransfer (wilson4DInfiniteOS β hβ))
+      (osVac (wilson4DInfiniteOS β hβ)) R ∧ ‖R‖ ≤ (1 - 18*β)⁻¹ := by
+  obtain ⟨hg, hm⟩ := YMMassGap.Slab.wilson_gap hβ
+  have hd := (gap_iff_coercive (blockOS _) hm).mp hg
+  rw [neg_neg, Real.exp_log (by linarith : 0 < 18 * β)] at hd
   exact hd.inverse (blockOS _) (by linarith) (by linarith)
 
 section Time

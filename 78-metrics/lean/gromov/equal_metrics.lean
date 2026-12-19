@@ -5,6 +5,7 @@ public import gromov.equal_metrics.diff_invariant
 public import gromov.equal_metrics.obstruction
 public import gromov.equal_metrics.hprinciple
 public import gromov.equal_metrics.gromov78
+public import gromov.equal_metrics.gromov78_tuples
 
 @[expose] public section
 

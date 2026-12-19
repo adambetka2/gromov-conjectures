@@ -38,3 +38,21 @@ example {E : ℝ → ℝ} {u τ A : ℝ}
     HasDerivAt (fun v => Real.exp (2*τ*E v) - Real.exp (τ*E v))
       (τ*(2*Real.exp (2*τ*E u)-Real.exp (τ*E u))*(A-E u)) u :=
   threshold hw
+
+-- Exact SU(2) Clebsch-Gordan angular contraction: sharp universal bound (n+1)(m+1)/8 and 3/8*n*m.
+example (n m : ℕ) :
+    cgAverage n m ≤ ((n : ℝ) + 1) * ((m : ℝ) + 1) / 8 ∧
+    cgAverage n m ≤ 3 / 8 * (n : ℝ) * (m : ℝ) :=
+  ⟨cgAverage_le_sharp n m, cgAverage_le_three_eighths n m⟩
+
+example : cgAverage 1 1 = 3 / 8 := cgAverage_one_one
+
+-- Sharpened two-band energy bound at b ≤ 1/10 (232493/100000 vs 2322/1000).
+example {b E A C P Q : ℝ} (hb : 0 ≤ b) (hb' : b ≤ 1/10)
+    (h : Bands (1 - Real.sqrt (1 - 16*b/3)) (8*b/3) E A C P Q) :
+    232493 / 100000 ≤ E :=
+  tenth_sharp h hb hb' rfl
+
+-- Fourth-order majorant certificate at b = 1/16.
+example : majorantU (1 / 16) < 184 / 1000 ∧ majorantH (1 / 16) < 1 / 4 :=
+  majorantH_at_sixteenth

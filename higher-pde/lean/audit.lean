@@ -47,6 +47,11 @@ replayed from scratch through `leanexport` + `lake check --from-export ... --par
 #print axioms HigherOrderPDE.Waring.waring_cartan_symbol_gap
 #print axioms HigherOrderPDE.Waring.waring_cartan_match
 #print axioms HigherOrderPDE.Waring.waring_cartan_constant
+#print axioms HigherOrderPDE.Waring.pointwise_signed_perm_of_pairwiseNonProp
+#print axioms HigherOrderPDE.Waring.pointwise_grad_zero_of_pairwiseNonProp
+#print axioms HigherOrderPDE.Waring.waring_nonlinear_rigid_of_pairwiseNonProp
+#print axioms HigherOrderPDE.Waring.waring_infinitesimal_rigid_of_pairwiseNonProp
+#print axioms HigherOrderPDE.Waring.waring_rigid_beyond_generic
 
 -- Deliverable 3: Monge–Ampère / Von Kármán Systems
 #print axioms HigherOrderPDE.MongeAmpere.no_right_inverse_le_threshold
@@ -61,3 +66,13 @@ replayed from scratch through `leanexport` + `lake check --from-export ... --par
 #print axioms HigherOrderPDE.MongeAmpere.vk_machine_of_multiplier
 #print axioms HigherOrderPDE.MongeAmpere.monge_ampere_sufficiency_of_machine
 #print axioms HigherOrderPDE.MongeAmpere.monge_ampere_sharp_local_openness
+#print axioms HigherOrderPDE.MongeAmpere.independent_oneJet_vk
+#print axioms HigherOrderPDE.MongeAmpere.rank_alternative_slack
+#print axioms HigherOrderPDE.MongeAmpere.vk_avoids_small_sets
+#print axioms HigherOrderPDE.MongeAmpere.vk_regular_cover
+#print axioms HigherOrderPDE.MongeAmpere.monge_ampere_all_points_openness
+#print axioms HigherOrderPDE.MongeAmpere.neg_c2_2d_eq
+#print axioms HigherOrderPDE.MongeAmpere.c2_moments_zero_of_off
+#print axioms HigherOrderPDE.MongeAmpere.detHess_diff_moments_zero
+#print axioms HigherOrderPDE.MongeAmpere.strain_potential_2d
+#print axioms HigherOrderPDE.MongeAmpere.monge_ampere_2d_exact_iff

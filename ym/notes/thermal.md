@@ -1,6 +1,8 @@
 # The independent thermal approach
 
-[Wilson and transfer modules](../lean/ym_mass_gap/thermal/) · [Physical-scale estimate](../lean/ym_mass_gap/thermal_bridge/) · [Continuum implication](../lean/ym_mass_gap/final.lean#L84) · [Vacuum approach](vacuum.md)
+[Wilson and transfer modules](../lean/ym_mass_gap/thermal/) · [Physical-scale estimate](../lean/ym_mass_gap/thermal_bridge/) · [Continuum implication](../lean/ym_mass_gap/final.lean) · [Finite boxes](boxes.md) · [Vacuum approach](vacuum.md)
+
+The transfer properties used below are now [theorems for every compact gauge group](boxes.md). That note also says when a box passes the test, and what a path or a strip of couplings without singularities would give.
 
 A standard lattice spectroscopy calculation estimates the energy seen by an operator from its Euclidean correlation at large time. The operator’s overlap determines which states it sees. [Athenodorou and Teper, equation (3)](https://arxiv.org/pdf/2106.00364#page=7) give an example with several lattice spacings. Here we seek a rigorous bound that holds for a total family as the cutoff is removed.
 
@@ -28,6 +30,6 @@ The proposed log scale $\Phi$ has derivative $v$ and must respect $\Phi(b_{p,N})
 
 [Periods](../lean/ym_mass_gap/thermal/periods.lean) and [slabs](../lean/ym_mass_gap/thermal/slab.lean) compare two consecutive differences of correlations. The differences cancel a constant vacuum part. [Periodic moments](../lean/ym_mass_gap/periodic.lean), [one symmetric torus](../lean/ym_mass_gap/periodic_square.lean) and [phase selection](../lean/ym_mass_gap/periodic_phase.lean) address different parts of the matching. Physical identification with the continuum vacuum remains an input.
 
-[`from_thermal`](../lean/ym_mass_gap/final.lean#L84) combines calibration at duration $A$ with that identification to give $m\ge \log(125/98)/A$. This is conditional. The Wilson calculation is specific to $SU(2)$, and a successful trace test would leave the mechanism of vacuum cancellation to be explained. The [optional connection](../lean/ym_mass_gap/final/windows.lean) needs the magnetic-force measurements to converge to the same three readings.
+[`from_thermal`](../lean/ym_mass_gap/final.lean) combines calibration at duration $A$ with that identification to give $m\ge \log(125/98)/A$. This is conditional. The Wilson calculation is specific to $SU(2)$, and a successful trace test would leave the mechanism of vacuum cancellation to be explained. The [optional connection](../lean/ym_mass_gap/final/windows.lean) needs the magnetic-force measurements to converge to the same three readings.
 
 From the math directory run `./verify.sh ym-thermal`. The narrower tests are `ym-periodic`, `rigidity-step` and `ym-thermal-bridge`.
