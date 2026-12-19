@@ -19,6 +19,17 @@ example (V K M : ℝ) (hv : 0 < V) (hk : 0 < K) (hm : 0 ≤ M) :
   obtain ⟨h,hs,eq⟩ := step hv hk hm
   exact ⟨_, h, sub_pos.mp hs, eq⟩
 
+-- Exact global maximizer `4*V² / (√K + √(K + 4*M*V))²` + global upper optimality.
+example (V K M : ℝ) (hv : 0 < V) (hk : 0 < K) (hm : 0 ≤ M) :
+    (∃ t : ℝ, 0 < t ∧ t * M < 1 ∧
+      t * V - t^2 * K / (4 * (1 - t * M)) =
+        4 * V^2 / (Real.sqrt K + Real.sqrt (K + 4 * M * V))^2) ∧
+    (∀ t : ℝ, t * M < 1 →
+      t * V - t^2 * K / (4 * (1 - t * M)) ≤
+        4 * V^2 / (Real.sqrt K + Real.sqrt (K + 4 * M * V))^2) := by
+  obtain ⟨ht, hs, heq⟩ := step_exact hv hk hm
+  exact ⟨⟨_, ht, sub_pos.mp hs, heq⟩, fun t h => (step_optimal hv hk hm (sub_pos.mpr h)).2⟩
+
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
 
 example (T : H →ₗ[ℝ] H) (z p : H)

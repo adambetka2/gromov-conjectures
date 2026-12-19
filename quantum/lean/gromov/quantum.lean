@@ -16,6 +16,8 @@ public import gromov.quantum.vacuum_jet
 public import gromov.quantum.interactions
 public import gromov.quantum.vacuum_balance
 public import gromov.quantum.thermal_response
+public import gromov.quantum.thermal_sharp
+public import gromov.quantum.neutral_purity
 
 /-! Quantum rigidity and flexibility. The classical fibre construction, controlled
 expectation experiments, commutant motions and OS time blocks use different

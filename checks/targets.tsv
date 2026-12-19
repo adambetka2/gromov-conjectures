@@ -94,4 +94,5 @@ ym-final	ym_mass_gap.final	ym/lean/ym_mass_gap/final	here
 ym-periodic	ym_mass_gap.periodic_phase	ym/lean/ym_mass_gap/periodic	here
 ym-thermal	ym_mass_gap.thermal	ym/lean/ym_mass_gap/thermal	here
 ym-thermal-bridge	ym_mass_gap.thermal_bridge	ym/lean/ym_mass_gap/thermal_bridge	here
+ym-torus	ym_mass_gap.torus	ym/lean/ym_mass_gap/torus	here
 ym-vacuum	ym_mass_gap.vacuum	ym/lean/ym_mass_gap/vacuum	here

@@ -79,3 +79,32 @@ example {g2 L τ s : ℝ} (hg : 0 < g2) (hL : 0 < L)
       2 * s * ⟪x,y - T y⟫ ≤ (1-s^2) * ⟪x,x - T x⟫) ↔
       s^2 ≤ 1 - Real.exp (-((3/8 : ℝ)*g2*L)*τ) :=
   VacuumJet.cylinder hg hL ht hs hu
+
+-- 4× sharper strong-coupling Wilson reduced inverse and slope bound (`18*β` vs `72*β`).
+example {β : ℝ} (hβ : 0 < β ∧ β < 1/72) :
+    ∃ R, Transfer.ReducedInverse (osTransfer (wilson4DInfiniteOS β hβ))
+      (osVac (wilson4DInfiniteOS β hβ)) R ∧ ‖R‖ ≤ (1 - 18*β)⁻¹ :=
+  Transfer.wilson4D_inverse_sharp hβ
+
+example {β s : ℝ} (hβ : 0 < β ∧ β < 1/72) (hs : 0 < s) (hu : s < 1) (h : s^2 ≤ 1 - 18*β) :
+    VacuumJet.Slope (osTransfer (wilson4DInfiniteOS β hβ))
+      (osVac (wilson4DInfiniteOS β hβ)) s :=
+  VacuumJet.wilson_sharp hβ hs hu h
+
+-- Sharp 4-quaternion opposite-twist floor (D² > 2/3, 2.67× stronger than 1/4) and single-cylinder counterexample.
+example (H₀ H₁ H₂ H₃ : YMMassGap.SU2) :
+    2 / 3 < max (NeutralPurity.qAddNormSq (H₁ * H₂) (H₂ * H₁))
+      (max (NeutralPurity.qAddNormSq (H₀ * H₃) (H₃ * H₀))
+        (max (NeutralPurity.qSubNormSq (H₀ * H₁) (H₁ * H₀))
+             (NeutralPurity.qSubNormSq (H₀ * H₂) (H₂ * H₀)))) :=
+  NeutralPurity.opposite_twist_floor H₀ H₁ H₂ H₃
+
+example {x : ℝ} (hx0 : 0 < x) (hx1 : x < 1) :
+    (∀ B, 0 < NeutralPurity.cylTwist x B) ∧
+    (∀ m e, 0 < FluxPair.sector FluxPair.Binary.w (NeutralPurity.cylTwist x) m e) ∧
+    FluxPair.sector FluxPair.Binary.w (NeutralPurity.cylTwist x) (false, false, false) (false, false, false) = 1 ∧
+    (NeutralPurity.cylTwist x ((true, false, false), (false, false, false)) -
+     NeutralPurity.cylTwist x ((true, false, false), (true, false, false))) / 2 = x ^ 2 * (1 + x) ^ 2 ∧
+    NeutralPurity.diagTrace (NeutralPurity.cylTwist x) = (1 + x ^ 2) ^ 3 ∧
+    (x = Real.sqrt 2 - 1 → ∀ B, NeutralPurity.cylTwist x (FluxPair.Binary.swap B) = NeutralPurity.cylTwist x B) :=
+  NeutralPurity.single_cylinder_counterexample hx0 hx1

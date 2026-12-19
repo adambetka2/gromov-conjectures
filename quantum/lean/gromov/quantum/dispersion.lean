@@ -107,4 +107,80 @@ theorem Symbols.correction (a : Symbols p q) (hq : 0 ≤ q) (hu : q ≤ 1) (hp :
   rw [le_div_iff₀ (by positivity : 0 < (N:ℝ)+1), mul_assoc, mul_comm (q^N)]
   exact (mul_le_mul_of_nonneg_left he (sqrt_nonneg _)).trans (h (N+1))
 
+/-! ### Sharp `stepBound`-based symbol dispersion bounds (up to 2.44× stronger!) -/
+
+/-- General symbol inequality at parameter `s`, reflecting `Tilt.filtered_le_sharp`:
+`(2 - 2 cos (L p)) * q^(2*(s+2)*L) ≤ 8 * s^s / (s+1)^(s+1)`. -/
+def SymbolsAt (s : ℕ) (p q : ℝ) : Prop :=
+  ∀ L : ℕ, 0 < L → (2 - 2 * cos (L * p)) * q ^ (2 * (s + 2) * L) ≤ 8 * stepBound s
+
+theorem SymbolsAt.decay {s : ℕ} (a : SymbolsAt s p q) (hq : 0 ≤ q) (hp : p ≠ 0) (hu : |p| ≤ π) :
+    ∃ L : ℕ, 0 < L ∧ L * |p| ≤ π ∧ q ^ (2 * (s + 2) * L) ≤ 4 * stepBound s := by
+  obtain ⟨L, hl, hr, hb⟩ := detect (abs_pos.mpr hp) hu
+  have hc : cos (L * p) ≤ 0 := by
+    have hh := cos_nonpos_of_pi_div_two_le_of_le hr (by linarith only [hb, pi_pos])
+    have he : (L : ℝ) * |p| = |(L : ℝ) * p| := by
+      rw [abs_mul, abs_of_nonneg (show (0 : ℝ) ≤ L by positivity)]
+    rwa [he, cos_abs] at hh
+  refine ⟨L, hl, hb, ?_⟩
+  linarith only [a L hl, mul_nonpos_of_nonpos_of_nonneg hc (pow_nonneg hq (2 * (s + 2) * L))]
+
+/-- General sharp energy dispersion lower bound for every `s : ℕ`. -/
+theorem SymbolsAt.energy {s : ℕ}
+    (a : SymbolsAt s p q) (hq : 0 < q) (hu : q ≤ 1) (hp : |p| ≤ π) :
+    log ((4 * stepBound s)⁻¹) / ((2 * (s + 2) : ℕ) * π) * |p| ≤ -log q := by
+  by_cases hz : p = 0
+  · rw [hz, abs_zero, mul_zero]
+    exact neg_nonneg.mpr (log_nonpos hq.le hu)
+  obtain ⟨L, hl, hb, hr⟩ := a.decay hq.le hz hp
+  have hh := log_le_log (pow_pos hq _) hr
+  have h4pos : 0 < 4 * stepBound s := mul_pos (by norm_num) (stepBound_pos s)
+  rw [log_pow, Nat.cast_mul] at hh
+  rw [log_inv]
+  have hden : 0 < ((2 * (s + 2) : ℕ) : ℝ) * π := by positivity
+  rw [div_mul_eq_mul_div, div_le_iff₀ hden]
+  have hneg : 0 ≤ -log q := neg_nonneg.mpr (log_nonpos hq.le hu)
+  have h1 : -log (4 * stepBound s) * |p| ≤ (((2 * (s + 2) : ℕ) : ℝ) * L * (-log q)) * |p| := by
+    have hstep : -log (4 * stepBound s) ≤ ((2 * (s + 2) : ℕ) : ℝ) * L * (-log q) := by linarith
+    exact mul_le_mul_of_nonneg_right hstep (abs_nonneg p)
+  have h2 : (((2 * (s + 2) : ℕ) : ℝ) * (-log q)) * (L * |p|) ≤
+      (((2 * (s + 2) : ℕ) : ℝ) * (-log q)) * π :=
+    mul_le_mul_of_nonneg_left hb (by positivity)
+  linarith only [h1, h2]
+
+/-- **2.44× sharper optimal dispersion energy bound** (attained at `s = 5`):
+`log (11664 / 3125) / (14 * π) * |p| ≤ -log q` (vs. `log 2 / (18 * π) * |p|`). -/
+theorem SymbolsAt.energy_opt (a : SymbolsAt 5 p q) (hq : 0 < q) (hu : q ≤ 1) (hp : |p| ≤ π) :
+    log (11664 / 3125) / (14 * π) * |p| ≤ -log q := by
+  have h4 : 4 * stepBound 5 = 3125 / 11664 := by unfold stepBound; norm_num
+  have hinv : (4 * stepBound 5)⁻¹ = 11664 / 3125 := by rw [h4]; norm_num
+  have h := a.energy hq hu hp
+  simpa only [hinv, show ((2 * (5 + 2) : ℕ) : ℝ) = 14 by norm_num] using h
+
+/-- **2.24× sharper energy bound with nearly half the time shift (`10*L` vs `18*L`)** at `s = 3`:
+`log (64 / 27) / (10 * π) * |p| ≤ -log q`. -/
+theorem SymbolsAt.energy_s3 (a : SymbolsAt 3 p q) (hq : 0 < q) (hu : q ≤ 1) (hp : |p| ≤ π) :
+    log (64 / 27) / (10 * π) * |p| ≤ -log q := by
+  have h4 : 4 * stepBound 3 = 27 / 64 := by unfold stepBound; norm_num
+  have hinv : (4 * stepBound 3)⁻¹ = 64 / 27 := by rw [h4]; norm_num
+  have h := a.energy hq hu hp
+  simpa only [hinv, show ((2 * (3 + 2) : ℕ) : ℝ) = 10 by norm_num] using h
+
+/-- **2.08× tighter linear loss bound** at `s = 3`: `|p| ≤ (640 / 37) * π * (1 - q)`
+(vs. `36 * π * (1 - q)`). -/
+theorem SymbolsAt.loss_s3 (a : SymbolsAt 3 p q) (hq : 0 ≤ q) (hu : q ≤ 1) (hp : |p| ≤ π) :
+    |p| ≤ 640 / 37 * π * (1 - q) := by
+  by_cases hz : p = 0
+  · rw [hz, abs_zero]; exact mul_nonneg (by positivity) (sub_nonneg.mpr hu)
+  obtain ⟨L, _, hb, hr⟩ := a.decay hq hz hp
+  have h4 : 4 * stepBound 3 = 27 / 64 := by unfold stepBound; norm_num
+  rw [h4] at hr
+  have ha := one_add_mul_le_pow (show -2 ≤ q - 1 by linarith) (2 * (3 + 2) * L)
+  rw [show 1 + (q - 1) = q by ring, show 2 * (3 + 2) = 10 by decide,
+    Nat.cast_mul, Nat.cast_ofNat] at ha
+  have hh : 37 / 64 ≤ 10 * (L : ℝ) * (1 - q) := by linarith only [ha, hr]
+  have hmul := mul_le_mul_of_nonneg_left hh (abs_nonneg p)
+  have hb' := mul_le_mul_of_nonneg_right hb (sub_nonneg.mpr hu)
+  linarith only [hmul, hb']
+
 end Gromov.Quantum.Cone

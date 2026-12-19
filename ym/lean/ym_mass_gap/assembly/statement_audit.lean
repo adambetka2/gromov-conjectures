@@ -321,11 +321,11 @@ example {b C : ℝ} {Φ v : ℝ → ℝ} (hC : 0 ≤ C) (hb : 0 ≤ b)
     ¬ ∀ᶠ n : ℕ in atTop, ThermalBridge.Wilson.Control n b C v :=
   no_control_of_finite_crossing hC hb hd hm hcross
 
-example : Nonempty ContinuumTarget.Gauge := nonempty_gauge
+example : Nonempty ContinuumTarget.Gauge := ContinuumTarget.Assembly.nonempty_gauge
 
 example : ∀ I : Submodule ℝ (Vec 3),
     (∀ v w, w ∈ I → su2.bracket v w ∈ I) → I = ⊥ ∨ I = ⊤ :=
-  su2_simple
+  ContinuumTarget.Assembly.su2_simple
 
 example : ∀ I : Submodule ℝ (Vec 8),
     (∀ v w, w ∈ I → YMMassGap.su3.bracket v w ∈ I) → I = ⊥ ∨ I = ⊤ :=

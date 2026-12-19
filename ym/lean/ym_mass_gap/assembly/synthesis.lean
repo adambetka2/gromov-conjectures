@@ -111,6 +111,6 @@ theorem problem_of_vacuum_discharged_nonempty (tables : (g : Gauge) → Referenc
     (build : ∀ a : Gauge, ∃ V : Theory (tables a), ∃ F : Vacuum.Family V.sector,
       ∃ δ > 0, F.Survives δ) :
     Final.Problem tables :=
-  Final.problem_of_vacuum tables nonempty_gauge build
+  Final.problem_of_vacuum tables ContinuumTarget.Assembly.nonempty_gauge build
 
 end YMMassGap.Assembly

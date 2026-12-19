@@ -60,6 +60,8 @@ import gromov.local_decomp
 #print axioms Gromov.LocalDecomp.ConfOpen.conformal_sharp_nonempty
 #print axioms Gromov.LocalDecomp.ConfOpen.conformal_sharp_threshold
 #print axioms Gromov.LocalDecomp.ConfOpen.conformal_goodSet_of_two_mul_le
+#print axioms Gromov.LocalDecomp.ConfGoodSetSharp.not_goodSet_below_two_mul
+#print axioms Gromov.LocalDecomp.ConfGoodSetSharp.conformal_goodSet_iff
 
 -- ============================================================================
 -- Goal 3B: Gromov 75 Weighted Pullback Metric Decompositions
@@ -73,3 +75,5 @@ import gromov.local_decomp
 #print axioms Gromov.LocalDecomp.Decomp75.decomp75_conformal_open_goodSet
 #print axioms Gromov.LocalDecomp.Decomp75.local_decomp75_rank_one
 #print axioms Gromov.LocalDecomp.Decomp75.decomp75_rank_one
+#print axioms Gromov.LocalDecomp.Decomp75.local_decomp75_rank_one_sharp
+#print axioms Gromov.LocalDecomp.Decomp75.decomp75_rank_one_sharp

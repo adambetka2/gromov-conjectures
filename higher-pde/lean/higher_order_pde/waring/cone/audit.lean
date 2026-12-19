@@ -131,3 +131,9 @@ import higher_order_pde.waring.cone
 #print axioms HigherOrderPDE.Waring.Cone.Extra.weight_smooth
 #print axioms HigherOrderPDE.Waring.Cone.Extra.cancel
 #print axioms HigherOrderPDE.Waring.Cone.Extra.decompose
+
+-- bounded.lean
+#print axioms HigherOrderPDE.Waring.Cone.boundedWidth_lt_size
+#print axioms HigherOrderPDE.Waring.Cone.boundedWidth_one
+#print axioms HigherOrderPDE.Waring.Cone.Extra.boundedSectionAt
+#print axioms HigherOrderPDE.Waring.Cone.bounded_odd

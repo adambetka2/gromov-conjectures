@@ -90,6 +90,92 @@ theorem step (hv : 0 < V) (hk : 0 < K) (hm : 0 ≤ M) :
   field_simp
   ring
 
+/-- **Exact maximizer of the tilt saving** `t ↦ t*V - t²*K / (4*(1 - t*M))` over `t ∈ (0, 1/M)`:
+valid for all `V > 0, K > 0, M ≥ 0` (including `M = 0`), achieving the exact global maximum
+`4*V² / (√K + √(K + 4*M*V))²` (up to **2× larger** than `step`'s `V² / (K + 2*M*V)`). -/
+theorem step_exact (hv : 0 < V) (hk : 0 < K) (hm : 0 ≤ M) :
+    let S := Real.sqrt K
+    let R := Real.sqrt (K + 4 * M * V)
+    let t := 4 * V / (R * (S + R))
+    0 < t ∧ 0 < 1 - t * M ∧
+    t * V - t ^ 2 * K / (4 * (1 - t * M)) = 4 * V ^ 2 / (S + R) ^ 2 := by
+  dsimp only
+  let S := Real.sqrt K
+  let R := Real.sqrt (K + 4 * M * V)
+  let t := 4 * V / (R * (S + R))
+  have hS : 0 < S := Real.sqrt_pos.mpr hk
+  have hR : 0 < R := Real.sqrt_pos.mpr (by positivity)
+  have hS2 : S ^ 2 = K := Real.sq_sqrt hk.le
+  have hR2 : R ^ 2 = K + 4 * M * V := Real.sq_sqrt (by positivity)
+  have h4MV : 4 * M * V = R ^ 2 - S ^ 2 := by linarith
+  have ht_pos : 0 < t := by unfold t; positivity
+  have h1mt : 1 - t * M = S / R := by
+    unfold t
+    have hSR : S + R ≠ 0 := (add_pos hS hR).ne'
+    have hRne : R ≠ 0 := hR.ne'
+    field_simp [hSR, hRne]
+    nlinarith [h4MV]
+  refine ⟨ht_pos, h1mt.symm ▸ div_pos hS hR, ?_⟩
+  change t * V - t ^ 2 * K / (4 * (1 - t * M)) = 4 * V ^ 2 / (S + R) ^ 2
+  rw [h1mt]
+  unfold t
+  have hSR : S + R ≠ 0 := (add_pos hS hR).ne'
+  have hRne : R ≠ 0 := hR.ne'
+  have hSne : S ≠ 0 := hS.ne'
+  field_simp [hSR, hRne, hSne]
+  nlinarith [hS2]
+
+/-- **Exact square-deficit optimality of `step_exact`**: for EVERY `t` with `0 < 1 - t * M`,
+the saving is at most `4*V² / (√K + √(K + 4*M*V))²`, with exact quadratic gap! -/
+theorem step_optimal (hv : 0 < V) (hk : 0 < K) (hm : 0 ≤ M) {t : ℝ} (hs : 0 < 1 - t * M) :
+    let S := Real.sqrt K
+    let R := Real.sqrt (K + 4 * M * V)
+    4 * V ^ 2 / (S + R) ^ 2 - (t * V - t ^ 2 * K / (4 * (1 - t * M))) =
+      (4 * V - t * R * (S + R)) ^ 2 / (4 * (1 - t * M) * (S + R) ^ 2) ∧
+    t * V - t ^ 2 * K / (4 * (1 - t * M)) ≤ 4 * V ^ 2 / (S + R) ^ 2 := by
+  dsimp only
+  let S := Real.sqrt K
+  let R := Real.sqrt (K + 4 * M * V)
+  have hS : 0 < S := Real.sqrt_pos.mpr hk
+  have hR : 0 < R := Real.sqrt_pos.mpr (by positivity)
+  have hS2 : S ^ 2 = K := Real.sq_sqrt hk.le
+  have hR2 : R ^ 2 = K + 4 * M * V := Real.sq_sqrt (by positivity)
+  have hSR : S + R ≠ 0 := (add_pos hS hR).ne'
+  have hid : 4 * V ^ 2 / (S + R) ^ 2 - (t * V - t ^ 2 * K / (4 * (1 - t * M))) =
+      (4 * V - t * R * (S + R)) ^ 2 / (4 * (1 - t * M) * (S + R) ^ 2) := by
+    have hhs : 1 - t * M ≠ 0 := hs.ne'
+    have h4MV : 4 * M * V = R ^ 2 - S ^ 2 := by linarith
+    field_simp [hSR, hhs]
+    calc
+      _ = 16 * V ^ 2 - 4 * t * V * (4 * M * V) -
+          4 * t * V * (S + R) ^ 2 + t ^ 2 * (4 * M * V + K) * (S + R) ^ 2 := by ring
+      _ = 16 * V ^ 2 - 4 * t * V * (R ^ 2 - S ^ 2) -
+          4 * t * V * (S + R) ^ 2 + t ^ 2 * R ^ 2 * (S + R) ^ 2 := by rw [h4MV, ← hS2]; ring
+      _ = _ := by ring
+  refine ⟨hid, ?_⟩
+  have hnn : 0 ≤ (4 * V - t * R * (S + R)) ^ 2 / (4 * (1 - t * M) * (S + R) ^ 2) := by
+    positivity
+  linarith
+
+/-- Whenever `M > 0`, `step_exact` strictly improves upon `step`'s `V² / (K + 2*M*V)`. -/
+theorem step_exact_strict_gt (hv : 0 < V) (hk : 0 < K) (hm : 0 < M) :
+    V ^ 2 / (K + 2 * M * V) < 4 * V ^ 2 / (Real.sqrt K + Real.sqrt (K + 4 * M * V)) ^ 2 := by
+  let S := Real.sqrt K
+  let R := Real.sqrt (K + 4 * M * V)
+  have hS : 0 < S := Real.sqrt_pos.mpr hk
+  have hR : 0 < R := Real.sqrt_pos.mpr (by positivity)
+  have hS2 : S ^ 2 = K := Real.sq_sqrt hk.le
+  have hR2 : R ^ 2 = K + 4 * M * V := Real.sq_sqrt (by positivity)
+  have hlt : S < R := by
+    apply Real.sqrt_lt_sqrt hk.le
+    nlinarith
+  have hden : (S + R) ^ 2 < 4 * (K + 2 * M * V) := by
+    nlinarith [sq_pos_of_pos (sub_pos.mpr hlt), hS2, hR2]
+  have hpos1 : 0 < K + 2 * M * V := by positivity
+  have hpos2 : 0 < (S + R) ^ 2 := by positivity
+  rw [div_lt_div_iff₀ hpos1 hpos2]
+  nlinarith [sq_pos_of_pos hv]
+
 /-- J is the part of the local energy discrepancy left after subtracting
 its conditional mean. Include the constant one among the readings F.
 The admissible class must contain the small tilts at their gradient cost. -/

@@ -3,6 +3,8 @@ module
 public import ym_mass_gap.axis.periodic
 public import ym_mass_gap.axis.spectrum
 public import ym_mass_gap.axis.ultraviolet
+public import ym_mass_gap.axis.walls
+public import ym_mass_gap.axis.row
 
 /-!
 A conditional one-axis test for a supplied continuous OS system.

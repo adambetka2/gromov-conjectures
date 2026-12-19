@@ -63,3 +63,23 @@ example : YangMills4D R ↔ ∃ T : Theory R, (∃ d, T.sector.OpenGap d) ∧
 
 example (tables : (k : Gauge) → Reference k) : AllGroups tables ↔
     Nonempty Gauge ∧ ∀ k : Gauge, ∃ T : Theory (tables k), T.Massive := Iff.rfl
+
+example : Nonempty Gauge := nonempty_gauge
+
+example : Nonempty Cutoff := nonempty_cutoff
+
+example : ∃ f h : Test, HasCompactSupport f ∧ HasCompactSupport h ∧ Spacelike f h ∧
+    Stress.leading g f h ≠ 0 := exists_spacelike_leading_ne_zero g
+
+example (F : Fields g S) (T : Stress F)
+    (hasym : ∀ f h : Test, HasCompactSupport f → HasCompactSupport h → Spacelike f h →
+      Tendsto (fun r : ℝ => (r : ℂ) ^ 8 * (Real.log r⁻¹ : ℂ) ^ 2 *
+        T.connected (shrink 0 r f) (shrink 0 r h)) (𝓝[>] 0) (𝓝 (Stress.leading g f h))) :
+    ∃ f h, T.connected f h ≠ 0 := T.nonzero_trace_of_asymptotic hasym
+
+example (F : Fields g S) (x : H) (k : Index) (hk : k ≠ 0) (c : ℝ) :
+    S.law x {p : X | 0 < p 0 ∧ p k = c} = 0 := F.no_momentum_atom x k hk c
+
+example (F : Fields g S) {x : H} (hx : inner ℂ S.Ω x = 0) (k : Index) (hk : k ≠ 0)
+    {ℓ : ℝ} (hℓ : ℓ ≠ 0) (hinv : S.U (ℓ • eVec k) x = x) : x = 0 :=
+  F.no_translation_invariant_excited hx k hk hℓ hinv

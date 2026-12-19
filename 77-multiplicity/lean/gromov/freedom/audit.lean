@@ -62,3 +62,26 @@ example : Gromov.Targets.Microflexibility := Gromov.Bendings.microflexibility
 #print axioms Gromov.Freedom.unified_reorder
 #print axioms Gromov.Freedom.unified_background
 #print axioms Gromov.Freedom.geometric_tests
+
+#print axioms Gromov.Freedom.Critical.kernelRigid_one_one
+#print axioms Gromov.Freedom.Critical.global_one_one
+#print axioms Gromov.Freedom.Critical.unique_one_one
+#print axioms Gromov.Freedom.Critical.anchored_one_one
+#print axioms Gromov.Freedom.Critical.vanishes_one_one
+#print axioms Gromov.Freedom.Critical.critical_one_one_typically
+#print axioms Gromov.Freedom.Critical.not_infinitesimal_one_one_real
+#print axioms Gromov.Freedom.Critical.not_exists_immersion_compact_one
+#print axioms Gromov.Freedom.Critical.not_locallyOpen_one_one_real
+#print axioms Gromov.Freedom.Critical.compact_open_one_one_real
+#print axioms Gromov.Freedom.Critical.darboux_convex_bending_zero
+#print axioms Gromov.Freedom.Critical.paraboloid_immersion
+#print axioms Gromov.Freedom.Critical.paraboloid_window_no_compact_bending
+#print axioms Gromov.Freedom.Critical.not_typically_abundant_two_three
+#print axioms Gromov.Freedom.Critical.not_typically_extends_two_three
+#print axioms Gromov.Freedom.Critical.not_generic_paths_germs_two_three
+#print axioms Gromov.Freedom.Critical.paraboloid_vanishes
+#print axioms Gromov.Freedom.Critical.paraboloid_not_kernelRigid
+#print axioms Gromov.Freedom.Critical.vanishes_not_implies_kernelRigid_two_three
+#print axioms Gromov.Freedom.Critical.saddle_immersion
+#print axioms Gromov.Freedom.Critical.saddle_compact_bending_zero
+#print axioms Gromov.Freedom.Critical.saddle_phase_separation

@@ -20,3 +20,17 @@ import ym_mass_gap.thermal
 #print axioms YMMassGap.ThermalBridge.Wilson.calibrated
 #print axioms YMMassGap.Periods.selected_gap
 #print axioms YMMassGap.Periods.Square.linked
+#print axioms YMMassGap.Periods.loss_nonneg
+#print axioms YMMassGap.Periods.loss_zero_imp_later_zero
+#print axioms YMMassGap.Periods.mass_le_of_probe
+#print axioms YMMassGap.Periods.variational_mass
+#print axioms YMMassGap.Periods.variational_mass_sSup
+#print axioms YMMassGap.Periods.fixed_relative_tolerance
+#print axioms YMMassGap.Periods.fixed_relative_tolerance_standard
+#print axioms YMMassGap.Periods.span_dense_fixed_three_times_false
+#print axioms YMMassGap.Periods.uniform_absolute_error_insufficient
+#print axioms YMMassGap.Thermal.CrossingSlope.theta_pos_of_finite_mass_bound
+#print axioms YMMassGap.Thermal.CrossingSlope.mass_lower_bound_from_Theta
+#print axioms YMMassGap.Thermal.CrossingSlope.theta_zero_of_unbounded_slope_excess
+#print axioms YMMassGap.Thermal.CrossingSlope.crossing_slope_obstruction
+#print axioms YMMassGap.Thermal.CrossingSlope.crossing_slope_limsup_le

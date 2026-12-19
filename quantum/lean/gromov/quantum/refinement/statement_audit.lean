@@ -28,6 +28,12 @@ example {α : Type*} (p : Six α → ℝ) (h : Polarized p) (a b c d e f : α) :
        p (d,d,d,d,d,d) + p (e,e,e,e,e,e) + p (f,f,f,f,f,f)) / 6 :=
   pressure h a b c d e f
 
+-- Exact spanning-tree iff characterization of Polarization.pressure (3 edges suffice iff connected).
+open Polarization in
+example (E : Edge4 → Prop) :
+    (∀ (α : Type) (p : Six α → ℝ), PolarizedOn E p → ∀ x, p x ≤ mean p x) ↔ Connected4 E :=
+  polarization_iff_connected E
+
 example {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
     {T : H →L[ℝ] H} {Ω f : H} (B : Transfer.Block T Ω)
     {b : ℕ} {M C : ℝ} (hb : 0 < b) (hc : 0 ≤ C) (hm : M-1 ≤ C*b)

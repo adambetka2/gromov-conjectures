@@ -821,3 +821,17 @@ import gromov.curved
 #print axioms Gromov.Curved.Conormal.Syzygy.sign
 #print axioms Gromov.Curved.Conormal.Syzygy.input
 #print axioms Gromov.Curved.Conormal.Syzygy.nonzero
+#print axioms Gromov.Curved.Conormal.Background.FiniteAlgebra.empty
+#print axioms Gromov.Curved.Conormal.Background.FiniteAlgebra.union
+#print axioms Gromov.Curved.Conormal.Background.FiniteAlgebra.biUnion
+#print axioms Gromov.Curved.Conormal.Background.FiniteAlgebra.of_finite
+#print axioms Gromov.Curved.Conormal.Background.covered_compact_of_local_finiteAlgebra
+#print axioms Gromov.Curved.Conormal.Background.compact_manifold_of_local_finiteAlgebra
+#print axioms Gromov.Curved.Conormal.Background.compact_manifold_of_local_finiteMetric
+#print axioms Gromov.Curved.Conormal.Region.local_program
+#print axioms Gromov.Curved.Conormal.Region.openTensor_pseudoMetric
+#print axioms Gromov.Curved.Conormal.Region.works_submanifold_inverts
+#print axioms Gromov.Curved.Conormal.Region.local_submanifold_inverts
+#print axioms Gromov.Curved.Conormal.Region.local_metric_extension
+#print axioms Gromov.Curved.Conormal.Region.manifold_chart_open_inverts
+#print axioms Gromov.Curved.Conormal.Region.manifold_regular_region_dense

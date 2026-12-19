@@ -164,4 +164,46 @@ example {P : Set Q.H} (total : Dense (Submodule.span ℂ P : Set Q.H))
     (test : ∀ y hy h, ∀ r : ℝ, r < δ → ∃ᶠ u : ℝ in atTop, ∃ᶠ n in atTop,
       ((read y hy h).probe n).Pass u r) :
     ∃ m : ℝ, Final.AtMass Q m ∧ δ ≤ m := Final.from_magnetic Q total read hd test
+
+example (p : Prediction s t) (ht : s.cut < t) {h : ℝ} (hh : 0 < h) :
+    (1 - 2 * (s.D (t + h) / s.D t) ^ 2 * (s.D (t + 2 * h) / s.D t) /
+      ((s.D (t + h) / s.D t) ^ 2 + (s.D (t + 2 * h) / s.D t) ^ 2)) / h ≤ p.rate h :=
+  p.incoherent_lower ht hh
+
+example (ht : s.cut < t) {h : ℝ} (hh : 0 < h) :
+    (Prediction.extremal s t ht).rate h =
+      (1 - 2 * (s.D (t + h) / s.D t) ^ 2 * (s.D (t + 2 * h) / s.D t) /
+        ((s.D (t + h) / s.D t) ^ 2 + (s.D (t + 2 * h) / s.D t) ^ 2)) / h :=
+  Prediction.extremal_rate s ht hh
+
+example (F : Family Q.sector) (p : F.Predictions)
+    {u : ℕ → ℝ} (pos : ∀ᶠ n in atTop, 0 < u n)
+    (grow : Tendsto F.κ atTop atTop)
+    (small : Tendsto u atTop (𝓝 0))
+    (linear : ∃ B : ℝ, ∃ᶠ n in atTop, F.κ n * u n ≤ B) :
+    (∃! m : ℝ, Final.AtMass Q m) ↔ ∃ r > 0, F.PredictionTest p u r :=
+  (Final.unique_mass Q).symm.trans (Final.incoherent_massive_iff Q F p pos grow small linear)
+
+example :
+    ∃ (H : Type) (_ : NormedAddCommGroup H) (_ : InnerProductSpace ℂ H) (_ : CompleteSpace H)
+      (S : Sector H) (F : Family S) (p : F.Predictions) (u : ℕ → ℝ),
+      S.OpenGap 1 ∧
+      (∀ᶠ n in atTop, 0 < u n ∧ 1 ≤ F.κ n / 2) ∧
+      Tendsto F.κ atTop atTop ∧
+      Tendsto u atTop (𝓝 0) ∧
+      (∀ ε : ℝ, 0 < ε → ∃ᶠ n in atTop, F.κ n * u n ^ 2 < ε) ∧
+      ∀ r : ℝ, 0 < r → ¬ F.PredictionTest p u r :=
+  incoherent_subcritical_false
+
+example [DecidableEq ι] (S : ι → Finset ι) (hd : ∀ i, 0 < C.localStiff i (S i)) :
+    C.localFloor S f ≤ C.avg (C.H f * C.H f) := C.local_certified S f hd
+
+example :
+    let C := coupledGaussianCore 1 4 zero_lt_one (by norm_num)
+    let f : MvPolynomial (Fin 2) ℝ := MvPolynomial.X 0
+    (∀ i, 0 < C.stiffness i) ∧
+    C.avg (grad C.X f f) = 1 ∧
+    C.avg (C.H f * C.H f) = 2 ∧
+    C.floor f = -254 / 257 ∧
+    C.floor f < 0 := coupledGaussian_floor_neg
 end

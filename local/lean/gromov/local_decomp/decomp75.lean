@@ -1101,5 +1101,669 @@ theorem decomp75_rank_one {n : ℕ} (hn : 1 ≤ n)
 
 end RankOne
 
+-- ============================================================================
+-- Section 5: Sharp Rank-1 Gromov 75 Decompositions (`s_n` local, `(n+1) s_n` global)
+-- ============================================================================
+
+section SharpRankOne
+
+/-- Upper-triangular index pairs `(i, j)` with `i ≤ j`; cardinality equals `slots n = n(n+1)/2`. -/
+abbrev UpperPair (n : ℕ) := { p : Fin n × Fin n // p.1 ≤ p.2 }
+
+lemma card_upperPair (n : ℕ) : Fintype.card (UpperPair n) = slots n := by
+  let sLe : Finset (Fin n × Fin n) := Finset.univ.filter fun p => p.1 ≤ p.2
+  let sGe : Finset (Fin n × Fin n) := Finset.univ.filter fun p => p.2 ≤ p.1
+  have hcard : Fintype.card (UpperPair n) = sLe.card := Fintype.card_subtype _
+  have hswap : sLe.card = sGe.card := by
+    refine Finset.card_bij (fun p _ => p.swap) ?_ ?_ ?_
+    · intro p hp
+      simp only [sLe, sGe, Finset.mem_filter, Finset.mem_univ, true_and, Prod.swap] at hp ⊢
+      exact hp
+    · intro p₁ _ p₂ _ h
+      exact Prod.swap_injective h
+    · intro p hp
+      refine ⟨p.swap, ?_, Prod.swap_swap p⟩
+      simp only [sLe, sGe, Finset.mem_filter, Finset.mem_univ, true_and, Prod.swap] at hp ⊢
+      exact hp
+  have hunion : sLe ∪ sGe = Finset.univ := by
+    ext p
+    simp only [sLe, sGe, Finset.mem_union, Finset.mem_filter, Finset.mem_univ, true_and, iff_true]
+    exact le_total p.1 p.2
+  have hinter : sLe ∩ sGe = Finset.univ.filter (fun p : Fin n × Fin n => p.1 = p.2) := by
+    ext p
+    simp only [sLe, sGe, Finset.mem_inter, Finset.mem_filter, Finset.mem_univ, true_and]
+    exact le_antisymm_iff.symm
+  have hdiag : (Finset.univ.filter (fun p : Fin n × Fin n => p.1 = p.2)).card = n := by
+    have hbij : (Finset.univ.filter (fun p : Fin n × Fin n => p.1 = p.2)).card =
+        (Finset.univ : Finset (Fin n)).card := by
+      refine Finset.card_bij (fun p _ => p.1) (fun _ _ => Finset.mem_univ _) ?_ ?_
+      · intro p₁ hp₁ p₂ hp₂ h
+        simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hp₁ hp₂
+        exact Prod.ext h (hp₁.symm.trans (h.trans hp₂))
+      · intro i _
+        exact ⟨(i, i), by simp, rfl⟩
+    rw [hbij, Finset.card_univ, Fintype.card_fin]
+  have hsum := Finset.card_union_add_card_inter sLe sGe
+  rw [hunion, hinter, hdiag, Finset.card_univ, Fintype.card_prod, Fintype.card_fin, ← hswap] at hsum
+  rw [hcard]
+  unfold slots
+  have hmul : n * (n + 1) = n * n + n := by ring
+  omega
+
+/-- The `s_n`-element rank-1 spanning vectors: `e_i` on the diagonal and `e_i + e_j` for `i < j`. -/
+def sharpRankOneVec {n : ℕ} (p : UpperPair n) : R n :=
+  if p.val.1 = p.val.2 then basisVector p.val.1
+  else basisVector p.val.1 + basisVector p.val.2
+
+/-- Exact coordinates of a symmetric matrix `M` in the `s_n`-element basis `{v_p ⊗ v_p}`. -/
+def sharpRankOneCoeff {n : ℕ} (M : Mat n) (p : UpperPair n) : ℝ :=
+  if p.val.1 = p.val.2 then M p.val.1 p.val.1 - ∑ j ∈ Finset.univ.erase p.val.1, M p.val.1 j
+  else M p.val.1 p.val.2
+
+/-- Exact `s_n`-term rank-1 basis identity: for every symmetric matrix `M : Mat n`,
+`∑_{i ≤ j} sharpRankOneCoeff M (i, j) * (v_{i,j} ⊗ v_{i,j}) = M`. -/
+lemma sum_sharpRankOne_eq {n : ℕ} {M : Mat n} (hM : ∀ a b, M a b = M b a) (a b : Fin n) :
+    ∑ p : UpperPair n, sharpRankOneCoeff M p * (sharpRankOneVec p a * sharpRankOneVec p b) = M a b := by
+  by_cases hab : a = b
+  · subst hab
+    let diagA : UpperPair n := ⟨(a, a), le_rfl⟩
+    rw [← Finset.add_sum_erase _ _ (Finset.mem_univ diagA)]
+    have hdiag_val : sharpRankOneCoeff M diagA * (sharpRankOneVec diagA a * sharpRankOneVec diagA a) =
+        M a a - ∑ j ∈ Finset.univ.erase a, M a j := by
+      simp [diagA, sharpRankOneCoeff, sharpRankOneVec, basisVector]
+    rw [hdiag_val]
+    -- The remaining nonzero terms in `univ.erase diagA` correspond bijectively to `j ∈ univ.erase a`.
+    let pairOf (j : Fin n) : UpperPair n :=
+      if h : a ≤ j then ⟨(a, j), h⟩ else ⟨(j, a), le_of_not_ge h⟩
+    have hrest :
+        ∑ p ∈ Finset.univ.erase diagA,
+          sharpRankOneCoeff M p * (sharpRankOneVec p a * sharpRankOneVec p a) =
+        ∑ j ∈ Finset.univ.erase a, M a j := by
+      rw [← Finset.sum_filter_add_sum_filter_not (Finset.univ.erase diagA)
+        (fun p : UpperPair n => p.val.1 = a ∨ p.val.2 = a)]
+      have hzero :
+          ∑ p ∈ (Finset.univ.erase diagA).filter (fun p : UpperPair n => ¬(p.val.1 = a ∨ p.val.2 = a)),
+            sharpRankOneCoeff M p * (sharpRankOneVec p a * sharpRankOneVec p a) = 0 := by
+        refine Finset.sum_eq_zero fun p hp => ?_
+        have hnot := (Finset.mem_filter.mp hp).2
+        push Not at hnot
+        have hvec0 : sharpRankOneVec p a = 0 := by
+          unfold sharpRankOneVec
+          split_ifs <;> simp [basisVector, Ne.symm hnot.1, Ne.symm hnot.2]
+        rw [hvec0, zero_mul, mul_zero]
+      rw [hzero, add_zero]
+      refine Finset.sum_bij (fun p _ => if p.val.1 = a then p.val.2 else p.val.1) ?_ ?_ ?_ ?_
+      · intro p hp
+        have ⟨hpe, hor⟩ := Finset.mem_filter.mp hp
+        have hpne : p ≠ diagA := Finset.ne_of_mem_erase hpe
+        refine Finset.mem_erase.mpr ⟨?_, Finset.mem_univ _⟩
+        split_ifs with h1
+        · intro h2; apply hpne; exact Subtype.ext (Prod.ext h1 h2)
+        · intro h2; exact h1 h2
+      · intro p₁ hp₁ p₂ hp₂ heq
+        have ⟨hp₁e, hor₁⟩ := Finset.mem_filter.mp hp₁
+        have ⟨hp₂e, hor₂⟩ := Finset.mem_filter.mp hp₂
+        have hne₁ : p₁.val.1 ≠ p₁.val.2 := by
+          intro h; apply Finset.ne_of_mem_erase hp₁e
+          rcases hor₁ with h1 | h2
+          · exact Subtype.ext (Prod.ext h1 (h.symm.trans h1))
+          · exact Subtype.ext (Prod.ext (h.trans h2) h2)
+        have hne₂ : p₂.val.1 ≠ p₂.val.2 := by
+          intro h; apply Finset.ne_of_mem_erase hp₂e
+          rcases hor₂ with h1 | h2
+          · exact Subtype.ext (Prod.ext h1 (h.symm.trans h1))
+          · exact Subtype.ext (Prod.ext (h.trans h2) h2)
+        have hlt₁ : p₁.val.1 < p₁.val.2 := lt_of_le_of_ne p₁.property hne₁
+        have hlt₂ : p₂.val.1 < p₂.val.2 := lt_of_le_of_ne p₂.property hne₂
+        by_cases h1 : p₁.val.1 = a <;> by_cases h2 : p₂.val.1 = a
+        · simp only [h1, h2, ↓reduceIte] at heq
+          exact Subtype.ext (Prod.ext (h1.trans h2.symm) heq)
+        · simp only [h1, h2, ↓reduceIte] at heq
+          exfalso
+          have h2b : p₂.val.2 = a := hor₂.resolve_left h2
+          rw [h1] at hlt₁; rw [h2b] at hlt₂; rw [← heq] at hlt₂
+          exact lt_asymm hlt₁ hlt₂
+        · simp only [h1, h2, ↓reduceIte] at heq
+          exfalso
+          have h1b : p₁.val.2 = a := hor₁.resolve_left h1
+          rw [h1b] at hlt₁; rw [h2] at hlt₂; rw [heq] at hlt₁
+          exact lt_asymm hlt₁ hlt₂
+        · simp only [h1, h2, ↓reduceIte] at heq
+          have h1b : p₁.val.2 = a := hor₁.resolve_left h1
+          have h2b : p₂.val.2 = a := hor₂.resolve_left h2
+          exact Subtype.ext (Prod.ext heq (h1b.trans h2b.symm))
+      · intro j hj
+        have hja : j ≠ a := Finset.ne_of_mem_erase hj
+        refine ⟨pairOf j, ?_, ?_⟩
+        · rw [Finset.mem_filter, Finset.mem_erase]
+          dsimp only [pairOf]
+          split_ifs with haj
+          · refine ⟨⟨?_, Finset.mem_univ _⟩, Or.inl rfl⟩
+            intro heq; exact hja (congrArg (fun p : UpperPair n => p.val.2) heq)
+          · refine ⟨⟨?_, Finset.mem_univ _⟩, Or.inr rfl⟩
+            intro heq; exact hja (congrArg (fun p : UpperPair n => p.val.1) heq)
+        · dsimp only [pairOf]
+          by_cases haj : a ≤ j
+          · simp [haj]
+          · simp [haj, hja]
+      · intro p hp
+        have ⟨hpe, hor⟩ := Finset.mem_filter.mp hp
+        have hne : p.val.1 ≠ p.val.2 := by
+          intro h; apply Finset.ne_of_mem_erase hpe
+          rcases hor with h1 | h2
+          · exact Subtype.ext (Prod.ext h1 (h.symm.trans h1))
+          · exact Subtype.ext (Prod.ext (h.trans h2) h2)
+        have hvec : sharpRankOneVec p a = 1 := by
+          unfold sharpRankOneVec
+          rw [ite_eq_right hne]
+          rcases hor with h1 | h2
+          · have h2ne : p.val.2 ≠ a := fun h => hne (h1.trans h.symm)
+            simp [basisVector, h1, Ne.symm h2ne]
+          · have h1ne : p.val.1 ≠ a := fun h => hne (h.trans h2.symm)
+            simp [basisVector, h2, Ne.symm h1ne]
+        rw [hvec, mul_one, mul_one]
+        unfold sharpRankOneCoeff
+        rw [ite_eq_right hne]
+        split_ifs with h1
+        · rw [h1]
+        · have h2 : p.val.2 = a := hor.resolve_left h1
+          rw [h2, hM]
+    rw [hrest]; ring
+  · -- Off-diagonal `a ≠ b`: only `p₀ = (min a b, max a b)` survives!
+    let p₀ : UpperPair n := ⟨(min a b, max a b), min_le_max⟩
+    have hp₀_ne : p₀.val.1 ≠ p₀.val.2 := by
+      dsimp only [p₀]
+      rcases lt_or_gt_of_ne hab with hlt | hgt
+      · rw [min_eq_left hlt.le, max_eq_right hlt.le]; exact hab
+      · rw [min_eq_right hgt.le, max_eq_left hgt.le]; exact Ne.symm hab
+    rw [Finset.sum_eq_single p₀]
+    · have hvec_a : sharpRankOneVec p₀ a = 1 := by
+        unfold sharpRankOneVec
+        rw [ite_eq_right hp₀_ne]
+        dsimp only [p₀]
+        rcases lt_or_gt_of_ne hab with hlt | hgt
+        · rw [min_eq_left hlt.le, max_eq_right hlt.le]
+          simp [basisVector, hab]
+        · rw [min_eq_right hgt.le, max_eq_left hgt.le]
+          simp [basisVector, hab]
+      have hvec_b : sharpRankOneVec p₀ b = 1 := by
+        unfold sharpRankOneVec
+        rw [ite_eq_right hp₀_ne]
+        dsimp only [p₀]
+        rcases lt_or_gt_of_ne hab with hlt | hgt
+        · rw [min_eq_left hlt.le, max_eq_right hlt.le]
+          simp [basisVector, Ne.symm hab]
+        · rw [min_eq_right hgt.le, max_eq_left hgt.le]
+          simp [basisVector, Ne.symm hab]
+      rw [hvec_a, hvec_b, mul_one, mul_one]
+      unfold sharpRankOneCoeff
+      rw [ite_eq_right hp₀_ne]
+      dsimp only [p₀]
+      rcases lt_or_gt_of_ne hab with hlt | hgt
+      · rw [min_eq_left hlt.le, max_eq_right hlt.le]
+      · rw [min_eq_right hgt.le, max_eq_left hgt.le, hM]
+    · intro p _ hpne
+      have h0 : sharpRankOneVec p a * sharpRankOneVec p b = 0 := by
+        unfold sharpRankOneVec
+        by_cases h12 : p.val.1 = p.val.2
+        · rw [ite_eq_left h12]
+          by_cases ha : a = p.val.1
+          · have hb : b ≠ p.val.1 := fun h => hab (ha.trans h.symm)
+            simp [basisVector, Pi.single_apply, hb]
+          · simp [basisVector, Pi.single_apply, ha]
+        · rw [ite_eq_right h12]
+          by_cases ha : a = p.val.1 ∨ a = p.val.2
+          · by_cases hb : b = p.val.1 ∨ b = p.val.2
+            · exfalso; apply hpne
+              have hltp : p.val.1 < p.val.2 := lt_of_le_of_ne p.property h12
+              rcases ha with rfl | rfl <;> rcases hb with h | h
+              · exact absurd h.symm hab
+              · subst h; exact Subtype.ext (Prod.ext (min_eq_left hltp.le).symm (max_eq_right hltp.le).symm)
+              · subst h; exact Subtype.ext (Prod.ext (min_eq_right hltp.le).symm (max_eq_left hltp.le).symm)
+              · exact absurd h.symm hab
+            · push Not at hb
+              have hvb : (basisVector p.val.1 + basisVector p.val.2) b = 0 := by
+                simp [basisVector, hb.1, hb.2]
+              rw [hvb, mul_zero]
+          · push Not at ha
+            have hva : (basisVector p.val.1 + basisVector p.val.2) a = 0 := by
+              simp [basisVector, ha.1, ha.2]
+            rw [hva, zero_mul]
+      rw [h0, mul_zero]
+    · intro hmem; exact (hmem (Finset.mem_univ _)).elim
+
+/-- Explicit rational congruence `B = I + (1 / (4n)) J` with inverse `B⁻¹ = I - (1 / (5n)) J`,
+mapping `I_n` to `Bᵀ B = I_n + (9 / (16n)) J_n` whose EVERY `sharpRankOneCoeff` is `≥ 9 / (16n)`. -/
+def sharpCong {n : ℕ} (hn : 0 < n) : R n ≃L[ℝ] R n :=
+  let hn_pos : (0 : ℝ) < n := Nat.cast_pos.mpr hn
+  let fwd : R n →ₗ[ℝ] R n :=
+    { toFun := fun v i => v i + (1 / (4 * (n : ℝ))) * ∑ k : Fin n, v k
+      map_add' := fun u v => by
+        funext i; simp only [Pi.add_apply, Finset.sum_add_distrib]; ring
+      map_smul' := fun c v => by
+        funext i; simp only [Pi.smul_apply, smul_eq_mul, RingHom.id_apply, ← Finset.mul_sum]; ring }
+  let inv : R n →ₗ[ℝ] R n :=
+    { toFun := fun v i => v i - (1 / (5 * (n : ℝ))) * ∑ k : Fin n, v k
+      map_add' := fun u v => by
+        funext i; simp only [Pi.add_apply, Finset.sum_add_distrib]; ring
+      map_smul' := fun c v => by
+        funext i; simp only [Pi.smul_apply, smul_eq_mul, RingHom.id_apply, ← Finset.mul_sum]; ring }
+  LinearEquiv.toContinuousLinearEquiv
+    { toLinearMap := fwd
+      invFun := inv
+      left_inv := fun v => by
+        funext i
+        change (v i + (1 / (4 * (n : ℝ))) * ∑ k : Fin n, v k) -
+          (1 / (5 * (n : ℝ))) * ∑ j : Fin n, (v j + (1 / (4 * (n : ℝ))) * ∑ k : Fin n, v k) = v i
+        rw [Finset.sum_add_distrib, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+        field_simp [hn_pos.ne']
+        ring
+      right_inv := fun v => by
+        funext i
+        change (v i - (1 / (5 * (n : ℝ))) * ∑ k : Fin n, v k) +
+          (1 / (4 * (n : ℝ))) * ∑ j : Fin n, (v j - (1 / (5 * (n : ℝ))) * ∑ k : Fin n, v k) = v i
+        rw [Finset.sum_sub_distrib, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+        field_simp [hn_pos.ne']
+        ring }
+
+lemma sharpCong_gram {n : ℕ} (hn : 0 < n) (i j : Fin n) :
+    ∑ k : Fin n, sharpCong hn (basisVector i) k * sharpCong hn (basisVector j) k =
+      (if i = j then (1 : ℝ) else 0) + 9 / (16 * (n : ℝ)) := by
+  have hn_pos : (0 : ℝ) < n := Nat.cast_pos.mpr hn
+  have heval (a k : Fin n) :
+      sharpCong hn (basisVector a) k = (if k = a then (1 : ℝ) else 0) + 1 / (4 * (n : ℝ)) := by
+    change basisVector a k + (1 / (4 * (n : ℝ))) * ∑ l : Fin n, basisVector a l = _
+    have hsum : ∑ l : Fin n, basisVector a l = 1 := by
+      rw [Finset.sum_eq_single a]
+      · simp [basisVector]
+      · intro l _ hla; simp [basisVector, hla]
+      · intro ha; exact (ha (Finset.mem_univ _)).elim
+    rw [hsum, mul_one]
+    simp [basisVector, Pi.single_apply]
+  simp_rw [heval]
+  have hexp : ∀ k : Fin n,
+      ((if k = i then (1 : ℝ) else 0) + 1 / (4 * (n : ℝ))) *
+        ((if k = j then (1 : ℝ) else 0) + 1 / (4 * (n : ℝ))) =
+      ((if k = i then (1 : ℝ) else 0) * (if k = j then (1 : ℝ) else 0)) +
+      (1 / (4 * (n : ℝ))) * (if k = i then (1 : ℝ) else 0) +
+      (1 / (4 * (n : ℝ))) * (if k = j then (1 : ℝ) else 0) +
+      (1 / (4 * (n : ℝ))) ^ 2 := fun k => by ring
+  simp_rw [hexp, Finset.sum_add_distrib, ← Finset.mul_sum, Finset.sum_const, Finset.card_univ,
+    Fintype.card_fin, nsmul_eq_mul]
+  have h1 : ∑ k : Fin n, (if k = i then (1 : ℝ) else 0) * (if k = j then (1 : ℝ) else 0) =
+      if i = j then 1 else 0 := by
+    rw [Finset.sum_eq_single i]
+    · simp
+    · intro k _ hki; simp [hki]
+    · intro hi; exact (hi (Finset.mem_univ _)).elim
+  have h2 (a : Fin n) : ∑ k : Fin n, (if k = a then (1 : ℝ) else 0) = 1 := by simp
+  rw [h1, h2 i, h2 j]
+  field_simp [hn_pos.ne']
+  ring
+
+lemma sharpRankOneCoeff_target_ge {n : ℕ} (hn : 0 < n) (p : UpperPair n) :
+    9 / (16 * (n : ℝ)) ≤
+      sharpRankOneCoeff (fun i j => (if i = j then (1 : ℝ) else 0) + 9 / (16 * (n : ℝ))) p := by
+  have hn_pos : (0 : ℝ) < n := Nat.cast_pos.mpr hn
+  unfold sharpRankOneCoeff
+  split_ifs with h
+  · have hsum : ∑ j ∈ Finset.univ.erase p.val.1,
+        ((if p.val.1 = j then (1 : ℝ) else 0) + 9 / (16 * (n : ℝ))) =
+        ((n : ℝ) - 1) * (9 / (16 * (n : ℝ))) := by
+      have hcongr : ∀ j ∈ Finset.univ.erase p.val.1,
+          ((if p.val.1 = j then (1 : ℝ) else 0) + 9 / (16 * (n : ℝ))) = 9 / (16 * (n : ℝ)) := by
+        intro j hj; simp [Ne.symm (Finset.ne_of_mem_erase hj)]
+      rw [Finset.sum_congr rfl hcongr, Finset.sum_const,
+        Finset.card_erase_of_mem (Finset.mem_univ _), Finset.card_univ, Fintype.card_fin,
+        nsmul_eq_mul, Nat.cast_sub (by omega : 1 ≤ n), Nat.cast_one]
+    rw [hsum]
+    simp only [↓reduceIte]
+    have hdiff : (1 + 9 / (16 * (n : ℝ)) - ((n : ℝ) - 1) * (9 / (16 * (n : ℝ)))) - 9 / (16 * (n : ℝ)) =
+        (7 * (n : ℝ) + 9) / (16 * (n : ℝ)) := by
+      field_simp [hn_pos.ne']; ring
+    have hnn : 0 ≤ (7 * (n : ℝ) + 9) / (16 * (n : ℝ)) := by positivity
+    linarith
+  · simp [h]
+
+/-- **Sharp local rank-1 Gromov 75 decomposition** (`s_n = n(n+1)/2` terms, cutting `n²` nearly
+in half and attaining the exact linear-map basis minimum): for ALL `n ≥ 1` and EVERY smooth
+Riemannian metric germ `g` near `0 ∈ ℝⁿ`, `g` decomposes locally into `slots n` rank-1 weighted
+pullbacks `g = ∑_{ν=0}^{s_n-1} ψ_ν² (f_ν)*δ` with `f_ν : ℝⁿ → ℝ¹`. -/
+theorem local_decomp75_rank_one_sharp {n : ℕ} (hn : 1 ≤ n) {g : R n → Mat n} (hg : RiemannianAt g 0) :
+    LocalWeightedPullbackDecomp g (slots n) (fun _ => 1) := by
+  have hn0 : 0 < n := by omega
+  have hn_pos : (0 : ℝ) < n := Nat.cast_pos.mpr hn0
+  obtain ⟨⟨U, hU_open, h0U, hg_sm⟩, hg_sym⟩ := hg.1
+  have hsym0 : ∀ i j, g 0 i j = g 0 j i := hg_sym.self_of_nhds
+  obtain ⟨A₀, hA₀⟩ := exists_congruence_flat hsym0 hg.2
+  -- Compose `A = A₀ ∘ sharpCong hn0` so `Aᵀ g(0) A = I_n + (9 / (16n)) J_n`.
+  let A : R n ≃L[ℝ] R n := (sharpCong hn0).trans A₀
+  let M : R n → Mat n := fun x i j =>
+    ∑ a : Fin n, ∑ b : Fin n, A (basisVector i) a * A (basisVector j) b * g x a b
+  have hM_sm : ContDiffOn ℝ ∞ M U := by
+    refine contDiffOn_pi.mpr fun i => contDiffOn_pi.mpr fun j => ?_
+    refine ContDiffOn.sum fun a _ => ContDiffOn.sum fun b _ => ?_
+    exact contDiffOn_const.mul ((contDiffOn_pi.mp ((contDiffOn_pi.mp hg_sm) a)) b)
+  have hM0 : M 0 = fun i j => (if i = j then (1 : ℝ) else 0) + 9 / (16 * (n : ℝ)) := by
+    funext i j
+    have hA_expand (v : R n) (a : Fin n) :
+        A v a = ∑ k : Fin n, sharpCong hn0 v k * A₀ (basisVector k) a := by
+      have hdecomp : sharpCong hn0 v = ∑ k : Fin n, sharpCong hn0 v k • basisVector k := by
+        funext l
+        simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, basisVector, Pi.single_apply,
+          mul_ite, mul_one, mul_zero, Finset.sum_ite_eq, Finset.mem_univ, ↓reduceIte]
+      change A₀ (sharpCong hn0 v) a = _
+      conv_lhs => rw [hdecomp]
+      rw [map_sum, Finset.sum_apply]
+      refine Finset.sum_congr rfl fun k _ => ?_
+      rw [map_smul, Pi.smul_apply, smul_eq_mul]
+    dsimp only [M]
+    simp_rw [hA_expand]
+    calc
+      ∑ a : Fin n, ∑ b : Fin n,
+          (∑ k : Fin n, sharpCong hn0 (basisVector i) k * A₀ (basisVector k) a) *
+          (∑ l : Fin n, sharpCong hn0 (basisVector j) l * A₀ (basisVector l) b) * g 0 a b
+        = ∑ k : Fin n, ∑ l : Fin n,
+            sharpCong hn0 (basisVector i) k * sharpCong hn0 (basisVector j) l *
+            (∑ a : Fin n, ∑ b : Fin n, A₀ (basisVector k) a * A₀ (basisVector l) b * g 0 a b) := by
+          calc
+            _ = ∑ a, ∑ b, ∑ k, ∑ l,
+                  (sharpCong hn0 (basisVector i) k * sharpCong hn0 (basisVector j) l) *
+                  (A₀ (basisVector k) a * A₀ (basisVector l) b * g 0 a b) := by
+                refine Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun b _ => ?_
+                rw [Finset.sum_mul, Finset.sum_mul]
+                refine Finset.sum_congr rfl fun k _ => ?_
+                rw [Finset.mul_sum, Finset.sum_mul]
+                exact Finset.sum_congr rfl fun l _ => by ring
+            _ = ∑ a, ∑ k, ∑ b, ∑ l, _ := Finset.sum_congr rfl fun _ _ => Finset.sum_comm
+            _ = ∑ k, ∑ a, ∑ b, ∑ l, _ := Finset.sum_comm
+            _ = ∑ k, ∑ a, ∑ l, ∑ b, _ := Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ => Finset.sum_comm
+            _ = ∑ k, ∑ l, ∑ a, ∑ b, _ := Finset.sum_congr rfl fun _ _ => Finset.sum_comm
+            _ = _ := by
+                refine Finset.sum_congr rfl fun k _ => Finset.sum_congr rfl fun l _ => ?_
+                rw [Finset.mul_sum]
+                refine Finset.sum_congr rfl fun a _ => ?_
+                rw [Finset.mul_sum]
+      _ = ∑ k : Fin n, ∑ l : Fin n,
+            sharpCong hn0 (basisVector i) k * sharpCong hn0 (basisVector j) l *
+            Torus.flatMetric n k l := by
+          refine Finset.sum_congr rfl fun k _ => Finset.sum_congr rfl fun l _ => ?_
+          rw [hA₀ k l]
+      _ = ∑ k : Fin n, sharpCong hn0 (basisVector i) k * sharpCong hn0 (basisVector j) k := by
+          refine Finset.sum_congr rfl fun k _ => ?_
+          rw [Finset.sum_eq_single k]
+          · simp [Torus.flatMetric]
+          · intro l _ hlk; simp [Torus.flatMetric, Ne.symm hlk]
+          · intro hk; exact (hk (Finset.mem_univ _)).elim
+      _ = (if i = j then (1 : ℝ) else 0) + 9 / (16 * (n : ℝ)) := sharpCong_gram hn0 i j
+  have hM_cont : ContinuousAt M 0 := (hM_sm.contDiffAt (hU_open.mem_nhds h0U)).continuousAt
+  let c0 : ℝ := 9 / (32 * (n : ℝ))
+  have hc0_pos : 0 < c0 := by positivity
+  have hcoeff_ev : ∀ p : UpperPair n, ∀ᶠ x in 𝓝 (0 : R n), c0 < sharpRankOneCoeff (M x) p := by
+    intro p
+    have hcont_c : ContinuousAt (fun x => sharpRankOneCoeff (M x) p) 0 := by
+      have hM_cd : ContDiffAt ℝ ∞ M 0 := hM_sm.contDiffAt (hU_open.mem_nhds h0U)
+      have hM_entry (a b : Fin n) : ContDiffAt ℝ ∞ (fun x => M x a b) 0 :=
+        ((contDiff_apply ℝ (fun _ : Fin n => ℝ) b).comp
+          (contDiff_apply ℝ (fun _ : Fin n => Fin n → ℝ) a)).contDiffAt.comp 0 hM_cd
+      have hcd_c : ContDiffAt ℝ ∞ (fun x => sharpRankOneCoeff (M x) p) 0 := by
+        unfold sharpRankOneCoeff
+        split_ifs
+        · exact (hM_entry p.val.1 p.val.1).sub (ContDiffAt.sum fun j _ => hM_entry p.val.1 j)
+        · exact hM_entry p.val.1 p.val.2
+      exact hcd_c.continuousAt
+    have hlt0 : c0 < sharpRankOneCoeff (M 0) p := by
+      rw [hM0]
+      have hstrict : c0 < 9 / (16 * (n : ℝ)) := by
+        dsimp only [c0]
+        have : (9 : ℝ) / (32 * (n : ℝ)) = (1 / 2) * (9 / (16 * (n : ℝ))) := by ring
+        rw [this]
+        have hpos : (0 : ℝ) < 9 / (16 * (n : ℝ)) := by positivity
+        linarith
+      exact hstrict.trans_le (sharpRankOneCoeff_target_ge hn0 p)
+    exact hcont_c.eventually (Ioi_mem_nhds hlt0)
+  have hall_ev : ∀ᶠ x in 𝓝 (0 : R n),
+      x ∈ U ∧ (∀ a b, g x a b = g x b a) ∧ ∀ p : UpperPair n, c0 < sharpRankOneCoeff (M x) p := by
+    have hfin : ∀ᶠ x in 𝓝 (0 : R n), ∀ p : UpperPair n, c0 < sharpRankOneCoeff (M x) p :=
+      Filter.eventually_all.mpr hcoeff_ev
+    exact ((hU_open.eventually_mem h0U).and hg_sym).and hfin |>.mono fun x hx =>
+      ⟨hx.1.1, hx.1.2, hx.2⟩
+  obtain ⟨R₀, hR₀_pos, hR₀_sub⟩ := Metric.eventually_nhds_iff_ball.mp hall_ev
+  let r : ℝ := R₀ / 3
+  have hr_pos : 0 < r := by positivity
+  let χ : ContDiffBump (0 : R n) := ⟨r, 2 * r, hr_pos, by linarith⟩
+  let W : UpperPair n → R n → ℝ := fun p x => χ x * sharpRankOneCoeff (M x) p + (1 - χ x) * c0
+  have hW_pos : ∀ p x, 0 < W p x := by
+    intro p x
+    by_cases hx : x ∈ ball (0 : R n) (2 * r)
+    · have hxR : x ∈ ball (0 : R n) R₀ := Metric.ball_subset_ball (by dsimp only [r]; linarith) hx
+      have hgt : c0 < sharpRankOneCoeff (M x) p := (hR₀_sub x hxR).2.2 p
+      have hχ0 : 0 ≤ χ x := χ.nonneg' x
+      have hχ1 : χ x ≤ 1 := χ.le_one
+      dsimp only [W]; nlinarith
+    · have hχ0 : χ x = 0 := χ.zero_of_le_dist (by simpa [Metric.mem_ball] using hx)
+      simp [W, hχ0, hc0_pos]
+  have hW_sm : ∀ p, ContDiff ℝ ∞ (W p) := by
+    intro p
+    rw [contDiff_iff_contDiffAt]
+    intro x
+    by_cases hx : x ∈ ball (0 : R n) R₀
+    · have hMx : ContDiffAt ℝ ∞ M x :=
+        hM_sm.contDiffAt (Filter.mem_of_superset (isOpen_ball.mem_nhds hx) fun y hy => (hR₀_sub y hy).1)
+      have hcoeff_sm : ContDiffAt ℝ ∞ (fun y => sharpRankOneCoeff (M y) p) x := by
+        unfold sharpRankOneCoeff
+        split_ifs
+        · exact ((contDiffAt_pi.mp ((contDiffAt_pi.mp hMx) p.val.1)) p.val.1).sub
+            (ContDiffAt.sum fun j _ => (contDiffAt_pi.mp ((contDiffAt_pi.mp hMx) p.val.1)) j)
+        · exact (contDiffAt_pi.mp ((contDiffAt_pi.mp hMx) p.val.1)) p.val.2
+      exact (χ.contDiff.contDiffAt.mul hcoeff_sm).add
+        ((contDiffAt_const.sub χ.contDiff.contDiffAt).mul contDiffAt_const)
+    · have hdist : 2 * r < dist x (0 : R n) := by
+        have hle : R₀ ≤ dist x (0 : R n) := by simpa [Metric.mem_ball] using hx
+        dsimp only [r]; linarith
+      have heq : W p =ᶠ[𝓝 x] fun _ => c0 := by
+        filter_upwards [(continuous_id.dist continuous_const).continuousAt.eventually
+          (Ioi_mem_nhds hdist)] with y hy
+        have hχ0 : χ y = 0 := χ.zero_of_le_dist (le_of_lt hy)
+        simp [W, hχ0]
+      exact contDiffAt_const.congr_of_eventuallyEq heq
+  let ψPair : UpperPair n → R n → ℝ := fun p x => Real.sqrt (W p x)
+  have hψPair_sm : ∀ p, ContDiff ℝ ∞ (ψPair p) := fun p =>
+    contDiff_iff_contDiffAt.mpr fun x => (hW_sm p).contDiffAt.sqrt (hW_pos p x).ne'
+  let linMap : UpperPair n → (R n →L[ℝ] R 1) := fun p =>
+    LinearMap.toContinuousLinearMap
+      { toFun := fun v _ => ∑ k : Fin n, sharpRankOneVec p k * A.symm v k
+        map_add' := fun v w => by funext _; simp [map_add, mul_add, Finset.sum_add_distrib]
+        map_smul' := fun c v => by funext _; simp [map_smul, Finset.mul_sum, mul_left_comm] }
+  let fPair : UpperPair n → R n → R 1 := fun p x => linMap p x
+  have hfPair_sm : ∀ p, ContDiff ℝ ∞ (fPair p) := fun p => (linMap p).contDiff
+  have hphi_pair : ∀ p x a b,
+      phi (fPair p) x a b =
+        (∑ k : Fin n, sharpRankOneVec p k * A.symm (basisVector a) k) *
+        (∑ l : Fin n, sharpRankOneVec p l * A.symm (basisVector b) l) := by
+    intro p x a b
+    rw [phi, pair_eq, Fin.sum_univ_one]
+    have hfd : fderiv ℝ (fPair p) x = linMap p := (linMap p).fderiv
+    rw [hfd]; rfl
+  let e : UpperPair n ≃ Fin (slots n) := Fintype.equivFinOfCardEq (card_upperPair n)
+  refine ⟨r, hr_pos, fun ν => ψPair (e.symm ν), fun ν => fPair (e.symm ν),
+    fun ν => hψPair_sm _, fun ν => hfPair_sm _, fun x hx => ?_⟩
+  have hxR : x ∈ ball (0 : R n) R₀ := Metric.ball_subset_ball (by dsimp only [r]; linarith) hx
+  have hχ1 : χ x = 1 := χ.one_of_mem_closedBall (Metric.ball_subset_closedBall hx)
+  have hMsym : ∀ k l, M x k l = M x l k := fun k l => by
+    dsimp only [M]
+    rw [Finset.sum_comm]
+    refine Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun b _ => ?_
+    rw [(hR₀_sub x hxR).2.1 b a]; ring
+  have hAA : ∀ (a c : Fin n),
+      ∑ k : Fin n, A.symm (basisVector a) k * A (basisVector k) c = if c = a then 1 else 0 := by
+    intro a c
+    have h1 := congrFun (A.apply_symm_apply (basisVector a)) c
+    have hlin : A (A.symm (basisVector a)) c =
+        ∑ k : Fin n, A.symm (basisVector a) k * A (basisVector k) c := by
+      have hdecomp : A.symm (basisVector a) = ∑ k : Fin n, A.symm (basisVector a) k • basisVector k := by
+        funext l
+        simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, basisVector, Pi.single_apply,
+          mul_ite, mul_one, mul_zero, Finset.sum_ite_eq, Finset.mem_univ, ↓reduceIte]
+      conv_lhs => rw [hdecomp]
+      rw [map_sum, Finset.sum_apply]
+      refine Finset.sum_congr rfl fun k _ => ?_
+      rw [map_smul, Pi.smul_apply, smul_eq_mul]
+    rw [← hlin, h1]
+    simp [basisVector, Pi.single_apply]
+  funext a b
+  rw [Finset.sum_apply, Finset.sum_apply]
+  have hreidx :
+      ∑ ν : Fin (slots n), ((ψPair (e.symm ν) x) ^ 2 • phi (fPair (e.symm ν)) x) a b =
+      ∑ p : UpperPair n, sharpRankOneCoeff (M x) p * phi (fPair p) x a b := by
+    refine Fintype.sum_equiv e.symm _ _ fun ν => ?_
+    simp only [Pi.smul_apply, smul_eq_mul, ψPair]
+    rw [Real.sq_sqrt (hW_pos _ x).le]
+    simp only [W, hχ1, one_mul, sub_self, zero_mul, add_zero]
+  rw [hreidx]
+  simp_rw [hphi_pair]
+  have hswap :
+      ∑ p : UpperPair n, sharpRankOneCoeff (M x) p *
+          ((∑ k : Fin n, sharpRankOneVec p k * A.symm (basisVector a) k) *
+           (∑ l : Fin n, sharpRankOneVec p l * A.symm (basisVector b) l)) =
+      ∑ k : Fin n, ∑ l : Fin n,
+          (∑ p : UpperPair n, sharpRankOneCoeff (M x) p * (sharpRankOneVec p k * sharpRankOneVec p l)) *
+            (A.symm (basisVector a) k * A.symm (basisVector b) l) := by
+    calc
+      _ = ∑ p, ∑ k, ∑ l,
+            sharpRankOneCoeff (M x) p * (sharpRankOneVec p k * sharpRankOneVec p l) *
+              (A.symm (basisVector a) k * A.symm (basisVector b) l) := by
+          refine Finset.sum_congr rfl fun p _ => ?_
+          rw [Finset.sum_mul, Finset.mul_sum]
+          refine Finset.sum_congr rfl fun k _ => ?_
+          rw [Finset.mul_sum, Finset.mul_sum]
+          exact Finset.sum_congr rfl fun l _ => by ring
+      _ = ∑ k, ∑ p, ∑ l, _ := Finset.sum_comm
+      _ = ∑ k, ∑ l, ∑ p, _ := Finset.sum_congr rfl fun _ _ => Finset.sum_comm
+      _ = _ := by
+          refine Finset.sum_congr rfl fun k _ => Finset.sum_congr rfl fun l _ => ?_
+          rw [Finset.sum_mul]
+  rw [hswap]
+  simp_rw [sum_sharpRankOne_eq hMsym]
+  symm
+  calc
+    ∑ k : Fin n, ∑ l : Fin n, M x k l * (A.symm (basisVector a) k * A.symm (basisVector b) l)
+      = ∑ c : Fin n, ∑ d : Fin n,
+          (∑ k : Fin n, A.symm (basisVector a) k * A (basisVector k) c) *
+          (∑ l : Fin n, A.symm (basisVector b) l * A (basisVector l) d) * g x c d := by
+        calc
+          _ = ∑ k, ∑ l, ∑ c, ∑ d,
+                (A.symm (basisVector a) k * A (basisVector k) c) *
+                (A.symm (basisVector b) l * A (basisVector l) d) * g x c d := by
+              refine Finset.sum_congr rfl fun k _ => Finset.sum_congr rfl fun l _ => ?_
+              dsimp only [M]
+              rw [Finset.sum_mul]
+              refine Finset.sum_congr rfl fun c _ => ?_
+              rw [Finset.sum_mul]
+              exact Finset.sum_congr rfl fun d _ => by ring
+          _ = ∑ k, ∑ c, ∑ l, ∑ d, _ := Finset.sum_congr rfl fun _ _ => Finset.sum_comm
+          _ = ∑ c, ∑ k, ∑ l, ∑ d, _ := Finset.sum_comm
+          _ = ∑ c, ∑ k, ∑ d, ∑ l, _ := Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ => Finset.sum_comm
+          _ = ∑ c, ∑ d, ∑ k, ∑ l, _ := Finset.sum_congr rfl fun _ _ => Finset.sum_comm
+          _ = _ := by
+              refine Finset.sum_congr rfl fun c _ => Finset.sum_congr rfl fun d _ => ?_
+              rw [Finset.sum_mul, Finset.sum_mul]
+              refine Finset.sum_congr rfl fun k _ => ?_
+              rw [Finset.mul_sum, Finset.sum_mul]
+    _ = ∑ c : Fin n, ∑ d : Fin n,
+          (if c = a then (1 : ℝ) else 0) * (if d = b then (1 : ℝ) else 0) * g x c d := by
+        simp_rw [hAA]
+    _ = g x a b := by
+        rw [Finset.sum_eq_single a]
+        · rw [Finset.sum_eq_single b]
+          · simp
+          · intro d _ hdb; simp [hdb]
+          · intro hb; exact (hb (Finset.mem_univ _)).elim
+        · intro c _ hca
+          exact Finset.sum_eq_zero fun d _ => by simp [hca]
+        · intro ha; exact (ha (Finset.mem_univ _)).elim
+
+/-- **Sharp global rank-1 Gromov 75 decomposition** (`(n + 1) * s_n` terms, cutting `(n + 1) n²`
+nearly in half): for ALL `n ≥ 1` and EVERY smooth Riemannian metric `g` on EVERY smooth
+`n`-manifold `M`, `g` admits a global `(n + 1) * slots n`-term rank-1 weighted pullback
+decomposition `g = ∑ ψ_ν² (f_ν)*δ` with scalar maps `f_ν : M → ℝ¹`. -/
+theorem decomp75_rank_one_sharp {n : ℕ} (hn : 1 ≤ n)
+    {M : Type} [Nonempty M] [TopologicalSpace M] [T2Space M] [SecondCountableTopology M]
+    [ChartedSpace (R n) M] [IsManifold 𝓘(ℝ, R n) ∞ M]
+    {g : Tensors n M} (hg : RiemannianTensor g) :
+    WeightedPullbackDecomp M g ((n + 1) * slots n) (fun _ => 1) := by
+  have hloc_decomp : ∀ p₀ : M, ∃ (r : ℝ) (ψ : Fin (slots n) → R n → ℝ) (Φ : Fin (slots n) → R n → R 1),
+      0 < r ∧ (∀ μ, ContDiff ℝ ∞ (ψ μ)) ∧ (∀ μ, ContDiff ℝ ∞ (Φ μ)) ∧
+      ∀ z ∈ ball (0 : R n) r,
+        g ⟨chartAt (R n) p₀, chart_mem_atlas _ _⟩ (chartAt (R n) p₀ p₀ + z) =
+          ∑ μ : Fin (slots n), (ψ μ z) ^ 2 • phi (Φ μ) z := by
+    intro p₀
+    let c₀ : Chart n M := ⟨chartAt (R n) p₀, chart_mem_atlas _ _⟩
+    let y₀ : R n := c₀.val p₀
+    have hy₀ : y₀ ∈ c₀.val.target := c₀.val.map_source (mem_chart_source (R n) p₀)
+    let g₀ : R n → Mat n := fun z => g c₀ (y₀ + z)
+    have hg₀ : RiemannianAt g₀ 0 := by
+      let W : Set (R n) := (fun z => y₀ + z) ⁻¹' c₀.val.target
+      have hW_open : IsOpen W := c₀.val.open_target.preimage (continuous_const.add continuous_id)
+      have h0W : (0 : R n) ∈ W := by simpa [W] using hy₀
+      refine ⟨⟨⟨W, hW_open, h0W, ?_⟩, ?_⟩, ?_⟩
+      · exact (hg.1.1 c₀).comp (contDiff_const.add contDiff_id).contDiffOn (fun z hz => hz)
+      · filter_upwards [hW_open.eventually_mem h0W] with z hz
+        exact hg.1.2.1 c₀ (y₀ + z) hz
+      · intro v hv
+        simpa [g₀] using hg.2 c₀ y₀ hy₀ v hv
+    obtain ⟨r, hr, ψ, Φ, hψ, hΦ, heq⟩ := local_decomp75_rank_one_sharp hn hg₀
+    exact ⟨r, ψ, Φ, hr, hψ, hΦ, heq⟩
+  choose r ψLoc Φ hr hψLoc hΦ hEqLoc using hloc_decomp
+  let U : M → Set M := fun p₀ =>
+    (chartAt (R n) p₀).source ∩ (chartAt (R n) p₀) ⁻¹' ball (chartAt (R n) p₀ p₀) (r p₀)
+  have hU_open : ∀ p₀, IsOpen (U p₀) := fun p₀ =>
+    (chartAt (R n) p₀).continuousOn.isOpen_inter_preimage (chartAt (R n) p₀).open_source isOpen_ball
+  have hU_mem : ∀ p₀, p₀ ∈ U p₀ := fun p₀ =>
+    ⟨mem_chart_source (R n) p₀, Metric.mem_ball_self (hr p₀)⟩
+  have hU_sub : ∀ p₀, U p₀ ⊆ (chartAt (R n) p₀).source := fun _ => Set.inter_subset_left
+  obtain ⟨C, u, hchart, hLsub⟩ := exists_cover_sub U hU_open hU_mem hU_sub
+  choose F hF_sm hF_met using fun j μ =>
+    extend_shifted_map C j (chartAt (R n) (u j) (u j)) (Φ (u j) μ) (hΦ (u j) μ)
+  choose χC hχC_sm hχC_one hχC_zero using fun j => C.cutoff j
+  let φ : ℕ → Fin (slots n) → M → ℝ := fun j μ p =>
+    χC j p * ψLoc (u j) μ ((C.chart j).val p - chartAt (R n) (u j) (u j))
+  have hφ_sm : ∀ j μ, SmoothScalar n (φ j μ) := by
+    intro j μ
+    refine extend_local_scalar (C.chart j) (C.large j).isClosed (C.inside j)
+      (fun p hp => by simp [φ, hχC_zero j p hp]) fun x => ?_
+    have heq : (φ j μ ∘ (C.chart j).val.symm) =ᶠ[𝓝 x.val]
+        fun y => χC j ((C.chart j).val.symm y) *
+          ψLoc (u j) μ (y - chartAt (R n) (u j) (u j)) := by
+      filter_upwards [(C.chart j).val.eventually_right_inverse x.property] with y hy
+      simp [φ, hy]
+    have hsm : ContDiffAt ℝ ∞
+        (fun y => χC j ((C.chart j).val.symm y) *
+          ψLoc (u j) μ (y - chartAt (R n) (u j) (u j))) x.val :=
+      (hχC_sm j (C.chart j) x).mul
+        ((hψLoc (u j) μ).contDiffAt.comp _ (contDiffAt_id.sub contDiffAt_const))
+    exact hsm.congr_of_eventuallyEq heq
+  refine decomp75_glue_colored C g finProdFinEquiv φ F hφ_sm hF_sm ?_
+  intro j c x hx hpK
+  have ho : x ∈ overlap c (C.chart j) := ⟨hx, C.small_inside j hpK⟩
+  refine pullback_sum_chart_eq hg.1 (hF_sm j) ho (fun μ => (φ j μ (c.val.symm x)) ^ 2) ?_
+  have hpL : c.val.symm x ∈ C.L j := interior_subset (C.nested j hpK)
+  have hpU : c.val.symm x ∈ U (u j) := hLsub j hpL
+  have hdist : (chartAt (R n) (u j)) (c.val.symm x) - chartAt (R n) (u j) (u j) ∈
+      ball (0 : R n) (r (u j)) := by
+    simpa [Metric.mem_ball, dist_eq_norm, U] using hpU.2
+  have hχ1 : χC j (c.val.symm x) = 1 := (hχC_one j (c.val.symm x) hpK).self_of_nhds
+  have heq := hEqLoc (u j) _ hdist
+  rw [add_sub_cancel] at heq
+  rw [hchart j]
+  rw [heq]
+  refine Finset.sum_congr rfl fun μ _ => ?_
+  have hmet := hF_met j μ (c.val.symm x) hpK
+  rw [hchart j] at hmet
+  rw [hmet]
+  simp only [φ, hχ1, one_mul, hchart j]
+
+end SharpRankOne
+
 end Gromov.LocalDecomp.Decomp75
 end

@@ -67,3 +67,12 @@ import gromov.physics.weak_constraint
 #print axioms Gromov.Physics.WeakConstraint.Family.force
 #print axioms Gromov.Physics.WeakConstraint.weak_sharp
 #print axioms Gromov.Physics.WeakConstraint.fibres
+
+-- physical_ball.lean
+#print axioms Gromov.Physics.WeakConstraint.physToUnitY_norm
+#print axioms Gromov.Physics.WeakConstraint.physHomH2_eq
+#print axioms Gromov.Physics.WeakConstraint.physHomH1_eq
+#print axioms Gromov.Physics.WeakConstraint.physHom_equiv_unitNorm
+#print axioms Gromov.Physics.WeakConstraint.einsteinMap_phys_rescale
+#print axioms Gromov.Physics.WeakConstraint.physSolves_iff
+#print axioms Gromov.Physics.WeakConstraint.physical_ball_weak_sharp

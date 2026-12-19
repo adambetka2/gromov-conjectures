@@ -75,3 +75,30 @@ example {t : ℕ} (ht : 3 ≤ t) :
       2*A (3*t) (3*t) (3*t) t - A (3*t) (3*t) (3*t) (2*t) = 1/1000 ∧
       ∀ n i, (↑(3*t) : ℝ)^3 * H.r n n n i ^ t ≤ 1/500 :=
   Multiplicity.escape ht
+
+-- Sharp 8-twist tuning `(1/4, 1)` and defect range `(0, log 4)`, plus exact `2/8` witness.
+example (n r : ℕ) [NeZero n] {q : ℝ} (low : 1/4 < q) (high : q < 1) :
+    ∃ b > 0, Z₂ n r b = q * Z n r b ^ 2 :=
+  wilson_tune_sharp n r low high
+
+example (n r : ℕ) [NeZero n] {d : ℝ} (hd : 0 < d) (hu : d < Real.log 4) :
+    ∃ b > 0, 2 * Real.log (Z n r b) - Real.log (Z₂ n r b) = d :=
+  wilson_defect_sharp n r hd hu
+
+example (n r : ℕ) [NeZero n] :
+    ∃ x : Space n, ∃ m₁ m₂ : Mask, m₁ ≠ m₂ ∧
+      Joined (action r) (twistMask m₁ x) x ∧
+      Joined (action r) (twistMask m₂ x) x :=
+  two_of_eight_joined r
+
+-- 5.6× sharper all-volume gap at the standard `1/1000` defect, plus `Slice.triple` sharpness.
+example {r : ℕ} (hr : 1 ≤ r) {b : ℝ} (tuned : defect r b = 1/1000)
+    {A : ℕ → ℕ → ℕ → ℕ → ℝ} (H : Thermal.Tori A) (matchZ : Matches A r b)
+    {n : ℕ} (hn : side r ≤ n) :
+    (∀ i, H.r n n n i ^ period r ≤ 32/125) ∧
+    exp (H.thermal n n n n) - 1 ≤ exp (-(log (125/32)) * n / (6 * period r)) :=
+  all_larger_sharp hr tuned H matchZ hn
+
+example {t : ℕ} (ht : 3 ≤ t) :
+    ∃ X : ℕ → ℕ → ℝ, Thermal.Slice X ∧ 0 < X (3 * t) t ∧ X (6 * t) t = 3 * X (3 * t) t :=
+  Thermal.Slice.triple_sharp ht

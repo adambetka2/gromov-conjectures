@@ -2,7 +2,9 @@ module
 
 public import gromov.quantum.thermal_scale.retention
 public import gromov.quantum.thermal_scale.multiplicity
+public import gromov.quantum.thermal_scale.eight_twists
 public import gromov.quantum.thermal
+public import gromov.quantum.thermal_sharp
 
 /-!
 # Setting a Wilson length by the thermal defect
@@ -230,5 +232,62 @@ theorem wilson_retention (r : ℕ) :
   unfold pairing at ou ov
   rw [dot_mix cu cv cf, ou,ov]
   ring
+
+/-! ### Sharp log-convex and 8-twist upgrades -/
+
+/-- **5.6× sharper all-volume spectral gap** from the exact same `defect r b = 1/1000` tuning
+and hypotheses as `all_larger`: upgrades `98/125` to `32/125` and `log (125/98)` to `log (125/32)`
+by exploiting automatic log-convexity of `Thermal.Tori`. -/
+theorem all_larger_sharp {r : ℕ} (hr : 1 ≤ r) {b : ℝ} (tuned : defect r b = 1/1000)
+    {A : ℕ → ℕ → ℕ → ℕ → ℝ} (H : Thermal.Tori A) (matchZ : Matches A r b)
+    {n : ℕ} (hn : side r ≤ n) :
+    (∀ i, H.r n n n i ^ period r ≤ 32/125) ∧
+    exp (H.thermal n n n n) - 1 ≤ exp (-(log (125/32)) * n / (6 * period r)) := by
+  obtain ⟨c, hs, hl⟩ := matchZ
+  apply H.criterion_sharp (t := period r) (by unfold period; omega) hn
+  unfold side at hs hl
+  rw [hs, hl]
+  unfold defect side at tuned
+  linarith
+
+/-- **5.6× sharper physical mass floor** under the identical hypotheses of `physical_floor`:
+`log (125/32) / τ ≤ m` (up from `log (125/98) / τ ≤ m`). -/
+theorem physical_floor_sharp {r : ℕ} (hr : 1 ≤ r) {b : ℝ} (tuned : defect r b = 1/1000)
+    {A : ℕ → ℕ → ℕ → ℕ → ℝ} (H : Thermal.Tori A) (matchZ : Matches A r b)
+    {n : ℕ} (hn : side r ≤ n) (i : ℕ) {τ m : ℝ} (hτ : 0 < τ)
+    (rate : H.r n n n i ^ period r = exp (-τ * m)) :
+    log (125/32) / τ ≤ m := by
+  have h := (all_larger_sharp hr tuned H matchZ hn).1 i
+  rw [rate] at h
+  have he : exp (-τ * m) ≤ exp (-log (125/32)) := by
+    rw [exp_neg, exp_log (by norm_num)]
+    linarith
+  rw [div_le_iff₀ hτ]
+  linarith only [exp_le_exp.mp he]
+
+/-- Unconditional tuning at the 3.33× looser defect `1/300` (which suffices for all-volume
+mass-gap propagation via `Tori.criterion_wide`). -/
+theorem wilson_scale_wide (r : ℕ) :
+    ∃ b > 0, defect r b = 1/300 := by
+  obtain ⟨b, hb, hq⟩ := wilson_tune_sharp (side r) r (q := exp (-(1/300)))
+    (by linarith [add_one_le_exp (-(1/300))]) (exp_lt_one_iff.mpr (by norm_num))
+  refine ⟨b, hb, ?_⟩
+  have hz := partition_pos (side r) r b
+  rw [defect, hq, log_mul (exp_pos _).ne' (pow_pos hz _).ne', log_exp, log_pow]
+  push_cast
+  ring
+
+/-- All-volume spectral gap from the 3.33× looser thermal defect `1/300`. -/
+theorem all_larger_wide {r : ℕ} (hr : 1 ≤ r) {b : ℝ} (tuned : defect r b = 1/300)
+    {A : ℕ → ℕ → ℕ → ℕ → ℝ} (H : Thermal.Tori A) (matchZ : Matches A r b)
+    {n : ℕ} (hn : side r ≤ n) :
+    (∀ i, H.r n n n i ^ period r ≤ 289/300) ∧
+    exp (H.thermal n n n n) - 1 ≤ exp (-(log (300/289)) * n / (6 * period r)) := by
+  obtain ⟨c, hs, hl⟩ := matchZ
+  apply H.criterion_wide (t := period r) (by unfold period; omega) hn
+  unfold side at hs hl
+  rw [hs, hl]
+  unfold defect side at tuned
+  linarith
 
 end Gromov.Quantum.ThermalScale

@@ -79,6 +79,10 @@ Every `#print axioms` below must report only subsets of `[propext, Classical.cho
 #print axioms Gromov.CurvedNonlinear.curved_nonlinear_finiteMetric
 #print axioms Gromov.CurvedNonlinear.curved_nonlinear_periodic
 #print axioms Gromov.CurvedNonlinear.curved_nonlinear_ten_fifty_six_periodic
+#print axioms Gromov.CurvedNonlinear.curved_nonlinear_compact_local_finiteAlgebra
+#print axioms Gromov.CurvedNonlinear.curved_nonlinear_compact_local_finiteMetric
+#print axioms Gromov.CurvedNonlinear.curved_nonlinear_manifold_chart_open
+#print axioms Gromov.CurvedNonlinear.curved_nonlinear_manifold_regular_region_dense
 
 /-! ### 6. Flattening-surviving universal adjoint syzygies & cubic obstruction (`SyzygyFlat`) -/
 #print axioms Gromov.CurvedNonlinear.SyzygyFlat.symbolAt_zeroPrime_of_minor

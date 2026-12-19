@@ -48,3 +48,9 @@ import ym_mass_gap.crossing
 #print axioms YMMassGap.Crossing.wilson_peak
 #print axioms YMMassGap.Crossing.wilson_repair
 #print axioms YMMassGap.Crossing.refinement_deficit
+#print axioms YMMassGap.Crossing.DoubleWell.wDens_integral_eq_one
+#print axioms YMMassGap.Crossing.DoubleWell.radial_zero_forces_const
+#print axioms YMMassGap.Crossing.DoubleWell.mixing_exact
+#print axioms YMMassGap.Crossing.DoubleWell.residual_bound
+#print axioms YMMassGap.Crossing.DoubleWell.double_well_soft_cancellation
+#print axioms YMMassGap.Crossing.DoubleWell.double_well_soft_limit

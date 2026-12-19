@@ -4,6 +4,7 @@ public import gromov.quantum.interactions.decay
 public import gromov.quantum.interactions.mirror
 public import gromov.quantum.interactions.static
 public import gromov.quantum.interactions.strip
+public import gromov.quantum.interactions.strip_moments
 public import gromov.physics.einstein.sharp_cost.nonlinear
 public import Mathlib.Analysis.InnerProductSpace.Calculus
 

@@ -9,3 +9,10 @@ import gromov.quantum.thermal_response
 #print axioms Gromov.Quantum.ThermalResponse.refinement
 #print axioms Gromov.Quantum.ThermalResponse.physical
 #print axioms Gromov.Quantum.ThermalResponse.along_actions
+#print axioms Gromov.Quantum.ThermalResponse.small_seed_wide
+#print axioms Gromov.Quantum.ThermalResponse.doubling_convex
+#print axioms Gromov.Quantum.ThermalResponse.move_wide
+#print axioms Gromov.Quantum.ThermalResponse.refinement_convex
+#print axioms Gromov.Quantum.ThermalResponse.physical_convex_wide
+#print axioms Gromov.Quantum.ThermalResponse.physical_convex_sharp
+#print axioms Gromov.Quantum.ThermalResponse.along_actions_convex

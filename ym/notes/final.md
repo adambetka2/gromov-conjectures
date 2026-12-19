@@ -65,8 +65,12 @@ on a dense set of states. `sharp_three_times` also characterizes the sharp mass 
 | `from_periodic` | [Periodic second and fourth moments](../lean/ym_mass_gap/periodic.lean) with matched individual words at the given sequence of times | $m\ge\log(125/98)/\tau$ |
 | `from_mixture` | [Phase losses](../lean/ym_mass_gap/periodic_phase.lean) continuous on a full-support mixture, with convex rescaled sequences and late tests on their mean | $m\ge\log(125/98)/h$ |
 | `from_refinement` | [Wilson cutoffs](../lean/ym_mass_gap/rigidity_step/continuum.lean) passing the defect test and matching all centered word correlations at the requisite positive times under refinement | $m\ge\log(125/98)/\tau$ |
+| `from_boxes` | One [passed box](boxes.md) per cutoff, for any compact simple group and any action, and two matched correlation differences per state | $m\ge\log(125/98)/\tau$ |
+| `from_strip`, `from_scaling`, `from_paths`, `from_one_box` | [Bounds that yield these boxes](boxes.md#what-would-finish-the-infrared-part), with the same matching | as above, with $\tau$ fixed by the stated constants |
+| `from_calibration` | Only the matching, at [calibrated couplings](boxes.md) which exist for every gauge group | $m\ge\log(125/98)/\tau$ |
+| `from_cubes` | The passed boxes and [normalized correlations on symmetric tori](../lean/ym_mass_gap/torus/cubes.lean) with one bound on their fourfold reflections | $m\ge\log(125/98)/h$ |
 
-The slab and calibrated Wilson calculations use $SU(2)$. Their implications are stated for any `Q` satisfying the matching premise. They give no automatic identification even for $SU(2)$, and no regulator result for other groups. All the abstract matching predicates require an actual realization by Yang–Mills observables. The [periodic estimates](../../quantum/notes/periodic-limit.md) also require positive transfer data with a small partition defect.
+The slab and calibrated Wilson calculations use $SU(2)$. Their implications are stated for any `Q` satisfying the matching premise. They give no automatic identification even for $SU(2)$. The lattice results in [boxes](boxes.md) hold for every compact group. All the abstract matching predicates require an actual realization by Yang–Mills observables. The [periodic estimates](../../quantum/notes/periodic-limit.md) also require positive transfer data with a small partition defect.
 
 ### The remaining scale question
 
@@ -76,4 +80,4 @@ The other [positive-time argument](wightman/positive-time.md) proposes a match f
 
 ## Replay
 
-From the math directory, `./verify.sh ym-final` runs the [statement checks](../lean/ym_mass_gap/final/statement_audit.lean) and [declaration audit](../lean/ym_mass_gap/final/audit.lean), then replays the export. For the individual routes use `./verify.sh ym-vacuum` and `./verify.sh ym-thermal`. The [Wightman comparison](wightman.md) runs separately with `./verify.sh wightman` and checks the pinned source hashes. The local target does not import the comparison.
+From the math directory, `./verify.sh ym-final` runs the [statement checks](../lean/ym_mass_gap/final/statement_audit.lean) and [declaration audit](../lean/ym_mass_gap/final/audit.lean), then replays the export. For the individual routes use `./verify.sh ym-vacuum`, `./verify.sh ym-thermal` and `./verify.sh ym-torus`. The [Wightman comparison](wightman.md) runs separately with `./verify.sh wightman` and checks the pinned source hashes. The local target does not import the comparison.

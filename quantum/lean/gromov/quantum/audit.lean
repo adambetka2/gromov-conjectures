@@ -87,6 +87,7 @@ import gromov.quantum
 #print axioms Gromov.Quantum.Transfer.continuous_of_cutoff_repairs
 #print axioms Gromov.Quantum.Transfer.cylinder_repairs_iff
 #print axioms Gromov.Quantum.Transfer.wilson4D_inverse
+#print axioms Gromov.Quantum.Transfer.wilson4D_inverse_sharp
 
 #print axioms Gromov.Quantum.VacuumJet.expand
 #print axioms Gromov.Quantum.VacuumJet.vacuum
@@ -99,4 +100,15 @@ import gromov.quantum
 #print axioms Gromov.Quantum.VacuumJet.slope_of_floor
 #print axioms Gromov.Quantum.VacuumJet.continuum
 #print axioms Gromov.Quantum.VacuumJet.wilson
+#print axioms Gromov.Quantum.VacuumJet.wilson_sharp
 #print axioms Gromov.Quantum.VacuumJet.cylinder
+#print axioms Gromov.Quantum.NeutralPurity.opposite_twist_floor
+#print axioms Gromov.Quantum.NeutralPurity.opposite_twist_action_floor
+#print axioms Gromov.Quantum.NeutralPurity.diagTrace_eq_pfaffian
+#print axioms Gromov.Quantum.NeutralPurity.diagTrace_swap
+#print axioms Gromov.Quantum.NeutralPurity.sum_odd_sector_eq
+#print axioms Gromov.Quantum.NeutralPurity.diagTrace_le_neutral_add_seven
+#print axioms Gromov.Quantum.NeutralPurity.seven_sharp
+#print axioms Gromov.Quantum.NeutralPurity.neutral_purity_gap_sharp
+#print axioms Gromov.Quantum.NeutralPurity.cylTwist_sector
+#print axioms Gromov.Quantum.NeutralPurity.single_cylinder_counterexample

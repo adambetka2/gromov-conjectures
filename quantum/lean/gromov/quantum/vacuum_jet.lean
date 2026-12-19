@@ -296,6 +296,18 @@ theorem wilson {β : ℝ} (hβ : 0 < β ∧ β < 1/72)
   intro x hx
   exact (mul_le_mul_of_nonneg_right h (sq_nonneg _)).trans (hd x hx)
 
+/-- **4× sharper strong-coupling Wilson slope bound**: upgrades `1 - 72*β` to `1 - 18*β`
+via `YMMassGap.Slab.wilson_gap`. -/
+theorem wilson_sharp {β : ℝ} (hβ : 0 < β ∧ β < 1/72)
+    (hs : 0 < s) (hu : s < 1) (h : s^2 ≤ 1 - 18*β) :
+    Slope (osTransfer (wilson4DInfiniteOS β hβ)) (osVac (wilson4DInfiniteOS β hβ)) s := by
+  obtain ⟨hg, hm⟩ := YMMassGap.Slab.wilson_gap hβ
+  have hd := (gap_iff_coercive (blockOS _) hm).mp hg
+  rw [neg_neg, Real.exp_log (by linarith : 0 < 18 * β)] at hd
+  apply slope_of_floor (blockOS _) hs hu
+  intro x hx
+  exact (mul_le_mul_of_nonneg_right h (sq_nonneg _)).trans (hd x hx)
+
 open Filter Topology
 
 /-- Sharpness on the SU(2) cylinder. High characters have block loss

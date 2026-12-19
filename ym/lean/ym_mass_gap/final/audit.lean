@@ -57,3 +57,11 @@ import ym_mass_gap.final
 #print axioms YMMassGap.RigidityStep.Cutoff.Probe.compare
 #print axioms YMMassGap.RigidityStep.of_differences
 #print axioms YMMassGap.Periods.Square.linked
+#print axioms YMMassGap.Final.from_boxes
+#print axioms YMMassGap.Final.problem_of_boxes
+#print axioms YMMassGap.Final.from_one_box
+#print axioms YMMassGap.Final.from_paths
+#print axioms YMMassGap.Final.from_scaling
+#print axioms YMMassGap.Final.from_strip
+#print axioms YMMassGap.Final.from_calibration
+#print axioms YMMassGap.Final.from_cubes

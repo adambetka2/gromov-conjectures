@@ -332,7 +332,7 @@ variable {n q : ℕ} {M : Type} [TopologicalSpace M] [T2Space M] [SecondCountabl
   [ChartedSpace (R n) M] [IsManifold 𝓘(ℝ, R n) ∞ M]
 
 /-- An injective linear map on `R n` has a positive lower bound `α * ‖v‖ ≤ ‖L v‖`. -/
-private lemma clm_lower_bound {L : R n →L[ℝ] R q} (hL : Function.Injective L) :
+lemma clm_lower_bound {L : R n →L[ℝ] R q} (hL : Function.Injective L) :
     ∃ α : ℝ, 0 < α ∧ ∀ v : R n, α * ‖v‖ ≤ ‖L v‖ := by
   by_cases hn : n = 0
   · subst hn
@@ -373,7 +373,7 @@ private lemma clm_lower_bound {L : R n →L[ℝ] R q} (hL : Function.Injective L
       exact hmul
 
 /-- Local injectivity and immersion on a closed ball via MVT. -/
-private lemma ball_injective_and_immersion {f₀ f : R n → R q} {x : R n} {r α : ℝ}
+lemma ball_injective_and_immersion {f₀ f : R n → R q} {x : R n} {r α : ℝ}
     (_hr : 0 < r) (hα : 0 < α)
     (hlow : ∀ v : R n, α * ‖v‖ ≤ ‖fderiv ℝ f₀ x v‖)
     (hf : ∀ y ∈ closedBall x (2 * r), ContDiffAt ℝ ∞ f y)

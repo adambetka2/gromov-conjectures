@@ -15,3 +15,7 @@ Every `#print axioms` below must report ONLY `[propext, Classical.choice, Quot.s
 #print axioms Gromov.EqualMetrics.gromov78_above_sn
 #print axioms Gromov.EqualMetrics.gromov78_via_microextension
 #print axioms Gromov.EqualMetrics.compact_rigidity_test_below_sn
+#print axioms Gromov.EqualMetrics.gromov78_dim1_tuples_circle
+#print axioms Gromov.EqualMetrics.gromov78_dim1_tuples_non_immersion
+#print axioms Gromov.EqualMetrics.gromov78_tuples_torus
+#print axioms Gromov.EqualMetrics.gromov78_tuples_above_sn

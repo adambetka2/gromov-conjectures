@@ -55,3 +55,16 @@ example {ι : Type*} (E : H → ℝ) (x : ι → H) (V : ι → H → ℝ)
       ∀ i t p, 0 < t → t < r i → 0 < p → t^2 * ‖x i‖^2 ≤ p*(m - t*v i + p) →
         ∀ (a : ℝ) (w : H), 2*t*a*⟪x i,w⟫ + t*V i w - E w ≤ p*(a^2 + ‖w‖^2) :=
   gap_iff_static hm hr upper dense
+
+-- Unconditional realization of the vacuum-strip operators discharging all hypotheses of attenuation.
+example (n : ℕ) :
+    |⟪stripM, stripB^[n + 2] stripM⟫| ≤ (1 / 3) * (7 / 10) ^ n * ⟪stripM, stripA^[n + 2] stripM⟫ :=
+  strip_attenuation_unconditional n
+
+example :
+    2 * moment stripA stripM 0 = 1 / 351 ∧
+    2 * moment stripA stripM 1 = 4909 / 315394560 ∧
+    2 * moment stripA stripM 2 = 41237423 / 430021558886400 ∧
+    2 * moment stripB stripM 2 = 117397127 / 3870194029977600 ∧
+    ‖stripB‖ ^ 2 ≤ 19589 / 1103880960 :=
+  ⟨strip_c1, strip_c2, strip_c3, strip_h3, stripB_norm_sq⟩
