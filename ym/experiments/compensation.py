@@ -399,6 +399,80 @@ def section_f():
     return ok
 
 
+# ---------------------------------------------------------------------------
+# G. The vacuum term of the balance as a strain. The field -grad log(rho)
+#    carries rho along the heat flow, and its strain is -2 Hess(l), l = log psi.
+#    Flat torus, kappa = 1, no curvature:
+#       d/ds gap(e^{s Lap} rho) at s = 0  =  4 int Hess l (grad h, grad h) drho
+#                                         =  -2 m^2 + 2 int |Hess h|^2 drho .
+# ---------------------------------------------------------------------------
+def section_g():
+    header("G. Balance: the vacuum term is the strain of the heat flow of the vacuum")
+    n = N2 * N2
+    Lap = np.zeros((n, n))
+    for a in range(n):
+        e = np.zeros(n)
+        e[a] = 1.0
+        u = e.reshape(N2, N2)
+        Lap[:, a] = (dx2(dx2(u)) + dy2(dy2(u))).reshape(n)
+    V = potential2(XX, YY)
+
+    def gap_of(r):
+        L = generator2(r)
+        sq = np.sqrt(r).reshape(-1)
+        S = (L * sq[:, None]) / sq[None, :]
+        S = 0.5 * (S + S.T)
+        ww, vv = eigh(S, subset_by_index=[0, 1])
+        hh = (vv[:, 1] / sq).reshape(N2, N2)
+        hh /= np.sqrt((hh**2 * r).sum() * DA)
+        return ww[1], hh
+
+    def heat(r, sgm):
+        return np.real(np.fft.ifft2(np.exp(-sgm * (KX**2 + KY**2)) * np.fft.fft2(r)))
+
+    worst = 0.0
+    print(f"{'lam':>6} {'E1-E0':>11} {'Dirichlet gap':>14} {'d gap/ds':>12} "
+          f"{'4 int Hess l':>13} {'-2m^2+2 bend':>13} {'mean part':>10} {'connected':>10}")
+    for lam in [0.6, 1.5]:
+        H = -Lap + np.diag(lam * V.reshape(n))
+        H = 0.5 * (H + H.T)
+        w, v = eigh(H, subset_by_index=[0, 1])
+        om = np.abs(v[:, 0]).reshape(N2, N2)
+        rho = om**2 / ((om**2).sum() * DA)
+        m = w[1] - w[0]
+        f, h = gap_of(rho)
+        ds = 2e-4
+        fp = (gap_of(heat(rho, ds))[0] - gap_of(heat(rho, -ds))[0]) / (2 * ds)
+        ell = 0.5 * np.log(rho)
+        lx, ly = dx2(ell), dy2(ell)
+        lxx, lyy, lxy = dx2(lx), dy2(ly), dx2(ly)
+        hx, hy = dx2(h), dy2(h)
+        strain = 4 * ((lxx * hx**2 + 2 * lxy * hx * hy + lyy * hy**2) * rho).sum() * DA
+        hxx, hyy, hxy = dx2(hx), dy2(hy), dx2(hy)
+        bend = ((hxx**2 + 2 * hxy**2 + hyy**2) * rho).sum() * DA
+        bal = -2 * f**2 + 2 * bend
+        # mean of Hess l is -2 <grad l (x) grad l>; split the strain accordingly
+        mean_xx = (lxx * rho).sum() * DA
+        mean_yy = (lyy * rho).sum() * DA
+        mean_xy = (lxy * rho).sum() * DA
+        fish_xx = (lx * lx * rho).sum() * DA
+        fish_yy = (ly * ly * rho).sum() * DA
+        fish_xy = (lx * ly * rho).sum() * DA
+        gxx = (hx * hx * rho).sum() * DA
+        gyy = (hy * hy * rho).sum() * DA
+        gxy = (hx * hy * rho).sum() * DA
+        mean_part = 4 * (mean_xx * gxx + 2 * mean_xy * gxy + mean_yy * gyy)
+        worst = max(worst, abs(fp - strain) / abs(fp), abs(fp - bal) / abs(fp),
+                    abs(f - m) / m, abs(mean_xx + 2 * fish_xx), abs(mean_yy + 2 * fish_yy),
+                    abs(mean_xy + 2 * fish_xy))
+        print(f"{lam:6.2f} {m:11.7f} {f:14.7f} {fp:12.7f} {strain:13.7f} {bal:13.7f} "
+              f"{mean_part:10.5f} {strain-mean_part:10.5f}")
+    print("The vacuum term is -(1/2) times the strain column (kappa = 1). Its mean part is")
+    print("never negative. Only the connected part can make the vacuum term negative.")
+    print(f"largest error {worst:.2e}")
+    return worst
+
+
 if __name__ == "__main__":
     ea = section_a()
     eb = section_b()
@@ -406,5 +480,7 @@ if __name__ == "__main__":
     section_d()
     section_e()
     section_f()
+    eg = section_g()
     header("Summary")
-    print(f"A identity error {ea:.1e}   B relative error {eb:.1e}   C relative error {ec:.1e}")
+    print(f"A identity error {ea:.1e}   B relative error {eb:.1e}   C relative error {ec:.1e}"
+          f"   G error {eg:.1e}")

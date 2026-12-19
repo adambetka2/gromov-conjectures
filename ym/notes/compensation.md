@@ -6,7 +6,7 @@
 
 The magnetic part is also a geometric quantity. When the coupling changes, a vector field on configuration space carries the vacuum measure along. **The gap softens by exactly the strain of that field in the direction of the excitation.** A flow that only bends configuration space leaves the mass unchanged. Compression can only raise it. Only stretching lowers it.
 
-The split in §1 is known as a lattice sum rule. The strain identity in §3 is the first variation of an eigenvalue under a change of metric, used here for the coupling flow of a vacuum. Sections 1 and 4 are in Lean for bounded operators. Section 3 is a paper proof with numerical checks. The bound that would give a mass gap is open, and §6 says what it must use. §8 records one attempt at it. The attempt gives a variational inequality that holds in every volume and falls short by two powers of the box size.
+The split in §1 is known as a lattice sum rule. The strain identity in §3 is the first variation of an eigenvalue under a change of metric, used here for the coupling flow of a vacuum. Sections 1 and 4 are in Lean for bounded operators. Section 3 is a paper proof with numerical checks. The bound that would give a mass gap is open, and §6 says what it must use. §8 records one attempt at it. The attempt gives a variational inequality that holds in every volume and falls short by two powers of the box size. §9 shows that the vacuum term of the balance is the same strain identity for the heat flow, and compares how finely the two forms must cancel.
 
 ## 1. Two exact identities
 
@@ -241,6 +241,46 @@ In the first two the signed term has to be known to one part in $g^2\xi$. Here i
 
 **A limit on the strategy.** Carrying a gap from strong coupling needs a path with no transition. For the Wilson action numerical studies report a crossover for $N\le4$ and a [first-order bulk transition for $N\ge5$](https://arxiv.org/abs/hep-th/0511081). At such a coupling the lattice vacuum is degenerate and the lattice gap closes, although the continuum theory is not affected. The path from strong coupling can therefore serve at most for $N\le4$ with this action, or with an [action built to avoid the transition](https://arxiv.org/abs/2306.14319). Otherwise the flow must start from an anchor at weak coupling, which is the estimate at one physical scale that every route needs.
 
+## 9. The balance is the same identity for another flow
+
+On paper, with a numerical check of (10)–(12) on a flat torus. Notation as in [What the vacuum contributes](response/vacuum.md): $H=-\kappa\Delta+V-E_0$, $\ell=\log\psi$, $d\rho=\psi^2dx$, and $M_2=\mathcal B+\mathcal R+\mathcal V$ with $\mathcal V=-2\kappa^2\int\nabla^2\ell(\nabla f,\nabla f)\,d\rho$.
+
+**The vacuum term is a strain.** The field $v=-\nabla\log\rho$ carries $\rho$ along the heat flow of configuration space, $\partial_s\rho=\Delta\rho$, and its strain is $-2\nabla^2\ell$. Apply (3) to this flow. For the lowest mode $f$, with mass $m$ and Dirichlet gap $m/\kappa$,
+$$
+ \boxed{\quad \mathcal V=-\frac{\kappa^2}{2}\,\frac{d}{ds}\Big|_{s=0}\operatorname{gap}\bigl(e^{s\Delta}\rho\bigr).\quad} \tag{10}
+$$
+The vacuum term of the balance measures how the gap responds when the vacuum measure is smoothed by the heat flow. The magnetic part $U$ of §1 measures how it responds when the coupling moves. Both are the strain identity (3), for two flows of the same measure.
+
+**The balance as a rate.** Let the links have $\operatorname{Ric}=k\,\mathsf g$, with $k=\tfrac12$ in the $SU(2)$ convention of that note. Inserting the Bochner split into (10),
+$$
+ \frac{d}{ds}\Big|_{s=0}\operatorname{gap}\bigl(e^{s\Delta}\rho\bigr)
+ =2k\,\frac m\kappa-2\Bigl(\frac m\kappa\Bigr)^2+2\int\|\nabla^2f\|^2d\rho . \tag{11}
+$$
+Smoothing raises the gap at the curvature rate $2k$, lowers it by twice its square, and raises it by the bending of the mode. The boxed inequality of the [vacuum note](vacuum.md#the-estimate-to-attack), in the limit of zero spacing and for the lowest mode, is an upper bound on the left side. By (11) it then says $m\ge\delta$ and nothing else, as that note states. A proof needs an independent bound on how fast heat smoothing can open the gap of the vacuum measure.
+
+**Where the cancellation sits.** For left-invariant $X,Y$, integration by parts gives $\int XY\ell\,d\rho=-2\int X\ell\,Y\ell\,d\rho$. The log-vacuum is concave on average, by twice its Fisher matrix $\mathsf F=\int\nabla\ell\otimes\nabla\ell\,d\rho$. Split the vacuum term into the part from this mean and the rest,
+$$
+ \mathcal V=\mathcal V_{\rm mean}+\mathcal V_{\rm conn},\qquad
+ \mathcal V_{\rm mean}=4\kappa^2\operatorname{tr}(\mathsf F\,\mathsf G)\ge0,\qquad
+ \mathcal V_{\rm conn}=-2\kappa^2\sum_{X,Y}\operatorname{Cov}_\rho\bigl(\nabla^2\ell(X,Y),\,Xf\,Yf\bigr), \tag{12}
+$$
+with $\mathsf G=\int\nabla f\otimes\nabla f\,d\rho$. For the lowest mode
+$$
+ \mathcal V_{\rm conn}=m^2-\mathcal B-k\kappa m-\mathcal V_{\rm mean}\ \le\ m^2-k\kappa m .
+$$
+Whenever $m<k\kappa$, the whole cancellation is a correlation: along the lowest mode the log-vacuum is less concave than on average, by at least the curvature term. On the torus at $\lambda=0.6$ the mean and connected parts of the strain are $-1.2816$ and $+0.8409$, and the three expressions for the rate in (10) and (11) agree to $10^{-6}$.
+
+**Two exact forms and how they are conditioned.** With $\xi$ the correlation length in lattice units and scaling assumed:
+
+| Flow of the vacuum measure | Its strain along the mode gives | Accuracy needed |
+|---|---|---|
+| Heat flow of configuration space | vacuum term $\mathcal V$ of the balance | one part in $g^2\xi$ |
+| Coupling | magnetic part $U$ | one part in $\tfrac12\log\xi$ |
+
+The [softening budget in the box size](../../quantum/notes/softening.md) is the second row in other variables. With $r=d\log\mu/d\log g^2$ and under scaling, $\mathcal A/m=2b_0g^2\,r=2b_0g^2(K-U)/(K+U)$.
+
+**What this says about attacking the boxed inequality.** In the form of the balance the open estimate is a bound on the response of the vacuum to smoothing at the scale of one link. The curvature rate dominates that response, and the mass is what remains after a cancellation to one part in $g^2\xi$. A criterion that bounds the fluctuation of $\nabla^2\ell$ against the curvature of the group can only give a gap of the order of $\kappa$, which is the strong-coupling regime. I see no way to reach weak coupling in that form. The same estimate in the coupling form needs one part in $\tfrac12\log\xi$, and (8) is the best I have there.
+
 ## Scope and checks
 
-Run `python3 ym/experiments/compensation.py` and `./verify.sh ym-compensation` at the repository root. Lean proves the identities (1) for bounded operators, the three statements of §4 and the two-level and scaling controls. The strain identity (3) and its corollaries are proved on paper and checked numerically in one and two dimensions. The identities and inequalities of §8 are on paper. (6) is checked on the torus and (7) on an Ising ring. The table in §2 and the last table of §8 assume the stated scaling laws. The statement about bulk transitions rests on search summaries of the cited papers. Nothing here bounds the surviving fraction in four-dimensional Yang–Mills.
+Run `python3 ym/experiments/compensation.py` and `./verify.sh ym-compensation` at the repository root. Lean proves the identities (1) for bounded operators, the three statements of §4 and the two-level and scaling controls. The strain identity (3) and its corollaries are proved on paper and checked numerically in one and two dimensions. The identities and inequalities of §8 and §9 are on paper. (6) and (10)–(12) are checked on the torus and (7) on an Ising ring. The table in §2 and the last table of §8 assume the stated scaling laws. The statement about bulk transitions rests on search summaries of the cited papers. Nothing here bounds the surviving fraction in four-dimensional Yang–Mills.

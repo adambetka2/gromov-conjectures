@@ -86,6 +86,16 @@ Ising ring, 12 sites. Trivial bound on the give-back: 2n = 24.
 inequality held at every tested d: True
 
 ========================================================================
+G. Balance: the vacuum term is the strain of the heat flow of the vacuum
+========================================================================
+   lam       E1-E0  Dirichlet gap     d gap/ds  4 int Hess l  -2m^2+2 bend  mean part  connected
+  0.60   1.0799950      1.0799950   -0.4406518    -0.4406522    -0.4406522   -1.28156    0.84091
+  1.50   1.5393348      1.5393348   -3.0942657    -3.0942663    -3.0942663   -5.08543    1.99116
+The vacuum term is -(1/2) times the strain column (kappa = 1). Its mean part is
+never negative. Only the connected part can make the vacuum term negative.
+largest error 8.94e-07
+
+========================================================================
 Summary
 ========================================================================
-A identity error 7.1e-09   B relative error 1.5e-05   C relative error 1.2e-08
+A identity error 7.1e-09   B relative error 1.5e-05   C relative error 1.2e-08   G error 8.9e-07
