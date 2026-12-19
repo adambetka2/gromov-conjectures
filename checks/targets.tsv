@@ -53,6 +53,7 @@ modes	gromov.physics.modes	constraints/lean/gromov/physics/modes	here
 moments	gromov.physics.moments	constraints/lean/gromov/physics/moments	here
 multiplicity	gromov.freedom	77-multiplicity/lean/gromov/freedom	none
 next42	gromov.curved_nonlinear.next42	42-nonlinear/lean/gromov/curved_nonlinear/next42	here
+nonabelian-rigidity	ym_mass_gap.nonabelian_rigidity	ym/lean/ym_mass_gap/nonabelian_rigidity	here
 nonlinear	gromov.curved_nonlinear	42-nonlinear/lean/gromov/curved_nonlinear	here
 nonlinearcost	gromov.physics.nonlinear_cost	constraints/lean/gromov/physics/nonlinear_cost	here
 observation	gromov.physics.observation	constraints/lean/gromov/physics/observation	here

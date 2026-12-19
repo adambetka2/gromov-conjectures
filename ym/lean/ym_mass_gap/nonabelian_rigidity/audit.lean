@@ -1,0 +1,73 @@
+import ym_mass_gap.nonabelian_rigidity
+
+-- Pillar 2: Exact SU(2) ≅ S³ Single-Link Spectral Gap & Coordinate Variance
+#print axioms YMMassGap.NonabelianRigidity.SU2SpectralGap.lyapunov_transverse_linear
+#print axioms YMMassGap.NonabelianRigidity.SU2SpectralGap.lyapunov_zonal_linear
+#print axioms YMMassGap.NonabelianRigidity.SU2SpectralGap.lyapunov_u1_const
+#print axioms YMMassGap.NonabelianRigidity.SU2SpectralGap.sturm_liouville_lower_bound
+#print axioms YMMassGap.NonabelianRigidity.SU2SpectralGap.transverse_energy_lower_bound
+#print axioms YMMassGap.NonabelianRigidity.SU2SpectralGap.zonal_partner_energy_lower_bound
+#print axioms YMMassGap.NonabelianRigidity.SU2SpectralGap.zonal_poincare_Icc
+#print axioms YMMassGap.NonabelianRigidity.SU2SpectralGap.transverse_weighted_poincare_Icc
+#print axioms YMMassGap.NonabelianRigidity.SU2SpectralGap.su2_orthogonal_poincare
+#print axioms YMMassGap.NonabelianRigidity.SU2SpectralGap.su2_coord_var_le
+#print axioms YMMassGap.NonabelianRigidity.SU2SpectralGap.su2_interaction_ratio_le
+#print axioms YMMassGap.NonabelianRigidity.SU2SpectralGap.su2_beats_bakry_emery
+#print axioms YMMassGap.NonabelianRigidity.SU2SpectralGap.su2_beats_holley_stroock
+#print axioms YMMassGap.NonabelianRigidity.SU2SpectralGap.su2_nonabelian_advantage_over_u1
+
+-- Pillar 1a: Exact 4D Bessel Shell & Fisher Variance Identities
+#print axioms YMMassGap.NonabelianRigidity.ShellFisher.besselK_exp_decay
+#print axioms YMMassGap.NonabelianRigidity.ShellFisher.hasDerivAt_besselK
+#print axioms YMMassGap.NonabelianRigidity.ShellFisher.besselK_recurrence
+#print axioms YMMassGap.NonabelianRigidity.ShellFisher.chebyshev_strict_anti_Ioi
+#print axioms YMMassGap.NonabelianRigidity.ShellFisher.strictAntiOn_cosh2_div_cosh3
+#print axioms YMMassGap.NonabelianRigidity.ShellFisher.u2Shell_eq
+#print axioms YMMassGap.NonabelianRigidity.ShellFisher.deriv_besselK2_div_besselK3_pos
+#print axioms YMMassGap.NonabelianRigidity.ShellFisher.VShell_lt_six
+#print axioms YMMassGap.NonabelianRigidity.ShellFisher.fisher_total_variance_eq
+#print axioms YMMassGap.NonabelianRigidity.ShellFisher.fisher_var_ge_V_minus_six
+#print axioms YMMassGap.NonabelianRigidity.ShellFisher.fisher_var_gt_V_minus_six
+
+-- Pillar 1b: Exact Continuum 4D IR-CFT Obstructions (Banks–Zaks & N=2 Seiberg–Witten)
+#print axioms YMMassGap.NonabelianRigidity.IRCFTObstruction.trace_ode_integral
+#print axioms YMMassGap.NonabelianRigidity.IRCFTObstruction.trace_feedback_obstruction
+#print axioms YMMassGap.NonabelianRigidity.IRCFTObstruction.fisher_obstruction
+#print axioms YMMassGap.NonabelianRigidity.IRCFTObstruction.rigidity_criterion_excludes_ir_cft
+#print axioms YMMassGap.NonabelianRigidity.IRCFTObstruction.sw_hasDerivAt_A_div_t
+#print axioms YMMassGap.NonabelianRigidity.IRCFTObstruction.sw_hasDerivAt_x_div_t
+#print axioms YMMassGap.NonabelianRigidity.IRCFTObstruction.sw_at_zero_strict_neg
+#print axioms YMMassGap.NonabelianRigidity.IRCFTObstruction.seiberg_witten_finite_time_trap
+#print axioms YMMassGap.NonabelianRigidity.IRCFTObstruction.seiberg_witten_ir_collapse
+#print axioms YMMassGap.NonabelianRigidity.IRCFTObstruction.seiberg_witten_L_spike
+#print axioms YMMassGap.NonabelianRigidity.IRCFTObstruction.banks_zaks_ir_collapse
+
+-- Pillar 3a: 4D SU(2) Wilson Plaquette Geometry, Glauber–Otto–Reznikoff & Threshold Hierarchy
+#print axioms YMMassGap.NonabelianRigidity.qmul_euclidSq
+#print axioms YMMassGap.NonabelianRigidity.qconj_euclidSq
+#print axioms YMMassGap.NonabelianRigidity.su2_plaquette_mixed_hessian_le
+#print axioms YMMassGap.NonabelianRigidity.su2_plaquette_mixed_hessian_inv_le
+#print axioms YMMassGap.NonabelianRigidity.su2_plaquette_mixed_hessian_sharp
+#print axioms YMMassGap.NonabelianRigidity.su2_plaquette_chordal_isometry
+#print axioms YMMassGap.NonabelianRigidity.GlauberL2System.glauber_poincare_uniform
+#print axioms YMMassGap.NonabelianRigidity.GlauberL2System.glauber_cov_profile
+#print axioms YMMassGap.NonabelianRigidity.wilson4DMatrix_symm
+#print axioms YMMassGap.NonabelianRigidity.su2Coeff_good_iff
+#print axioms YMMassGap.NonabelianRigidity.su2_single_link_influence_le_su2Coeff
+#print axioms YMMassGap.NonabelianRigidity.wilson4D_su2_poincare_uniform
+#print axioms YMMassGap.NonabelianRigidity.wilson4D_su2_cov_decay
+#print axioms YMMassGap.NonabelianRigidity.su2Rate4D_gt_feedback_rate
+#print axioms YMMassGap.NonabelianRigidity.temporal_gauge_4d_su2_contraction
+#print axioms YMMassGap.NonabelianRigidity.su2_3d_contraction_thresholds
+#print axioms YMMassGap.NonabelianRigidity.su2_threshold_hierarchy
+
+-- Pillar 3b: Multiscale RG-to-Nonabelian-Basin Bridge & 4-Filter Physical Separation
+#print axioms YMMassGap.NonabelianRigidity.su2Rate4D_antitone
+#print axioms YMMassGap.NonabelianRigidity.dyadic_transfer_gap_descent
+#print axioms YMMassGap.NonabelianRigidity.multiscale_rg_continuum_mass_gap
+#print axioms YMMassGap.NonabelianRigidity.bare_scale_no_survival_below
+#print axioms YMMassGap.NonabelianRigidity.af_hits_su2_basin
+#print axioms YMMassGap.NonabelianRigidity.filter1_u1_never_enters_basin
+#print axioms YMMassGap.NonabelianRigidity.filter2_fast_tuning_escapes_basin
+#print axioms YMMassGap.NonabelianRigidity.filter3_banks_zaks_separation
+#print axioms YMMassGap.NonabelianRigidity.four_filter_separation_and_open_window
