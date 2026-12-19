@@ -13,6 +13,10 @@
 
 Both approaches use `Final.AtMass`. We can [combine force and periodic readings](lean/ym_mass_gap/final/windows.lean) when they measure the same correlations. Neither approach requires the other to succeed.
 
+## The fraction the vacuum cannot cancel
+
+[Electric and magnetic parts of an excitation](notes/compensation.md) writes the lattice mass as a sum of two parts, each measured against the vacuum, and shows that their difference is the slope of the mass in the coupling. Under asymptotic scaling the vacuum gives back all but the fraction $4b_0g^2$ of the electric cost. The magnetic part equals the strain, along the excitation, of any vector field that carries the vacuum measure from one coupling to the next. A volume-uniform bound on the stretching of such a field would give a gap at every coupling. That bound is open. Run `./verify.sh ym-compensation` for the [Lean results](lean/ym_mass_gap/compensation.lean).
+
 ## Wilson integrals and outside proposals
 
 Five modules test the program against the four-dimensional $SU(2)$ Wilson integrals and against published proposals. Each row separates what Lean proves from what remains conditional or on paper.

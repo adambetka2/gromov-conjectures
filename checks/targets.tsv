@@ -96,6 +96,7 @@ weak-gauss	gromov.physics.yang_mills.weak_gauss	constraints/lean/gromov/physics/
 weakconstraint	gromov.physics.weak_constraint	constraints/lean/gromov/physics/weak_constraint	here
 ym	ym_mass_gap	ym/lean	here
 ym-axis	ym_mass_gap.axis	ym/lean/ym_mass_gap/axis	here
+ym-compensation	ym_mass_gap.compensation	ym/lean/ym_mass_gap/compensation	here
 ym-final	ym_mass_gap.final	ym/lean/ym_mass_gap/final	here
 ym-periodic	ym_mass_gap.periodic_phase	ym/lean/ym_mass_gap/periodic	here
 ym-thermal	ym_mass_gap.thermal	ym/lean/ym_mass_gap/thermal	here

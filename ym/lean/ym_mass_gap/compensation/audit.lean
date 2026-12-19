@@ -1,0 +1,34 @@
+import ym_mass_gap.compensation
+
+#print axioms YMMassGap.Compensation.Branch.level_eq
+#print axioms YMMassGap.Compensation.Branch.hellmann_feynman
+#print axioms YMMassGap.Compensation.family_deriv
+#print axioms YMMassGap.Compensation.Branch.level_split
+#print axioms YMMassGap.Compensation.Branch.level_deriv
+#print axioms YMMassGap.Compensation.split
+#print axioms YMMassGap.Compensation.gap_deriv
+#print axioms YMMassGap.Compensation.magnetic_eq
+#print axioms YMMassGap.Compensation.electric_eq
+#print axioms YMMassGap.Compensation.mass_split
+#print axioms YMMassGap.Compensation.mass_deriv
+#print axioms YMMassGap.Compensation.rate_of_fraction
+#print axioms YMMassGap.Compensation.upper_flow
+#print axioms YMMassGap.Compensation.lower_flow
+#print axioms YMMassGap.Compensation.power_bound
+#print axioms YMMassGap.Compensation.fraction_bound
+#print axioms YMMassGap.Compensation.scaling_rate
+#print axioms YMMassGap.Compensation.scaling_bound
+#print axioms YMMassGap.Compensation.closing
+#print axioms YMMassGap.Compensation.rankOne_symm
+#print axioms YMMassGap.Compensation.crossing_gap
+#print axioms YMMassGap.Compensation.crossing_electric
+#print axioms YMMassGap.Compensation.crossing_magnetic
+#print axioms YMMassGap.Compensation.crossing_cancels
+#print axioms YMMassGap.Compensation.crossing_slope
+#print axioms YMMassGap.Compensation.power_parts
+#print axioms YMMassGap.Compensation.linear_parts
+#print axioms YMMassGap.Compensation.harmonic_parts
+#print axioms YMMassGap.Compensation.scalingLaw_deriv
+#print axioms YMMassGap.Compensation.scaling_parts
+#print axioms YMMassGap.Compensation.scalingLaw_exact
+#print axioms YMMassGap.Compensation.ising_parts
