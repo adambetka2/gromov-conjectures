@@ -6,7 +6,7 @@
 
 The magnetic part is also a geometric quantity. When the coupling changes, a vector field on configuration space carries the vacuum measure along. **The gap softens by exactly the strain of that field in the direction of the excitation.** A flow that only bends configuration space leaves the mass unchanged. Compression can only raise it. Only stretching lowers it.
 
-The split in §1 is known as a lattice sum rule. The strain identity in §3 is the first variation of an eigenvalue under a change of metric, used here for the coupling flow of a vacuum. Sections 1 and 4 are in Lean for bounded operators. Section 3 is a paper proof with numerical checks. The bound that would give a mass gap is open, and §6 says what it must use.
+The split in §1 is known as a lattice sum rule. The strain identity in §3 is the first variation of an eigenvalue under a change of metric, used here for the coupling flow of a vacuum. Sections 1 and 4 are in Lean for bounded operators. Section 3 is a paper proof with numerical checks. The bound that would give a mass gap is open, and §6 says what it must use. §8 records one attempt at it. The attempt gives a variational inequality that holds in every volume and falls short by two powers of the box size.
 
 ## 1. Two exact identities
 
@@ -178,6 +178,69 @@ Identity (3) is the classical first variation of a Laplace eigenvalue under a ch
 
 Two unrefereed manuscripts of 2026 use volume-uniform Poincaré inequalities for the Wilson measure. Their record pages were read, their proofs were not. [One](https://zenodo.org/records/24410760) states that no four-dimensional mass gap is proved. [The other](https://zenodo.org/records/18837540) claims one through a lower bound on a Hessian. Neither page mentions a flow in the coupling. The search was limited, and none of this establishes priority.
 
+## 8. One attempt at a bound
+
+This section is on paper, with numerical checks of (6) and (7). It produces one inequality, which holds in every volume and is too weak.
+
+**The slope as a defect of force balance.** For the Wilson measure $\nu_\beta\propto e^{\beta P}$ let $h$ be the lowest mode of the Dirichlet form and $f$ its gap. Since $|\nabla h|^2-fh^2=-\tfrac12L(h^2)$,
+$$
+ f'(\beta)=-\int h\,\langle\nabla h,\nabla P\rangle\,d\nu
+ =\frac12\int h^2\bigl(\Delta P+\beta|\nabla P|^2\bigr)\,d\nu . \tag{6}
+$$
+The same integral without $h^2$ vanishes. For $SU(2)$ with unit quaternions $\Delta P=-3\sum_e s_e$ and $|\nabla P|^2=\sum_e|F_e|^2$, where $s_e$ is the sum of the six plaquette traces at link $e$ and $F_e$ the transverse staple force. The vacuum identity is the link identity $\beta\langle|F_e|^2\rangle=3\langle s_e\rangle$ of the [entropy note](entropy.md#4-thermal-route-and-the-size-of-the-bulk-cancellation). So
+$$
+ f'=\frac12\sum_e\Bigl[\beta\bigl(\langle|F_e|^2\rangle_h-\langle|F_e|^2\rangle\bigr)-3\bigl(\langle s_e\rangle_h-\langle s_e\rangle\bigr)\Bigr],
+$$
+with $\langle\cdot\rangle_h$ the mean in $h^2\nu$. The slope is half the amount by which the excited measure violates the force balance of the vacuum.
+
+**Why the local bounds do not feed it.** That note bounds $\beta(1-m_L)$ and the moments of $\beta B_p$ to order one, for one plaquette, in the vacuum and in every state of the low band. In (6) each link of a zero-momentum mode contributes a difference of order $f/V$, and the sum has to be bounded by a multiple of $f$. A bound of order one per link loses the factor $V/f$. As that note says, a difference of lower bounds gives no lower bound for a difference.
+
+**A variational inequality.** Return to $W(\lambda)=\mathcal E+\lambda\mathcal B$ in a finite volume. The vacuum energy is concave in $\lambda$, and the excited state at $\lambda$ is a trial state for the vacuum at $\lambda+d$. For $d>0$,
+$$
+ E_0(\lambda)+d\,\langle\mathcal B\rangle_0(\lambda+d)\ \le\ E_0(\lambda+d)\ \le\ E_0(\lambda)+f(\lambda)+d\,\langle\mathcal B\rangle_1(\lambda).
+$$
+Hence
+$$
+ \boxed{\quad \langle\mathcal B\rangle_0(\lambda)-\langle\mathcal B\rangle_1(\lambda)\ \le\ \frac{f(\lambda)}{d}
+ +\Bigl[\langle\mathcal B\rangle_0(\lambda)-\langle\mathcal B\rangle_0(\lambda+d)\Bigr]\qquad(d>0).\quad} \tag{7}
+$$
+The excitation gives back at most what the vacuum itself sheds over the next $d$ of coupling, plus $f/d$. The mirror argument at $\lambda-d$ bounds the left side from below. If $\chi=-E_0''\le\chi_{\max}$ within $\sqrt{f/\chi_{\max}}$ of $\lambda$, optimizing $d$ gives
+$$
+ |f'(\lambda)|\le2\sqrt{f\,\chi_{\max}},\qquad
+ \frac{\mu}{K}=\frac{f}{f-\lambda f'}\ \ge\ \frac{1}{1+2\lambda\sqrt{\chi_{\max}/f}} . \tag{8}
+$$
+There is no hypothesis on the model. For the crossing of two levels (7) becomes an equality as $\lambda+d$ approaches the crossing. On an Ising ring of 12 sites at $\lambda=0.3$ the give-back is $2.000$, the best value of the right side of (7) is $6.24$ and the trivial bound $\|\mathcal B\|$ is $24$.
+
+**How far it reaches.** The susceptibility $\chi$ is extensive. Take a box of side $L$ in three space dimensions at the threshold $f\approx c/L$ and write $\chi\approx\bar\chi L^3$.
+
+| Bound on $-f'$ | Size at the threshold | Change of coupling the box survives |
+|---|---|---|
+| Trivial, $\|\mathcal B\|$ | $\propto L^3$ | $\propto L^{-4}$ |
+| (8) | $2L\sqrt{c\bar\chi}$ | $\propto L^{-2}$ |
+| Scaling law, $-f'=Cf$ | $\propto L^{-1}$ | independent of $L$ |
+
+The inequality gains two powers of $L$ on the trivial bound and is two powers short. Along boxes of side $3^k$ the surviving changes $9^{-k}$ are summable, so a ladder of boxes built on (8) ends at a finite coupling. A local version of (7) would need excitations localized in a region, which requires an isolated one-particle band. I did not pursue it.
+
+**The same split in the notation of the balance.** In the setting of [What the vacuum contributes](response/vacuum.md), with $H=-\kappa\Delta+V-E_0$, $\ell=\log\psi$, $d\rho=\psi^2dx$ and a centered normalized reading $f$,
+$$
+ M_1=K+U,\qquad
+ K=\kappa\int f(-\Delta f)\,d\rho+\kappa\operatorname{Cov}_\rho\bigl(f^2,|\nabla\ell|^2\bigr),\qquad
+ U=\operatorname{Cov}_\rho(f^2,V)=\kappa\operatorname{Cov}_\rho\bigl(f^2,\Delta\ell+|\nabla\ell|^2\bigr). \tag{9}
+$$
+For the lowest mode the bound on the fraction reads $K\le M_1/\delta$. It is an upper bound on the bare kinetic energy of the reading plus its correlation with the kinetic density of the vacuum.
+
+**How finely each split must cancel.** Let $\xi=1/\mu$ be the correlation length in lattice units, and assume scaling.
+
+| Split | Positive part | Over the answer |
+|---|---|---|
+| Balance for the lowest mode, $m^2=\mathcal B+\kappa m/2+\mathcal V$ | $\mathcal B+\kappa m/2$ | at least $\kappa/(2m)\propto g^2\xi$ |
+| Four-slice identity of the [entropy note](entropy.md#5-a-signed-test-on-four-consecutive-slices) | color loss $4/(6t+4)$ | about $2\xi/(3t)\propto g^2\xi$ |
+| This note, $\mu=K+U$ | $K$ | $(1+r)/2\approx\tfrac12\log\xi$ |
+
+In the first two the signed term has to be known to one part in $g^2\xi$. Here it has to be known to one part in $\tfrac12\log\xi$. This is the one respect in which the coupling form is better conditioned. It does not make the bound easier to prove.
+
+**A limit on the strategy.** Carrying a gap from strong coupling needs a path with no transition. For the Wilson action numerical studies report a crossover for $N\le4$ and a [first-order bulk transition for $N\ge5$](https://arxiv.org/abs/hep-th/0511081). At such a coupling the lattice vacuum is degenerate and the lattice gap closes, although the continuum theory is not affected. The path from strong coupling can therefore serve at most for $N\le4$ with this action, or with an [action built to avoid the transition](https://arxiv.org/abs/2306.14319). Otherwise the flow must start from an anchor at weak coupling, which is the estimate at one physical scale that every route needs.
+
 ## Scope and checks
 
-Run `python3 ym/experiments/compensation.py` and `./verify.sh ym-compensation` at the repository root. Lean proves the identities (1) for bounded operators, the three statements of §4 and the two-level and scaling controls. The strain identity (3) and its corollaries are proved on paper and checked numerically in one and two dimensions. The table in §2 assumes the stated scaling laws. Nothing here bounds the surviving fraction in four-dimensional Yang–Mills.
+Run `python3 ym/experiments/compensation.py` and `./verify.sh ym-compensation` at the repository root. Lean proves the identities (1) for bounded operators, the three statements of §4 and the two-level and scaling controls. The strain identity (3) and its corollaries are proved on paper and checked numerically in one and two dimensions. The identities and inequalities of §8 are on paper. (6) is checked on the torus and (7) on an Ising ring. The table in §2 and the last table of §8 assume the stated scaling laws. The statement about bulk transitions rests on search summaries of the cited papers. Nothing here bounds the surviving fraction in four-dimensional Yang–Mills.

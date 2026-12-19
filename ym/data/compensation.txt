@@ -34,7 +34,9 @@ C. Torus: same f' from two flow fields with equal nu-divergence
 ========================================================================
    lam        gap f   f` (difference)   gradient field   plus rotation
   0.40   0.90235939       -0.38835007      -0.38835008     -0.38835008
+       force balance:    -0.38835008    -0.38835008   vacuum defect  -2.6e-17
   0.90   0.71714504       -0.31370568      -0.31370568     -0.31370568
+       force balance:    -0.31370568    -0.31370568   vacuum defect   5.1e-17
 largest relative error 1.18e-08
 
 ========================================================================
@@ -72,6 +74,16 @@ decrease of log t, mode k is stretched at the rate
   0.35        8.47598    8.47598        -0.50000                8.47598
 Only modes with |k| of order m are stretched. The rate is the same in
 every volume, and the lowest mode loses exactly twice its stretching.
+
+========================================================================
+F. Variational inequality: give-back <= f/d + what the vacuum sheds over d
+========================================================================
+Ising ring, 12 sites. Trivial bound on the give-back: 2n = 24.
+   lam     gap f  give-back b  best bound    at d  2 sqrt(f chi)
+  0.30   1.40000      1.99999     6.23676   0.392        5.89941
+  0.60   0.80060      1.98839     5.32269   0.261        4.78843
+  0.80   0.41521      1.79660     4.31029   0.199        3.99637
+inequality held at every tested d: True
 
 ========================================================================
 Summary

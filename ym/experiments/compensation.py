@@ -244,6 +244,15 @@ def section_c():
         s_rot = strain(vx + 0.2 * wx, vy + 0.2 * wy)
         worst = max(worst, abs(fp - s_grad) / abs(fp), abs(fp - s_rot) / abs(fp))
         print(f"{lam:6.2f} {f:12.8f} {fp:17.8f} {s_grad:16.8f} {s_rot:15.8f}")
+        # force-balance form: with P = -V,  f' = int h <grad h, grad V> dnu
+        #                                     = (1/2) int h^2 (lam |grad V|^2 - Lap V) dnu
+        Vx, Vy = dx2(V), dy2(V)
+        lapV = dx2(Vx) + dy2(Vy)
+        fb1 = (h * (hx * Vx + hy * Vy) * nu).sum() * DA
+        fb2 = 0.5 * (h**2 * (lam * (Vx**2 + Vy**2) - lapV) * nu).sum() * DA
+        vac = ((lam * (Vx**2 + Vy**2) - lapV) * nu).sum() * DA
+        worst = max(worst, abs(fp - fb1) / abs(fp), abs(fp - fb2) / abs(fp))
+        print(f"       force balance: {fb1:14.8f} {fb2:14.8f}   vacuum defect {vac:9.1e}")
     print(f"largest relative error {worst:.2e}")
     return worst
 
@@ -339,11 +348,63 @@ def section_e():
     print("every volume, and the lowest mode loses exactly twice its stretching.")
 
 
+# ---------------------------------------------------------------------------
+# F. The variational inequality. E0 is concave in lam, and the excited state
+#    at lam is a trial state for the vacuum at lam + d:
+#        <B>_0(lam) - <B>_1(lam)  <=  f(lam)/d + [ <B>_0(lam) - <B>_0(lam+d) ].
+# ---------------------------------------------------------------------------
+def ising_means(lam, n=12):
+    from scipy.sparse import coo_matrix, diags
+    from scipy.sparse.linalg import eigsh
+    dim = 1 << n
+    states = np.arange(dim)
+    rows, cols, vals = [states], [states], [np.full(dim, float(n))]
+    Bdiag = np.zeros(dim)
+    for i in range(n):
+        rows.append(states)
+        cols.append(states ^ (1 << i))
+        vals.append(np.full(dim, -1.0))
+        j = (i + 1) % n
+        Bdiag += 1.0 - (1 - 2 * (((states >> i) ^ (states >> j)) & 1))
+    E = coo_matrix((np.concatenate(vals), (np.concatenate(rows), np.concatenate(cols))),
+                   shape=(dim, dim)).tocsr()
+    B = diags(Bdiag).tocsr()
+    w, v = eigsh(E + lam * B, k=2, which="SA", tol=1e-12)
+    order = np.argsort(w)
+    w, v = w[order], v[:, order]
+    return w[1] - w[0], v[:, 0] @ (B @ v[:, 0]), v[:, 1] @ (B @ v[:, 1])
+
+
+def section_f():
+    header("F. Variational inequality: give-back <= f/d + what the vacuum sheds over d")
+    n = 12
+    print(f"Ising ring, {n} sites. Trivial bound on the give-back: 2n = {2*n}.")
+    print(f"{'lam':>6} {'gap f':>9} {'give-back b':>12} {'best bound':>11} {'at d':>7} "
+          f"{'2 sqrt(f chi)':>14}")
+    ok = True
+    for lam in [0.3, 0.6, 0.8]:
+        f, b0, b1 = ising_means(lam, n)
+        b = b0 - b1
+        best, arg = np.inf, None
+        for d in np.geomspace(0.01, 2.0, 40):
+            _, b0d, _ = ising_means(lam + d, n)
+            rhs = f / d + (b0 - b0d)
+            ok = ok and (b <= rhs + 1e-9)
+            if rhs < best:
+                best, arg = rhs, d
+        eps = 1e-3
+        chi = (ising_means(lam - eps, n)[1] - ising_means(lam + eps, n)[1]) / (2 * eps)
+        print(f"{lam:6.2f} {f:9.5f} {b:12.5f} {best:11.5f} {arg:7.3f} {2*np.sqrt(f*chi):14.5f}")
+    print("inequality held at every tested d:", ok)
+    return ok
+
+
 if __name__ == "__main__":
     ea = section_a()
     eb = section_b()
     ec = section_c()
     section_d()
     section_e()
+    section_f()
     header("Summary")
     print(f"A identity error {ea:.1e}   B relative error {eb:.1e}   C relative error {ec:.1e}")
